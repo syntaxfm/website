@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Icon from '#lib/Icon.svelte';
 	import Logo from '#lib/layout/Logo.svelte';
 	import LiveTag from '#lib/tags/LiveTag.svelte';
 	import { player } from '$state/player';
-	import { is_same_media, type PlayerItem } from '$state/player_utils';
+	import { get_media_path, is_same_media, type PlayerItem } from '$state/player_utils';
 	import { youtube_player } from '$state/youtube_player';
 	import VideoPoster from './VideoPoster.svelte';
 	import YoutubeEmbed from './YoutubeEmbed.svelte';
@@ -101,7 +102,13 @@
 			<div class="live-badge"><LiveTag /></div>
 		{/if}
 
-		<h2 id={title_id}><span>{displayed_video.title}</span></h2>
+		<h2 id={title_id}>
+			{#if show && !is_live}
+				<a class="title" href={resolve(get_media_path(show))}>{displayed_video.title}</a>
+			{:else}
+				<span class="title">{displayed_video.title}</span>
+			{/if}
+		</h2>
 
 		<!-- These icons are drawn as outlines already, so they take no extra stroke -->
 		<span class="doodle doodle-send" aria-hidden="true">
@@ -334,7 +341,7 @@
 		/* Sits a little above the picture */
 		filter: drop-shadow(0 10px 14px oklch(from var(--c-black) l c h / 0.45));
 
-		/* A click on the title is a click on the picture under it */
+		/* Only the title's link takes clicks. Around it, a click is a click on the picture under it. */
 		pointer-events: none;
 		transform-origin: left top;
 		translate: 0 calc(-1 * (var(--title-gap) + 0.75em));
@@ -343,17 +350,38 @@
 			translate 600ms var(--title-ease),
 			rotate 600ms var(--title-ease);
 
-		span {
+		.title {
 			padding: 0.05em 0.15em;
 			background: var(--c-primary);
 			box-decoration-break: clone;
 			color: var(--c-black);
+		}
+
+		a {
+			pointer-events: auto;
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				text-decoration: underline;
+				text-decoration-thickness: 0.06em;
+			}
+
+			/* The heading cuts off what's outside it, so it draws the outline itself */
+			&:focus-visible {
+				outline: none;
+			}
 		}
 	}
 
 	.is-playing h2 {
 		translate: 0 0;
 		rotate: -2deg;
+	}
+
+	h2:has(a:focus-visible) {
+		outline: 3px solid var(--c-primary);
+		outline-offset: 4px;
 	}
 
 	.doodle {
