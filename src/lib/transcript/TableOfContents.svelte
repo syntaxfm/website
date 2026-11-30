@@ -4,9 +4,12 @@
 	interface Props {
 		// An episode's AI topics, or a video's chapters
 		topics: TopicSummary[];
+		// To each topic in the transcript on the page, or to its time, which plays from there
+		// (timestamp_links.ts)
+		links_to?: 'TOPIC' | 'TIME';
 	}
 
-	let { topics }: Props = $props();
+	let { topics, links_to = 'TOPIC' }: Props = $props();
 </script>
 
 <div>
@@ -14,7 +17,7 @@
 		<!-- Two chapters can share a name, so the time is part of the key -->
 		{#each topics as summary (`${summary.time} ${summary.text}`)}
 			<li>
-				<a href="#{topic_anchor(summary.text)}">
+				<a href={links_to === 'TIME' ? `#t=${summary.time}` : `#${topic_anchor(summary.text)}`}>
 					<span class="timestamp fv-900">{summary.time}</span>
 					{summary.text}
 				</a>

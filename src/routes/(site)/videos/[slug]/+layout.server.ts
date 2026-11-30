@@ -9,14 +9,16 @@ import { db } from '$server/db/client';
 import { edge_cached } from '$server/edge_cache';
 import { released_content_clause } from '$server/content/released';
 import { content } from '$server/db/schema';
+import { get_watch_url_from_url } from '#lib/videos/utils.ts';
 import { read_video_description, to_iso_duration } from '#lib/videos/video_description.ts';
-import type { PageServerLoad } from './$types';
+import type { PlayerVideo } from '$state/player_utils';
+import type { LayoutServerLoad } from './$types';
 
 // Meta descriptions past this get cut off in search results
 const META_DESCRIPTION_LENGTH = 160;
 
-// A YouTube video's page (synced by src/server/video/video_sync.ts), with YouTube's captions as
-// its transcript. Edge cached like episode pages: new captions show within five minutes.
+// A YouTube video's page (synced by src/server/video/video_sync.ts). Edge cached like episode
+// pages: new captions show within five minutes.
 async function load_video_page(slug: string) {
 	const row = await db.query.content.findFirst({
 		where: and(eq(content.slug, slug), eq(content.type, 'VIDEO'), released_content_clause()),
@@ -35,10 +37,8 @@ async function load_video_page(slug: string) {
 			transcript: {
 				columns: {},
 				with: {
-					utterances: {
-						columns: { start: true, end: true, transcript_value: true },
-						orderBy: (utterance, { asc }) => [asc(utterance.start)]
-					}
+					// Only whether it has any: a video without captions still gets an empty transcript
+					utterances: { columns: { id: true }, limit: 1 }
 				}
 			}
 		}
@@ -57,19 +57,14 @@ async function load_video_page(slug: string) {
 		view_count: row.video.view_count,
 		description: read_video_description(row.video.description ?? ''),
 		tags: row.tags.map(({ tag }) => tag),
-		// Shaped for Transcript.svelte, like an episode's
-		passages: (row.transcript?.utterances ?? []).map((utterance) => ({
-			transcript: utterance.transcript_value,
-			start: utterance.start,
-			end: utterance.end
-		}))
+		has_transcript: (row.transcript?.utterances.length ?? 0) > 0
 	};
 }
 
-export const load: PageServerLoad = async ({ params, url }) => {
+export const load: LayoutServerLoad = async ({ params, url }) => {
 	// Served stale for up to a day: change the key when the page's data changes shape
 	const video = await edge_cached(
-		`video-page-3-${params.slug}`,
+		`video-page-4-${params.slug}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
 		() => load_video_page(params.slug)
 	);
@@ -81,12 +76,22 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		error(404, 'This video does not exist.');
 	}
 
-	const canonical = `${url.origin}/videos/${video.slug}`;
+	const is_transcript = url.pathname.endsWith('/transcript');
+	const canonical = `${url.origin}/videos/${video.slug}${is_transcript ? '/transcript' : ''}`;
 	const summary = video.description.paragraphs.join(' ');
+	// Plays in the site's player, like an episode: it keeps going in the player bar after leaving
+	const player_video: PlayerVideo = {
+		kind: 'VIDEO',
+		title: video.title,
+		slug: video.slug,
+		youtube_url: get_watch_url_from_url(video.youtube_id)
+	};
+
 	return {
 		video,
+		player_video,
 		meta: {
-			title: `${video.title} - Syntax`,
+			title: `${is_transcript ? 'Transcript: ' : ''}${video.title} - Syntax`,
 			image: video.thumbnail,
 			url: canonical,
 			canonical,

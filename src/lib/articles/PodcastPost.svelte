@@ -1,18 +1,13 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
-	import Tabs from '#lib/Tabs.svelte';
 	import HostsAndGuests from '#lib/HostsAndGuests.svelte';
 	import ShareWindow from '#lib/share/ShareWindow.svelte';
-	import SwaggyNewsletterForm from '../newsletter/SwaggyNewsletterForm.svelte';
 	import PageTitle from '../layout/PageTitle.svelte';
-	import MostPopularThisWeek from '../sidebar/MostPopularThisWeek.svelte';
-	import RelatedContent from '../sidebar/RelatedContent.svelte';
-	import TrendingTopics from '../sidebar/TrendingTopics.svelte';
 	import YoutubeEmbed from '#lib/videos/YoutubeEmbed.svelte';
 	import VideoBezel from '#lib/videos/VideoBezel.svelte';
 	import { get_id_from_url } from '#lib/videos/utils.ts';
 	import { get_show_label } from '#lib/shows/show_label.ts';
+	import get_show_path from '$utilities/slug';
+	import PostBody from './PostBody.svelte';
 
 	let { show, children } = $props();
 	let has_youtube = $derived(Boolean(get_id_from_url(show.youtube_url)));
@@ -92,33 +87,9 @@
 	<HostsAndGuests hosts={show.hosts} guests={show.guests} />
 </div>
 
-<div class="layout-sidebar">
-	<section>
-		<Tabs>
-			<a
-				data-sveltekit-reset="false"
-				class:active={!page.url.pathname.includes('transcript')}
-				href={resolve(`show/${page.params.show_number}/${page.params.slug}`)}>Show Notes</a
-			>
-			<a
-				class:active={page.url.pathname.includes('transcript')}
-				data-sveltekit-reset="false"
-				href={resolve(`show/${page.params.show_number}/${page.params.slug}/transcript`)}
-				>Transcript</a
-			>
-		</Tabs>
-
-		{@render children()}
-	</section>
-	<aside class="stack">
-		{#if show.content_id}
-			<RelatedContent content_id={show.content_id} />
-		{/if}
-		<SwaggyNewsletterForm />
-		<MostPopularThisWeek />
-		<TrendingTopics />
-	</aside>
-</div>
+<PostBody path={get_show_path(show)} main_label="Show Notes" content_id={show.content_id}>
+	{@render children()}
+</PostBody>
 
 <ShareWindow {show} />
 

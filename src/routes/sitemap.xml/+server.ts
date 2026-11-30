@@ -1,6 +1,6 @@
 import type { RequestHandler } from '@sveltejs/kit';
 import { PUBLIC_URL } from '$app/env/public';
-import { and, eq, isNotNull, lte, max, sql } from 'drizzle-orm';
+import { and, eq, exists, isNotNull, lte, max, sql } from 'drizzle-orm';
 import { db } from '$server/db/client';
 import { edge_cached } from '$server/edge_cache';
 import {
@@ -10,7 +10,8 @@ import {
 	guest,
 	show,
 	tag,
-	transcript
+	transcript,
+	transcriptUtterance
 } from '$server/db/schema';
 import { MIN_ITEMS_TO_INDEX_TAG } from '#lib/seo/hubs.ts';
 import { sitemap_xml, type SitemapUrl } from '#lib/seo/sitemap.ts';
@@ -71,7 +72,18 @@ async function load_sitemap_rows() {
 		// Video pages (/videos/[slug]). Not updated_at: every hourly sync sets it, and a lastmod that
 		// always says "now" teaches search engines to ignore it.
 		db
-			.select({ slug: content.slug, lastmod: content.published_at })
+			.select({
+				slug: content.slug,
+				lastmod: content.published_at,
+				// A video without captions still gets an empty transcript, which has no page
+				has_transcript: exists(
+					db
+						.select({ id: transcriptUtterance.id })
+						.from(transcript)
+						.innerJoin(transcriptUtterance, eq(transcriptUtterance.transcript_id, transcript.id))
+						.where(eq(transcript.content_id, content.id))
+				).mapWith(Boolean)
+			})
 			.from(content)
 			.where(
 				and(
@@ -88,7 +100,7 @@ export const GET: RequestHandler = async function GET({ setHeaders }) {
 	const [{ shows, guests, tags, videos }, snackpack_issues] = await Promise.all([
 		edge_cached(
 			// Served stale for up to a day: change the key when the rows change shape
-			'sitemap-rows-3',
+			'sitemap-rows-4',
 			{ fresh_seconds: 60 * 60, stale_seconds: 60 * 60 * 24 },
 			load_sitemap_rows
 		),
@@ -104,7 +116,12 @@ export const GET: RequestHandler = async function GET({ setHeaders }) {
 				? [{ path, lastmod }]
 				: [{ path, lastmod }, { path: `${path}/transcript` }];
 		}),
-		...videos.map((row) => ({ path: `/videos/${row.slug}`, lastmod: row.lastmod })),
+		...videos.flatMap(({ slug, lastmod, has_transcript }) => {
+			const path = `/videos/${slug}`;
+			return has_transcript
+				? [{ path, lastmod }, { path: `${path}/transcript` }]
+				: [{ path, lastmod }];
+		}),
 		...guests.map((row) => ({ path: `/guest/${row.name_slug}`, lastmod: row.lastmod })),
 		...tags.flatMap((row) =>
 			row.slug ? [{ path: `/tags/${row.slug}`, lastmod: row.lastmod }] : []
