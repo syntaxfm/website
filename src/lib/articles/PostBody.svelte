@@ -51,3 +51,9 @@
 		<TrendingTopics />
 	</aside>
 </div>
+
+<style>
+	.layout-sidebar {
+		margin-top: 2rem;
+	}
+</style>
