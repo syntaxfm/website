@@ -39,24 +39,35 @@
 	let page_numbers = $derived(getNeighboringNumbers(page, total_pages));
 </script>
 
-<div class="pagination-container">
+<nav class="pagination-container" aria-label="Pages">
 	<div class="pagination">
-		<a title="First Page" href={generate_search_params('page', '')}>←←</a>
-		<a href={generate_search_params('page', page > 1 ? page - 1 : '')}>←</a>
+		{#if page > 1}
+			<a title="First Page" aria-label="First page" href={generate_search_params('page', '')}>←←</a>
+			<a
+				rel="prev"
+				aria-label="Previous page"
+				href={generate_search_params('page', page > 2 ? page - 1 : '')}>←</a
+			>
+		{/if}
 		{#each page_numbers as pageNumber (pageNumber)}
 			<a
 				in:fade
 				animate:flip={{ duration: 200, easing: quintOut }}
 				class="page-number"
 				class:current={page === pageNumber}
-				href={generate_search_params('page', pageNumber)}
+				aria-current={page === pageNumber ? 'page' : undefined}
+				href={generate_search_params('page', pageNumber > 1 ? pageNumber : '')}
 				>{pageNumber}
 			</a>
 		{/each}
-		<a href={generate_search_params('page', page + 1)}>→</a>
-		<a title="Last Page" href={generate_search_params('page', total_pages)}>→→</a>
+		{#if page < total_pages}
+			<a rel="next" aria-label="Next page" href={generate_search_params('page', page + 1)}>→</a>
+			<a title="Last Page" aria-label="Last page" href={generate_search_params('page', total_pages)}
+				>→→</a
+			>
+		{/if}
 	</div>
-</div>
+</nav>
 
 <style lang="postcss">
 	.pagination-container {

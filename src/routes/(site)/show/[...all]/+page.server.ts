@@ -5,7 +5,8 @@ import { has_show_number, released_show_clause } from '$server/content/released'
 
 export async function load(event) {
 	const maybe_show_number = parseInt(event?.params?.all || '');
-	if (isNaN(maybe_show_number)) error(404, 'Not found');
+	// Past Postgres's integers, a number is an error rather than a missing show
+	if (isNaN(maybe_show_number) || maybe_show_number > 9999) error(404, 'Not found');
 
 	// Is there a show with this number?
 	const found_podcast = await db.query.show.findFirst({

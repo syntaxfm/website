@@ -8,6 +8,7 @@ import { form_data } from 'sk-form-data';
 import { dev } from '$app/env';
 import { PUBLIC_URL } from '$app/env/public';
 import { PRODUCTION_HOST } from '$const';
+import { canonical_redirect, security_headers } from '$server/canonical_host';
 import { server_timing_header } from '$server/server_timing';
 
 import {
@@ -110,6 +111,23 @@ const document_policy: Handle = async function ({ event, resolve }) {
 	return response;
 };
 
+// Before anything is cached or asked: other addresses of the site go to its own (canonical_host.ts)
+const canonical_host: Handle = async function ({ event, resolve }) {
+	const location = canonical_redirect(event.url, event.request.method, PUBLIC_URL);
+	if (location) return new Response(null, { status: 301, headers: { location } });
+
+	const response = await resolve(event);
+	const is_page = response.headers.get('x-sveltekit-page') === 'true';
+	try {
+		for (const [name, value] of Object.entries(security_headers(event.url, is_page))) {
+			response.headers.set(name, value);
+		}
+	} catch {
+		// Responses passed through from fetch() have immutable headers; they go without
+	}
+	return response;
+};
+
 // Where each request's server time went, for DevTools' Timing tab (see server_timing.ts)
 const server_timing: Handle = async function ({ event, resolve }) {
 	const start = performance.now();
@@ -193,6 +211,7 @@ const safe_form_data: Handle = async function ({ event, resolve }) {
 export const handle: Handle = sequence(
 	sentry_init,
 	Sentry.sentryHandle(),
+	canonical_host,
 	server_timing,
 	page_cache,
 	request_metadata,

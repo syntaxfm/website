@@ -4,9 +4,9 @@ import { edge_cached } from '$server/edge_cache';
 // Edge cached because pages can't be shared-cached: every page renders for its visitor
 // (hooks.server.ts). Fresh for 5 minutes, so fixes made in the admin show up soon.
 export const load = async function ({ params, parent }) {
-	const show_number = parseInt(params.show_number);
-	// An unreleased episode or a wrong slug stops in the layout first
-	const { meta } = await parent();
+	// An unreleased episode, a wrong slug or a bad number stops in the layout first
+	const { meta, show } = await parent();
+	const show_number = show.number;
 
 	const transcript = await edge_cached(
 		`transcript-lines-2-${show_number}`,

@@ -12,6 +12,7 @@ import {
 } from '$server/content/released';
 import { get_show_detail_query } from '$server/shows/shows_queries';
 import { markdown_to_content } from '#lib/content/markdown_to_content.server.ts';
+import { parse_show_number } from '#lib/utils/parse_show_number.ts';
 import { episode_dates } from '#lib/seo/structured_data.ts';
 import type { LayoutServerLoad } from './$types';
 
@@ -46,7 +47,8 @@ async function load_show_page(show_number: number) {
 
 export const load: LayoutServerLoad = async (event) => {
 	const { params, url } = event;
-	const show_number = parseInt(params.show_number);
+	const show_number = parse_show_number(params.show_number);
+	if (show_number === null) error(404, `This show does not exist.`);
 
 	const show_page = await edge_cached(
 		`show-page-3-${show_number}`,

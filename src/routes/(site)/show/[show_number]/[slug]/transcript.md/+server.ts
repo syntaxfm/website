@@ -2,6 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { db } from '$server/db/client';
 import { edge_cached } from '$server/edge_cache';
 import { get_show_detail_query } from '$server/shows/shows_queries';
+import { parse_show_number } from '#lib/utils/parse_show_number.ts';
 import { transcript_markdown } from '#lib/transcript/transcript_markdown.ts';
 import {
 	getSlimUtterances,
@@ -54,8 +55,8 @@ async function load_transcript_source(show_number: number) {
 }
 
 export const GET: RequestHandler = async function GET({ params, url, setHeaders }) {
-	const show_number = Number(params.show_number);
-	if (!Number.isInteger(show_number)) error(404, 'This show does not exist.');
+	const show_number = parse_show_number(params.show_number);
+	if (show_number === null) error(404, 'This show does not exist.');
 
 	// Fresh for 5 minutes, so fixes made in the admin show up soon
 	const source = await edge_cached(
@@ -81,7 +82,9 @@ export const GET: RequestHandler = async function GET({ params, url, setHeaders 
 
 	setHeaders({
 		'cache-control': 'max-age=0, s-maxage=3600',
-		'content-type': 'text/markdown; charset=utf-8'
+		'content-type': 'text/markdown; charset=utf-8',
+		// The page is the one to show in search results; this is the same words for agents
+		link: `<${episode_url}/transcript>; rel="canonical"`
 	});
 	return new Response(
 		transcript_markdown({

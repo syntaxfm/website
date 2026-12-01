@@ -3,9 +3,19 @@ import get_show_path from '$utilities/slug';
 import { error, redirect } from '@sveltejs/kit';
 import { has_show_number, released_show_clause } from '$server/content/released';
 
+// Pages the old site had that moved
+const MOVED_PAGES: Readonly<Record<string, string>> = {
+	search: '/videos',
+	suggest: '/potluck'
+};
+
 export async function load(event) {
+	const moved_to = MOVED_PAGES[event.params.number];
+	if (moved_to) redirect(301, moved_to);
+
 	const maybe_show_number = parseInt(event?.params?.number || '');
-	if (isNaN(maybe_show_number)) error(404, 'Not found');
+	// Past Postgres's integers, a number is an error rather than a missing show
+	if (isNaN(maybe_show_number) || maybe_show_number > 9999) error(404, 'Not found');
 
 	// Is there a show with this number?
 	const show = await db.query.show.findFirst({

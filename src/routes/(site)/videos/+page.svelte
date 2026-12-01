@@ -6,7 +6,6 @@
 	import ShowEpisodes from '#lib/shows/ShowEpisodes.svelte';
 	import {
 		get_option_label,
-		is_filtered_view,
 		ORDER_OPTIONS,
 		PER_PAGE_OPTIONS,
 		read_browse_filters,
@@ -36,12 +35,6 @@
 	let type_value = $derived(filters.type === 'all' ? '' : filters.type);
 	let order_value = $derived(filters.order === 'asc' ? 'asc' : '');
 </script>
-
-<svelte:head>
-	{#if is_filtered_view(params)}
-		<meta name="robots" content="noindex" />
-	{/if}
-</svelte:head>
 
 <section class="stack">
 	<h1 class="visually-hidden">Syntax episodes and videos</h1>

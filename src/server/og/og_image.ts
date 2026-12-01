@@ -3,7 +3,7 @@
 // renders once, and a changed title or guest list gets a new image on its own.
 import { and, eq } from 'drizzle-orm';
 import { in_order_added } from '#lib/utils/in_order_added.ts';
-import { og_show_number } from '#lib/utils/og_show_number.ts';
+import { parse_show_number } from '#lib/utils/parse_show_number.ts';
 import { getRequestEvent } from '$app/server';
 import { released_show_clause } from '$server/content/released';
 import { db } from '$server/db/client';
@@ -48,7 +48,7 @@ async function sha256_hex(text: string) {
 
 // The R2 key for a show number or a page title, or null for a show that doesn't exist
 export async function og_image_key(show_number_or_title: string): Promise<string | null> {
-	const show_number = og_show_number(show_number_or_title);
+	const show_number = parse_show_number(show_number_or_title);
 	if (show_number !== null) {
 		const og_show = await edge_cached(
 			`og-show-${show_number}`,
