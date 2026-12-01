@@ -1,8 +1,7 @@
 <script lang="ts">
-	import type { LatestShow } from '$server/ai/queries';
 	import Icon from './Icon.svelte';
 	interface Props {
-		show: LatestShow;
+		show: { title: string; spotify_id: string | null; youtube_url?: string | null };
 	}
 
 	let { show }: Props = $props();
@@ -15,7 +14,7 @@
 	aria-label="Spotify"
 	href={show.spotify_id
 		? `https://open.spotify.com/episode/${show.spotify_id}`
-		: `https://open.spotify.com/search/syntax.fm ${encodeURI(show.title)}/episodes`}
+		: `https://open.spotify.com/search/${encodeURIComponent(`syntax.fm ${show.title}`)}/episodes`}
 >
 	<Icon name="spotify" />
 </a>
@@ -46,6 +45,10 @@
 	a {
 		color: var(--c-white);
 		display: block;
+
+		&::after {
+			content: none;
+		}
 
 		:global(svg) {
 			display: block;

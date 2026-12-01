@@ -35,8 +35,8 @@
 	scrolling="no"
 	src="https://syntax.fm/embed/${show.number}"
 	title="Show Embed"
-	style="width: 100%; height: 230px; max-width: 1200px; border: 1px solid var(--c-black)"
-/>
+	style="width: 100%; height: 230px; max-width: 1200px; border: 1px solid black"
+></iframe>
 		`);
 		toast.success(
 			`Copied embed HTML to clipboard, if you post, let us know, we're happy to share.`
@@ -71,14 +71,16 @@
 <a
 	class="button share-x"
 	target="_blank"
-	href="https://twitter.com/intent/tweet?url={share_url}&text={show.title}&via=syntaxfm"
+	href="https://twitter.com/intent/tweet?url={share_url}&text={encodeURIComponent(
+		show.title
+	)}&via=syntaxfm"
 	aria-label="Share on Twitter"><Icon name="twitter" /></a
 >
 <a
 	class="button share-facebook"
 	target="_blank"
 	aria-label="Share on Facebook"
-	href="https://facebook.com/sharer/sharer.php?u={share_url}&quote={show.title}"
+	href="https://facebook.com/sharer/sharer.php?u={share_url}&quote={encodeURIComponent(show.title)}"
 	><Icon name="facebook" /> Facebook</a
 >
 <a

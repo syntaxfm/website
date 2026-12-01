@@ -1,18 +1,23 @@
-export function time_param_to_seconds(time: string) {
-	const parts = time.split(':').map(Number);
-	let seconds = 0;
-
-	// Depending on the number of parts, calculate the total seconds
-	if (parts.length === 3) {
-		// hh:mm:ss format
-		seconds = parts[0] * 3600 + parts[1] * 60 + parts[2];
-	} else if (parts.length === 2) {
-		// mm:ss format
-		seconds = parts[0] * 60 + parts[1];
-	} else if (parts.length === 1) {
-		// ss format
-		seconds = parts[0];
+/** Seconds in a `?t=` value: `1:02:03`, `62:03`, `3723` or `1h2m3s`. NaN when it isn't a time. */
+export function time_param_to_seconds(time: string): number {
+	const units = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i.exec(time);
+	if (units && time) {
+		const [hours, minutes, seconds] = units.slice(1).map((part) => Number(part ?? 0));
+		return hours * 3600 + minutes * 60 + seconds;
 	}
+	const parts = time.split(':').map((part) => (part === '' ? NaN : Number(part)));
+	if (parts.length > 3) return NaN;
+	return parts.reduce((total, part) => total * 60 + part, 0);
+}
 
-	return seconds;
+/**
+ * Where a shared link starts playing: its `?t=`, or the `#t=` of a timestamp link opened on its own.
+ * Null when it doesn't say.
+ */
+export function get_start_seconds(href: string): number | null {
+	const { searchParams: params, hash } = new URL(href);
+	const time = params.get('t') ?? /^#t=(.+)$/.exec(hash)?.[1];
+	if (!time) return null;
+	const seconds = time_param_to_seconds(decodeURIComponent(time));
+	return seconds > 0 ? seconds : null;
 }

@@ -1,6 +1,13 @@
 <script lang="ts">
+	import { player } from '$state/player';
 	import { youtube_player } from '$state/youtube_player';
-	import { get_media_key, get_media_name, type PlayerItem } from '$state/player_utils';
+	import {
+		get_media_key,
+		get_media_name,
+		is_same_media,
+		type PlayerItem
+	} from '$state/player_utils';
+	import { get_start_seconds } from '$utilities/time_param_to_seconds';
 	import VideoPoster from './VideoPoster.svelte';
 	import { get_id_from_url } from './utils';
 	import { youtube_slot } from './video_actions';
@@ -35,7 +42,12 @@
 
 	// Also how a docked video comes back here, it doesn't on scroll
 	function play() {
-		if (slot_el) void youtube_player.play_in_slot(show, slot_el);
+		if (!slot_el) return;
+		// A shared ?t= link starts there the first time it plays
+		const is_started = is_same_media($youtube_player.active_show, show);
+		const start_seconds = is_show_page && !is_started ? get_start_seconds(location.href) : null;
+		if (start_seconds === null) void youtube_player.play_in_slot(show, slot_el);
+		else void player.start_show(show, start_seconds);
 	}
 
 	function prewarm() {

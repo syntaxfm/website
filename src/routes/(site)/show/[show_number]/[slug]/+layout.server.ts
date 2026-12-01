@@ -85,7 +85,6 @@ export const load: LayoutServerLoad = async (event) => {
 	return {
 		show: show_fields,
 		show_notes,
-		time_start: url.searchParams.get('t') || '0',
 		prev_show: prev_next.find((s) => s.number === show_number - 1),
 		next_show: prev_next.find((s) => s.number === show_number + 1),
 		meta: {
