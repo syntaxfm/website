@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { format } from 'date-fns';
 import type { PageServerLoad } from './$types';
 import { CONVERT_KIT_SECRET } from '$app/env/private';
 import { edge_cached } from '$server/edge_cache';
@@ -54,7 +55,7 @@ export const load: PageServerLoad = async function ({ params, url }) {
 
 	// The email already carries the Snack Pack branding, so show the issue's own
 	// title (stripped of the redundant "Snack Pack" / "Issue #" boilerplate).
-	const { title } = parseSubject(broadcast.subject);
+	const { title, issue_number } = parseSubject(broadcast.subject);
 
 	const text = html_to_text(broadcast.content);
 	const issue_url = `/snackpack/${broadcast.id}`;
@@ -65,7 +66,8 @@ export const load: PageServerLoad = async function ({ params, url }) {
 		published_at,
 		html: asEmailDocument(broadcast.content),
 		meta: {
-			title: `${title} — Syntax Snack Pack`,
+			// The number or date too: some issues share a title
+			title: `${title} — Syntax Snack Pack ${issue_number ? `#${issue_number}` : format(new Date(published_at), 'MMMM d, yyyy')}`,
 			description: broadcast.description || text,
 			published: new Date(published_at).toISOString()
 		},

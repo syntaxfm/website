@@ -11,7 +11,11 @@ import { released_content_clause } from '$server/content/released';
 import { content } from '$server/db/schema';
 import { get_watch_url_from_url } from '#lib/videos/utils.ts';
 import { clip_description } from '#lib/seo/description.ts';
-import { read_video_description, to_iso_duration } from '#lib/videos/video_description.ts';
+import {
+	read_video_description,
+	to_iso_duration,
+	video_summary
+} from '#lib/videos/video_description.ts';
 import type { PlayerVideo } from '$state/player_utils';
 import type { LayoutServerLoad } from './$types';
 
@@ -65,7 +69,7 @@ async function load_video_page(slug: string) {
 export const load: LayoutServerLoad = async ({ params, url }) => {
 	// Served stale for up to a day: change the key when the page's data changes shape
 	const video = await edge_cached(
-		`video-page-4-${params.slug}`,
+		`video-page-5-${params.slug}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
 		() => load_video_page(params.slug)
 	);
@@ -79,7 +83,12 @@ export const load: LayoutServerLoad = async ({ params, url }) => {
 
 	const is_transcript = url.pathname.endsWith('/transcript');
 	const canonical = `${url.origin}/videos/${video.slug}${is_transcript ? '/transcript' : ''}`;
-	const summary = video.description.paragraphs.join(' ');
+	const summary = video_summary({
+		title: video.title,
+		paragraphs: video.description.paragraphs,
+		tags: video.tags,
+		duration_seconds: video.duration_seconds
+	});
 	// Plays in the site's player, like an episode: it keeps going in the player bar after leaving
 	const player_video: PlayerVideo = {
 		kind: 'VIDEO',
@@ -99,7 +108,7 @@ export const load: LayoutServerLoad = async ({ params, url }) => {
 			canonical,
 			description: is_transcript
 				? `Full transcript of the Syntax video “${video.title}”, with timestamps. ${summary}`
-				: summary || `${video.title}: a video from Syntax, the web development podcast.`,
+				: summary,
 			published: new Date(video.published_at).toISOString(),
 			modified: new Date(video.updated_at).toISOString()
 		},
