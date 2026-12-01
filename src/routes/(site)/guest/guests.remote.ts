@@ -1,4 +1,4 @@
-import { in_order_added } from '#lib/utils/in_order_added.ts';
+import { feed_card_query } from '#lib/feed/feed_queries.ts';
 import * as v from 'valibot';
 import { with_show_card_show } from '$server/shows/shows_queries';
 import { query } from '$app/server';
@@ -55,18 +55,7 @@ export const get_guest_feed = query(v.string(), async (name_slug) => {
 	const rows = await db.query.content.findMany({
 		where: (c, { and, inArray }) => and(inArray(c.id, content_ids), released_content_clause()),
 		orderBy: (c, { desc }) => [desc(c.published_at)],
-		with: {
-			show: {
-				with: {
-					guests: { orderBy: in_order_added, with: { guest: true } },
-					hosts: { orderBy: in_order_added, with: { profile: true } },
-					aiShowNote: { with: { topics: true } }
-				}
-			},
-			tags: { with: { tag: true } },
-			article: true,
-			video: true
-		}
+		...feed_card_query
 	});
 	return rows.map(with_complete_show);
 });

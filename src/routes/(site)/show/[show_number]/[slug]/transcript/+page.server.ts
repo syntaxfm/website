@@ -5,6 +5,8 @@ import { edge_cached } from '$server/edge_cache';
 // (hooks.server.ts). Fresh for 5 minutes, so fixes made in the admin show up soon.
 export const load = async function ({ params, parent }) {
 	const show_number = parseInt(params.show_number);
+	// An unreleased episode or a wrong slug stops in the layout first
+	const { meta } = await parent();
 
 	const transcript = await edge_cached(
 		`transcript-lines-2-${show_number}`,
@@ -31,6 +33,5 @@ export const load = async function ({ params, parent }) {
 	if (transcript) return { transcript };
 
 	// Until it's made, the page has nothing for search engines to find
-	const { meta } = await parent();
 	return { transcript, meta: { ...meta, noindex: true } };
 };

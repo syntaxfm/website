@@ -1,5 +1,6 @@
-import { db } from '$server/db/client';
-import { with_show_card_show } from '$server/shows/shows_queries';
+import { error } from '@sveltejs/kit';
+import { og_show_number } from '#lib/utils/og_show_number.ts';
+import { load_og_show } from '$server/og/og_image';
 
 export const load = async function ({ setHeaders, params }) {
 	setHeaders({
@@ -7,8 +8,9 @@ export const load = async function ({ setHeaders, params }) {
 	});
 
 	// If its a regular Page, we can just return the props
-	if (isNaN(Number(params.show_number_or_title))) {
-		const title = params.show_number_or_title;
+	const title = params.show_number_or_title;
+	const show_number = og_show_number(title);
+	if (show_number === null) {
 		return {
 			show: {
 				isPage: true,
@@ -18,12 +20,8 @@ export const load = async function ({ setHeaders, params }) {
 			}
 		};
 	}
-	const show_number = parseInt(params.show_number_or_title);
 	// If its a Show, we need to return the show from the DB
-	return {
-		show: await db.query.show.findFirst({
-			where: (show, { eq }) => eq(show.number, show_number),
-			with: with_show_card_show
-		})
-	};
+	const show = await load_og_show(show_number);
+	if (!show) error(404, 'Show not found');
+	return { show };
 };

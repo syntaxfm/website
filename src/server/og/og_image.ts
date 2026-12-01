@@ -1,9 +1,13 @@
 // Share (OG) images: a screenshot of the /og/[show_number_or_title] page, taken with Cloudflare's
 // browser (Browser Rendering) and kept in R2. Each image is keyed by a hash of what it shows, so it
 // renders once, and a changed title or guest list gets a new image on its own.
+import { and, eq } from 'drizzle-orm';
 import { in_order_added } from '#lib/utils/in_order_added.ts';
+import { og_show_number } from '#lib/utils/og_show_number.ts';
 import { getRequestEvent } from '$app/server';
+import { released_show_clause } from '$server/content/released';
 import { db } from '$server/db/client';
+import { show } from '$server/db/schema';
 import { edge_cached } from '$server/edge_cache';
 import { with_headless_page } from '$server/headless_browser';
 import { add_timing } from '$server/server_timing';
@@ -16,11 +20,11 @@ const HEIGHT = 630;
 // ShowOg.svelte adds this class once the title has been fitted
 const READY_SELECTOR = '.finish-sizing-text';
 
-// Everything ShowOg.svelte draws for a show
-async function load_og_show(show_number: number) {
+/** Everything ShowOg.svelte draws for a show. Null until the show is released. */
+export async function load_og_show(show_number: number) {
 	const og_show = await db.query.show.findFirst({
 		columns: { number: true, title: true, date: true },
-		where: (show, { eq }) => eq(show.number, show_number),
+		where: and(eq(show.number, show_number), released_show_clause()),
 		with: {
 			guests: {
 				orderBy: in_order_added,
@@ -44,8 +48,8 @@ async function sha256_hex(text: string) {
 
 // The R2 key for a show number or a page title, or null for a show that doesn't exist
 export async function og_image_key(show_number_or_title: string): Promise<string | null> {
-	const show_number = Number(show_number_or_title);
-	if (Number.isInteger(show_number) && show_number > 0) {
+	const show_number = og_show_number(show_number_or_title);
+	if (show_number !== null) {
 		const og_show = await edge_cached(
 			`og-show-${show_number}`,
 			{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
