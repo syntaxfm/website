@@ -20,7 +20,8 @@ function render_page(markdown: string) {
 			content: markdown_to_content(markdown)
 		},
 		meta: {
-			title
+			title,
+			description: `${title}: for syntax.fm, the home of the Syntax web development podcast.`
 		}
 	};
 }

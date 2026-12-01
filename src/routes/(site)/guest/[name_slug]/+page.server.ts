@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { guest_description } from '#lib/seo/hubs.ts';
-import { guest_page_schema, to_json_ld } from '#lib/seo/structured_data.ts';
+import { breadcrumb_schema, guest_page_schema, to_json_ld } from '#lib/seo/structured_data.ts';
 import { get_guest } from '../guests.remote';
 import type { PageServerLoad } from './$types';
 
@@ -34,6 +34,15 @@ export const load: PageServerLoad = async ({ params, url }) => {
 			description,
 			canonical: `${url.origin}/guest/${guest.name_slug}`
 		},
-		schema_json: to_json_ld(guest_page_schema(guest, description, episodes, url.origin))
+		schema_json: to_json_ld(
+			guest_page_schema(guest, description, episodes, url.origin),
+			breadcrumb_schema(
+				[
+					{ name: 'Guests', path: '/guests' },
+					{ name: guest.name, path: `/guest/${guest.name_slug}` }
+				],
+				url.origin
+			)
+		)
 	};
 };

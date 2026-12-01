@@ -3,15 +3,18 @@
 	// sets its own through `meta` in its load (App.PageData), never with a second copy of these tags.
 	import { page } from '$app/state';
 	import { PODCAST_FEED_URL, SITE_DESCRIPTION } from '$const';
+	import { clip_description } from '#lib/seo/description.ts';
 
 	const DEFAULT_TITLE = 'Syntax - Web Development Podcast';
 
-	// Field by field, so a page's empty description (an episode without AI notes) keeps the site's
+	let error_title = $derived(page.status === 404 ? 'Page not found' : 'Something went wrong');
+
+	// Field by field, so a page without a description keeps the site's
 	let meta = $derived.by(() => {
-		const title = page.data.meta?.title || DEFAULT_TITLE;
+		const title = page.error ? error_title : page.data.meta?.title || DEFAULT_TITLE;
 		return {
 			title,
-			description: page.data.meta?.description || SITE_DESCRIPTION,
+			description: clip_description(page.data.meta?.description || SITE_DESCRIPTION),
 			// A page's address without its query is its canonical, unless the page says otherwise
 			// (an episode reached by a wrong slug, a numbered page of a list). Error pages have none.
 			canonical: page.error
@@ -41,13 +44,18 @@
 		title="Syntax RSS Feed"
 	/>
 	<meta name="image" property="og:image" content={meta.image} />
+	<meta property="og:image:alt" content={meta.title} />
 	<meta name="theme-color" content="#000000" />
 	{#if meta.noindex}
 		<meta name="robots" content="noindex" />
 	{:else if meta.canonical}
 		<link rel="canonical" href={meta.canonical} />
+		<!-- Full-size pictures and full-length quotes in search results and AI answers -->
+		<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 	{/if}
 	<!-- OG -->
+	<meta property="og:site_name" content="Syntax" />
+	<meta property="og:locale" content="en_US" />
 	{#if meta.published}
 		<meta property="og:type" content="article" />
 		<meta property="article:published_time" content={meta.published} />

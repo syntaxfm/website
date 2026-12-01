@@ -34,9 +34,13 @@
 	});
 </script>
 
+<svelte:head>
+	<svelte:element this={"script"} type="application/ld+json">{data.schema_json}</svelte:element>
+</svelte:head>
+
 <article class="issue">
 	<header class="issue-header">
-		<h2 class="h6 issue-subject">{data.title}</h2>
+		<h1 class="h6 issue-subject">{data.title}</h1>
 		<p class="fs-caption issue-meta">
 			You are viewing the Newsletter Archive. Published {format(
 				new Date(data.published_at),

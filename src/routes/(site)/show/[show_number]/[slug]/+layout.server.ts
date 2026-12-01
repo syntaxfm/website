@@ -13,6 +13,7 @@ import {
 import { get_show_detail_query } from '$server/shows/shows_queries';
 import { markdown_to_content } from '#lib/content/markdown_to_content.server.ts';
 import { parse_show_number } from '#lib/utils/parse_show_number.ts';
+import { episode_summary } from '#lib/seo/description.ts';
 import { episode_dates } from '#lib/seo/structured_data.ts';
 import type { LayoutServerLoad } from './$types';
 
@@ -41,6 +42,12 @@ async function load_show_page(show_number: number) {
 	return {
 		show: show_fields,
 		show_notes: markdown_to_content(show_notes),
+		summary: episode_summary({
+			number: show_fields.number,
+			title: show_fields.title,
+			show_notes,
+			ai_description: show_fields.aiShowNote?.description
+		}),
 		prev_next: prev_next.filter(has_show_number)
 	};
 }
@@ -51,7 +58,7 @@ export const load: LayoutServerLoad = async (event) => {
 	if (show_number === null) error(404, `This show does not exist.`);
 
 	const show_page = await edge_cached(
-		`show-page-3-${show_number}`,
+		`show-page-4-${show_number}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
 		() => load_show_page(show_number)
 	);
@@ -77,7 +84,7 @@ export const load: LayoutServerLoad = async (event) => {
 		event.setHeaders({ 'cache-control': 'private, no-store' });
 	}
 
-	const { show: show_fields, show_notes, prev_next } = show_page;
+	const { show: show_fields, show_notes, summary, prev_next } = show_page;
 	const is_transcript = url.pathname.endsWith('/transcript');
 	const show_path = `/show/${show_number}/${show_fields.slug}${is_transcript ? '/transcript' : ''}`;
 	// A wrong or cut-off slug (/show/900/13-new-css) is the same episode: one URL per page
@@ -87,6 +94,7 @@ export const load: LayoutServerLoad = async (event) => {
 	return {
 		show: show_fields,
 		show_notes,
+		summary,
 		prev_show: prev_next.find((s) => s.number === show_number - 1),
 		next_show: prev_next.find((s) => s.number === show_number + 1),
 		meta: {
@@ -94,7 +102,10 @@ export const load: LayoutServerLoad = async (event) => {
 			image: `${url.origin}/og/${show_number}.jpg`,
 			url: canonical_url,
 			canonical: canonical_url,
-			description: show_fields.aiShowNote?.description,
+			// The transcript's own, so the two pages don't compete for the same one
+			description: is_transcript
+				? `Full transcript of Syntax #${show_number}, with speakers and timestamps. ${summary}`
+				: summary,
 			...episode_dates(show_fields)
 		}
 	};

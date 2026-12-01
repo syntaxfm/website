@@ -6,7 +6,7 @@
 <!-- Manually render (site) layout around error -->
 <Layout>
 	<div>
-		<h2>Oopsie-daisy</h2>
+		<h1 class="h2">Oopsie-daisy</h1>
 		{#if page?.error?.message}
 			<p class="error">{page.error.message}</p>
 		{:else}

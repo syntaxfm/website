@@ -26,6 +26,7 @@ const STATIC_PATHS = [
 	'/potluck',
 	'/sickpicks',
 	'/snackpack',
+	'/links',
 	'/pages/privacy',
 	'/pages/terms-of-service',
 	'/pages/giveaway-rules'
@@ -47,12 +48,12 @@ async function load_sitemap_rows() {
 			.leftJoin(content, eq(content.id, show.content_id))
 			.leftJoin(transcript, eq(transcript.content_id, show.content_id))
 			.where(released_show_clause()),
-		// A guest or topic page changes when it gets a new episode
+		// A guest or topic page changes when it gets a new episode. A guest has no page until one is out.
 		db
 			.select({ name_slug: guest.name_slug, lastmod: max(show.date) })
 			.from(guest)
-			.leftJoin(contentGuest, eq(contentGuest.guest_id, guest.id))
-			.leftJoin(show, and(eq(show.content_id, contentGuest.content_id), released_show_clause()))
+			.innerJoin(contentGuest, eq(contentGuest.guest_id, guest.id))
+			.innerJoin(show, and(eq(show.content_id, contentGuest.content_id), released_show_clause()))
 			.groupBy(guest.name_slug),
 		db
 			.select({ slug: tag.slug, lastmod: max(content.published_at) })
@@ -100,7 +101,7 @@ export const GET: RequestHandler = async function GET({ setHeaders }) {
 	const [{ shows, guests, tags, videos }, snackpack_issues] = await Promise.all([
 		edge_cached(
 			// Served stale for up to a day: change the key when the rows change shape
-			'sitemap-rows-4',
+			'sitemap-rows-5',
 			{ fresh_seconds: 60 * 60, stale_seconds: 60 * 60 * 24 },
 			load_sitemap_rows
 		),

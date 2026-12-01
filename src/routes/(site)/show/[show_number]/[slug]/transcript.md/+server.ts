@@ -3,6 +3,7 @@ import { db } from '$server/db/client';
 import { edge_cached } from '$server/edge_cache';
 import { get_show_detail_query } from '$server/shows/shows_queries';
 import { parse_show_number } from '#lib/utils/parse_show_number.ts';
+import { episode_summary } from '#lib/seo/description.ts';
 import { transcript_markdown } from '#lib/transcript/transcript_markdown.ts';
 import {
 	getSlimUtterances,
@@ -44,7 +45,12 @@ async function load_transcript_source(show_number: number) {
 			status: show_row.meta?.status ?? 'DRAFT',
 			published_at: show_row.meta?.published_at ?? null
 		},
-		description: show_row.aiShowNote?.description ?? null,
+		description: episode_summary({
+			number: show_number,
+			title: show_row.title,
+			show_notes: show_row.show_notes,
+			ai_description: show_row.aiShowNote?.description
+		}),
 		topics: (show_row.aiShowNote?.summary ?? []).map(({ time, text }) => ({ time, text })),
 		people_on_show: people_on_show(
 			show_row.hosts.flatMap(({ profile }) => profile.name ?? []),
@@ -60,7 +66,7 @@ export const GET: RequestHandler = async function GET({ params, url, setHeaders 
 
 	// Fresh for 5 minutes, so fixes made in the admin show up soon
 	const source = await edge_cached(
-		`transcript-md-3-${show_number}`,
+		`transcript-md-4-${show_number}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 * 30 },
 		() => load_transcript_source(show_number)
 	);
@@ -92,6 +98,7 @@ export const GET: RequestHandler = async function GET({ params, url, setHeaders 
 			title: source.title,
 			transcript_url: `${episode_url}/transcript`,
 			episode_url,
+			terms_url: `${url.origin}/pages/terms-of-service#quoting-syntax`,
 			published: new Date(source.release.published_at ?? ''),
 			description: source.description,
 			topics: source.topics,

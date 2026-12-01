@@ -45,7 +45,7 @@
 		{show}
 		{passages}
 		topics={show.aiShowNote?.summary ?? []}
-		description={show.aiShowNote?.description}
+		description={data.summary}
 	/>
 {:else}
 	<p>Transcript not available yet! We have the AI robots on the job, check back soon!</p>

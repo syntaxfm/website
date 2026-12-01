@@ -4,6 +4,7 @@ import { and, count, desc, eq, isNotNull } from 'drizzle-orm';
 import { db } from '$server/db/client';
 import { edge_cached } from '$server/edge_cache';
 import { content, content_tags, show, tag } from '$server/db/schema';
+import { episode_summary } from '#lib/seo/description.ts';
 import { llms_txt } from '#lib/seo/llms_txt.ts';
 import {
 	has_show_number,
@@ -21,7 +22,7 @@ async function load_llms_rows() {
 	const [episode_count, latest, topics] = await Promise.all([
 		db.$count(show, released),
 		db.query.show.findMany({
-			columns: { number: true, title: true, slug: true },
+			columns: { number: true, title: true, slug: true, show_notes: true },
 			where: released,
 			orderBy: [desc(show.number)],
 			limit: LATEST_EPISODE_COUNT,
@@ -47,7 +48,12 @@ async function load_llms_rows() {
 			number: episode.number,
 			title: episode.title,
 			slug: episode.slug,
-			description: episode.aiShowNote?.description ?? null,
+			description: episode_summary({
+				number: episode.number,
+				title: episode.title,
+				show_notes: episode.show_notes,
+				ai_description: episode.aiShowNote?.description
+			}),
 			has_transcript: Boolean(episode.transcript)
 		})),
 		topics: topics.flatMap((topic) => (topic.slug ? [{ ...topic, slug: topic.slug }] : []))
@@ -56,7 +62,7 @@ async function load_llms_rows() {
 
 export const GET: RequestHandler = async function GET({ setHeaders }) {
 	const rows = await edge_cached(
-		'llms-txt-rows-2',
+		'llms-txt-rows-3',
 		{ fresh_seconds: 60 * 60, stale_seconds: 60 * 60 * 24 },
 		load_llms_rows
 	);

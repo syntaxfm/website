@@ -10,12 +10,13 @@ import { edge_cached } from '$server/edge_cache';
 import { released_content_clause } from '$server/content/released';
 import { content } from '$server/db/schema';
 import { get_watch_url_from_url } from '#lib/videos/utils.ts';
+import { clip_description } from '#lib/seo/description.ts';
 import { read_video_description, to_iso_duration } from '#lib/videos/video_description.ts';
 import type { PlayerVideo } from '$state/player_utils';
 import type { LayoutServerLoad } from './$types';
 
-// Meta descriptions past this get cut off in search results
-const META_DESCRIPTION_LENGTH = 160;
+// Long enough to say everything, short enough not to repeat the whole page in its JSON-LD
+const MAX_SCHEMA_DESCRIPTION_LENGTH = 500;
 
 // A YouTube video's page (synced by src/server/video/video_sync.ts). Edge cached like episode
 // pages: new captions show within five minutes.
@@ -89,16 +90,16 @@ export const load: LayoutServerLoad = async ({ params, url }) => {
 
 	return {
 		video,
+		summary: clip_description(summary, MAX_SCHEMA_DESCRIPTION_LENGTH),
 		player_video,
 		meta: {
 			title: `${is_transcript ? 'Transcript: ' : ''}${video.title} - Syntax`,
 			image: video.thumbnail,
 			url: canonical,
 			canonical,
-			description:
-				summary.length > META_DESCRIPTION_LENGTH
-					? `${summary.slice(0, META_DESCRIPTION_LENGTH - 1).trimEnd()}…`
-					: summary || undefined,
+			description: is_transcript
+				? `Full transcript of the Syntax video “${video.title}”, with timestamps. ${summary}`
+				: summary || `${video.title}: a video from Syntax, the web development podcast.`,
 			published: new Date(video.published_at).toISOString(),
 			modified: new Date(video.updated_at).toISOString()
 		},

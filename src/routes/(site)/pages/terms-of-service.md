@@ -1,6 +1,6 @@
-## Syntax Terms of Service
+# Syntax Terms of Service
 
-_Last Updated: 08/30/2023_
+_Last Updated: 12/01/2026_
 
 ### Introduction
 

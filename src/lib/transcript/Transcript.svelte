@@ -8,6 +8,7 @@
 		type TopicSummary
 	} from '#lib/transcript/utils.ts';
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { audio_timeline_time, player } from '$state/player';
 	import format_time, { tsToS } from '$utilities/format_time';
 	import Squiggle from './Squiggle.svelte';
@@ -216,6 +217,12 @@
 		</section>
 	{/each}
 </div>
+
+<p class="fs-caption">
+	Quote it with credit and a link. <a href={`${resolve('pages/terms-of-service')}#quoting-syntax`}
+		>Quoting Syntax</a
+	>
+</p>
 
 <style lang="postcss">
 	.timeline {

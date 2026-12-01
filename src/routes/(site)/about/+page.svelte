@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import Icon from '#lib/Icon.svelte';
 	import TeamMember from '#lib/about/TeamMember.svelte';
+	import { organization_schema, to_json_ld } from '#lib/seo/structured_data.ts';
 	import mesh from '$assets/about/mesh.svg';
 	import wes from '$assets/team/wes.webp';
 	import scott from '$assets/team/scott.webp';
@@ -15,6 +17,12 @@
 	import runonlove from '$assets/runonlove.jpg';
 	import komatsu from '$assets/komatsu.jpeg';
 </script>
+
+<svelte:head>
+	<svelte:element this={"script"} type="application/ld+json"
+		>{to_json_ld(organization_schema(page.url.origin))}</svelte:element
+	>
+</svelte:head>
 
 <div class="about">
 	<h1 class="h1 fv-700-i">About us</h1>

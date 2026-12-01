@@ -1,6 +1,8 @@
 // schema.org JSON-LD, so search engines and AI agents can read who, what and when without guessing.
 import { PODCAST_FEED_URL, PODCAST_LINKS, SITE_DESCRIPTION } from '$const';
 import { get_faces_from_show, type Face } from '#lib/hosts/hosts_utils.ts';
+import { SOCIAL_PLATFORMS } from '#lib/social/platforms.ts';
+import { get_id_from_url } from '#lib/videos/utils.ts';
 import type { Guest, Host, Link } from '$server/db/types';
 
 type JsonLd = { [key: string]: unknown };
@@ -14,7 +16,8 @@ export type EpisodeSchemaShow = {
 	slug: string;
 	date: DateValue;
 	url: string;
-	aiShowNote?: { description: string; links?: Pick<Link, 'name' | 'url'>[] } | null;
+	youtube_url?: string | null;
+	aiShowNote?: { links?: Pick<Link, 'name' | 'url'>[] } | null;
 	guests: { guest: Pick<Guest, 'name' | 'name_slug' | 'twitter' | 'github' | 'url'> }[];
 	hosts: { profile: Pick<Host, 'name' | 'username'> }[];
 	meta?: {
@@ -29,11 +32,88 @@ function series_id(site_url: string): string {
 	return `${site_url}/#series`;
 }
 
-function host_person(host: Face): JsonLd {
+function organization_id(site_url: string): string {
+	return `${site_url}/#organization`;
+}
+
+// Enough of Syntax for a page that isn't about it; Home has the rest under the same @id
+function publisher(site_url: string): JsonLd {
+	return {
+		'@type': 'Organization',
+		'@id': organization_id(site_url),
+		name: 'Syntax',
+		url: site_url,
+		logo: `${site_url}/android-chrome-512x512.png`
+	};
+}
+
+// What may be quoted, and how to credit it
+function usage_info(site_url: string): string {
+	return `${site_url}/pages/terms-of-service#quoting-syntax`;
+}
+
+// Where else the hosts are, by GitHub name. Anyone else has just their GitHub.
+const HOST_LINKS: Readonly<Record<string, readonly string[]>> = {
+	wesbos: ['https://x.com/wesbos', 'https://wesbos.com'],
+	stolinski: ['https://x.com/stolinski'],
+	w3cj: ['https://x.com/coding_garden', 'https://coding.garden']
+};
+
+function host_person(host: Face, site_url: string): JsonLd {
 	return {
 		'@type': 'Person',
 		name: host.name,
-		sameAs: host.github ? [`https://github.com/${host.github}`] : undefined
+		url: `${site_url}/about`,
+		sameAs: host.github
+			? [`https://github.com/${host.github}`, ...(HOST_LINKS[host.github] ?? [])]
+			: undefined
+	};
+}
+
+export type Breadcrumb = { name: string; path: string };
+
+/** Where a page sits, from Home down to the page itself. */
+export function breadcrumb_schema(crumbs: readonly Breadcrumb[], site_url: string): JsonLd {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [{ name: 'Syntax', path: '/' }, ...crumbs].map(({ name, path }, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			name,
+			item: path === '/' ? site_url : `${site_url}${path}`
+		}))
+	};
+}
+
+/** Syntax itself, for Home and About. */
+export function organization_schema(site_url: string): JsonLd {
+	return {
+		'@context': 'https://schema.org',
+		...publisher(site_url),
+		description: SITE_DESCRIPTION,
+		founder: get_faces_from_show({ hosts: [], guests: [] }).map((host) =>
+			host_person(host, site_url)
+		),
+		parentOrganization: { '@type': 'Organization', name: 'Sentry', url: 'https://sentry.io' },
+		sameAs: [
+			...PODCAST_LINKS.filter((link) => link.href !== PODCAST_FEED_URL).map((link) => link.href),
+			...SOCIAL_PLATFORMS.map((platform) => platform.href)
+		]
+	};
+}
+
+/** The site, for Home: the name search engines show for it. */
+export function website_schema(site_url: string): JsonLd {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		'@id': `${site_url}/#website`,
+		name: 'Syntax',
+		alternateName: ['Syntax.fm', 'Syntax Podcast'],
+		url: site_url,
+		inLanguage: 'en',
+		publisher: { '@id': organization_id(site_url) }
 	};
 }
 
@@ -82,13 +162,21 @@ export function podcast_series_schema(site_url: string): JsonLd {
 		image: `${site_url}/syntax-banner.png`,
 		inLanguage: 'en',
 		webFeed: PODCAST_FEED_URL,
-		author: hosts.map(host_person),
+		author: hosts.map((host) => host_person(host, site_url)),
+		publisher: publisher(site_url),
 		sameAs: PODCAST_LINKS.filter((link) => link.href !== PODCAST_FEED_URL).map((link) => link.href)
 	};
 }
 
-/** One episode. Its url is always the canonical one, whichever slug the visitor came in on. */
-export function podcast_episode_schema(show: EpisodeSchemaShow, site_url: string): JsonLd {
+/**
+ * One episode. Its url is always the canonical one, whichever slug the visitor came in on.
+ * `description` is the episode's summary (episode_summary).
+ */
+export function podcast_episode_schema(
+	show: EpisodeSchemaShow,
+	description: string,
+	site_url: string
+): JsonLd {
 	const episode_url = `${site_url}/show/${show.number}/${show.slug}`;
 	const hosts = get_faces_from_show(show).filter((face) => face.type === 'host');
 	const guests = show.guests.map(({ guest }) => guest_person(guest, site_url));
@@ -117,6 +205,24 @@ export function podcast_episode_schema(show: EpisodeSchemaShow, site_url: string
 				}
 			]
 		: undefined;
+	const youtube_id = get_id_from_url(show.youtube_url);
+	const video = youtube_id
+		? {
+				'@type': 'VideoObject',
+				'@id': `${episode_url}#video`,
+				name: show.title,
+				description,
+				// Not every video has the largest picture; they all have this one
+				thumbnailUrl: [
+					`https://i.ytimg.com/vi/${youtube_id}/maxresdefault.jpg`,
+					`https://i.ytimg.com/vi/${youtube_id}/hqdefault.jpg`
+				],
+				uploadDate: published,
+				embedUrl: `https://www.youtube.com/embed/${youtube_id}`,
+				contentUrl: `https://www.youtube.com/watch?v=${youtube_id}`,
+				publisher: publisher(site_url)
+			}
+		: undefined;
 
 	return {
 		'@context': 'https://schema.org',
@@ -127,7 +233,7 @@ export function podcast_episode_schema(show: EpisodeSchemaShow, site_url: string
 		episodeNumber: show.number,
 		datePublished: published,
 		dateModified: modified,
-		description: show.aiShowNote?.description,
+		description,
 		image: `${site_url}/og/${show.number}.jpg`,
 		inLanguage: 'en',
 		associatedMedia: {
@@ -142,7 +248,10 @@ export function podcast_episode_schema(show: EpisodeSchemaShow, site_url: string
 			url: site_url,
 			webFeed: PODCAST_FEED_URL
 		},
-		author: hosts.map(host_person),
+		video,
+		author: hosts.map((host) => host_person(host, site_url)),
+		publisher: publisher(site_url),
+		usageInfo: usage_info(site_url),
 		contributor: guests.length > 0 ? guests : undefined,
 		about: tags.length > 0 ? tags : undefined,
 		mentions: links.length > 0 ? links : undefined,
@@ -190,7 +299,8 @@ export function video_object_schema(video: VideoSchemaVideo, site_url: string): 
 						userInteractionCount: video.view_count
 					},
 		about: tags.length > 0 ? tags : undefined,
-		publisher: { '@type': 'Organization', name: 'Syntax', url: site_url }
+		publisher: publisher(site_url),
+		usageInfo: usage_info(site_url)
 	};
 }
 
@@ -214,7 +324,9 @@ const MAX_LISTED_EPISODES = 50;
 export function topic_page_schema(
 	topic: { name: string; slug: string; description: string },
 	episodes: readonly EpisodeReference[],
-	site_url: string
+	site_url: string,
+	// Every episode on the topic, when `episodes` is one page of them
+	episode_count = episodes.length
 ): JsonLd {
 	const url = `${site_url}/tags/${topic.slug}`;
 	const listed = episodes.slice(0, MAX_LISTED_EPISODES);
@@ -226,11 +338,11 @@ export function topic_page_schema(
 		name: `${topic.name} episodes`,
 		description: topic.description,
 		inLanguage: 'en',
-		isPartOf: { '@type': 'WebSite', name: 'Syntax', url: site_url },
+		isPartOf: { '@type': 'WebSite', '@id': `${site_url}/#website`, name: 'Syntax', url: site_url },
 		about: { '@type': 'Thing', name: topic.name },
 		mainEntity: {
 			'@type': 'ItemList',
-			numberOfItems: episodes.length,
+			numberOfItems: episode_count,
 			itemListOrder: 'https://schema.org/ItemListOrderDescending',
 			itemListElement: listed.map((episode, index) => ({
 				'@type': 'ListItem',
@@ -264,11 +376,42 @@ export function guest_page_schema(
 	};
 }
 
+export type NewsletterSchemaIssue = {
+	id: string | number;
+	title: string;
+	published_at: string;
+	// The issue as plain text: the page shows the email in a frame, which agents can't read
+	text: string;
+};
+
+/** A Snack Pack issue. */
+export function newsletter_issue_schema(issue: NewsletterSchemaIssue, site_url: string): JsonLd {
+	const url = `${site_url}/snackpack/${issue.id}`;
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		'@id': `${url}#article`,
+		url,
+		mainEntityOfPage: url,
+		headline: issue.title,
+		datePublished: new Date(issue.published_at).toISOString(),
+		image: `${site_url}/syntax-banner.png`,
+		inLanguage: 'en',
+		articleBody: issue.text,
+		author: publisher(site_url),
+		publisher: publisher(site_url),
+		usageInfo: usage_info(site_url),
+		isPartOf: { '@type': 'Periodical', name: 'Syntax Snack Pack', url: `${site_url}/snackpack` }
+	};
+}
+
 /**
  * JSON for a `<script type="application/ld+json">`. `<` and `&` become JSON unicode escapes: the
  * text can never close the script element and is left untouched by Svelte's text escaping, while
  * JSON parsers decode it back to the same data.
  */
-export function to_json_ld(schema: JsonLd): string {
-	return JSON.stringify(schema).replaceAll('<', '\\u003c').replaceAll('&', '\\u0026');
+export function to_json_ld(...schemas: JsonLd[]): string {
+	return JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)
+		.replaceAll('<', '\\u003c')
+		.replaceAll('&', '\\u0026');
 }

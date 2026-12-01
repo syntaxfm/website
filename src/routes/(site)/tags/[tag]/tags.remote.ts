@@ -14,7 +14,12 @@ import {
 } from '$server/db/schema';
 import { edge_cached } from '$server/edge_cache';
 import { feed_card_query } from '#lib/feed/feed_queries.ts';
-import { pick_key_moments, whole_word_pattern, type KeyMomentRow } from '#lib/seo/hubs.ts';
+import {
+	pick_key_moments,
+	TAG_PAGE_SIZE,
+	whole_word_pattern,
+	type KeyMomentRow
+} from '#lib/seo/hubs.ts';
 import { released_show_clause, with_complete_show } from '$server/content/released';
 
 // Moments are picked one per episode from the newest matches, so a handful of rows is plenty
@@ -55,9 +60,14 @@ function find_key_moments(slug: string, name: string): Promise<KeyMomentRow[]> {
 		);
 }
 
-// Edge cached like the Home feed. The tag and its content are asked for at once: each query is
-// a ~100 ms round trip to the database.
-export const get_content_by_tag = query(v.string(), async (slug) => {
+const tag_page_schema = v.object({
+	slug: v.string(),
+	page: v.pipe(v.number(), v.integer(), v.minValue(1))
+});
+
+// Edge cached like the Home feed, every item at once. The tag and its content are asked for at once:
+// each query is a ~100 ms round trip to the database.
+export const get_content_by_tag = query(tag_page_schema, async ({ slug, page }) => {
 	const data = await edge_cached(
 		`tag-feed-2-${slug}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
@@ -95,5 +105,16 @@ export const get_content_by_tag = query(v.string(), async (slug) => {
 	);
 
 	if (!data.tag) error(404, 'Tag not found');
-	return { tag: data.tag, items: data.items, key_moments: data.key_moments };
+	const start = (page - 1) * TAG_PAGE_SIZE;
+	if (page > 1 && start >= data.items.length) error(404, 'Not found');
+	return {
+		tag: data.tag,
+		items: data.items.slice(start, start + TAG_PAGE_SIZE),
+		total: data.items.length,
+		episode_count: data.items.filter((item) => item.type === 'PODCAST').length,
+		video_count: data.items.filter((item) => item.type === 'VIDEO').length,
+		// The newest of everything, whichever page this is
+		latest: data.items[0] ?? null,
+		key_moments: data.key_moments
+	};
 });

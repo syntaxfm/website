@@ -1,14 +1,17 @@
 import { PUBLIC_URL } from '$app/env/public';
 import { PRODUCTION_HOST } from '$const';
 
-// Only the production site is crawlable; betas and previews would show up as duplicate content
+// Only the production site is crawlable; betas and previews would show up as duplicate content.
+// Search and AI crawlers are all welcome (the terms allow quoting with credit), so there are no
+// rules by name: one group everyone reads can't go out of date.
 
 export const GET = async function GET({ setHeaders }) {
 	const robots_txt =
 		PUBLIC_URL === PRODUCTION_HOST
 			? `User-agent: *
 Disallow: /admin
-Disallow: /haters
+Disallow: /login
+Disallow: /logout
 Disallow: /api
 
 Sitemap: https://${PUBLIC_URL}/sitemap.xml`

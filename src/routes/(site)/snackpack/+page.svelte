@@ -12,6 +12,8 @@
 	const issues = await get_newsletter_archive();
 </script>
 
+<h1 class="visually-hidden">Snack Pack: the Syntax newsletter</h1>
+
 <NewsletterBanner count={get_subscriber_count()} />
 <NewsletterPromo />
 

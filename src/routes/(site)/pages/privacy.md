@@ -1,4 +1,4 @@
-## Privacy Policy
+# Privacy Policy
 
 _Last updated: May 19th 2025_
 

@@ -5,6 +5,10 @@
 // left out of the sitemap. Most library tags (src/server/tags) are on a single item.
 export const MIN_ITEMS_TO_INDEX_TAG = 3;
 
+// Items on one page of a topic. The biggest topics have 400: 1.6 MB of HTML, and Google stops
+// reading a page at 2 MB.
+export const TAG_PAGE_SIZE = 30;
+
 export type KeyMomentRow = {
 	show_number: number;
 	show_slug: string;
@@ -47,7 +51,10 @@ export function topic_description(
 		counts.videos > 0 && count_label(counts.videos, 'video', 'videos')
 	].filter(Boolean);
 	const what = parts.length > 0 ? parts.join(' and ') : 'Nothing yet';
-	const latest = latest_title ? ` Latest: ${latest_title}.` : '';
+	// A title can end its own sentence ("Can we still be proud of what we build?")
+	const latest = latest_title
+		? ` Latest: ${latest_title}${/[.!?]$/.test(latest_title) ? '' : '.'}`
+		: '';
 	return `${what} about ${name} from Syntax, the web development podcast with Wes Bos and Scott Tolinski.${latest}`;
 }
 

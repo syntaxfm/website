@@ -4,6 +4,12 @@ import { CONVERT_KIT_SECRET } from '$app/env/private';
 import { edge_cached } from '$server/edge_cache';
 import type { Broadcast } from '$server/newsletter/kit';
 import { parseSubject } from '#lib/newsletter/parse-subject.ts';
+import {
+	breadcrumb_schema,
+	newsletter_issue_schema,
+	to_json_ld
+} from '#lib/seo/structured_data.ts';
+import { html_to_text } from '#lib/utils/html_to_text.ts';
 
 // Wrap the email body in a full document so it renders standalone inside the
 // iframe: <base target="_blank"> sends every link to a new tab, and the email's
@@ -24,7 +30,12 @@ async function fetch_broadcast(issue_id: string) {
 	return broadcast ?? null;
 }
 
-export const load: PageServerLoad = async function ({ params }) {
+// Kit's broadcast ids. Anything else would be put in a Kit URL.
+const ISSUE_ID = /^[0-9]{1,12}$/;
+
+export const load: PageServerLoad = async function ({ params, url }) {
+	if (!ISSUE_ID.test(params.issue_id)) error(404, 'Not found');
+
 	const month = 60 * 60 * 24 * 30;
 	const broadcast = await edge_cached(
 		`newsletter-issue-${params.issue_id}`,
@@ -45,6 +56,9 @@ export const load: PageServerLoad = async function ({ params }) {
 	// title (stripped of the redundant "Snack Pack" / "Issue #" boilerplate).
 	const { title } = parseSubject(broadcast.subject);
 
+	const text = html_to_text(broadcast.content);
+	const issue_url = `/snackpack/${broadcast.id}`;
+
 	return {
 		id: broadcast.id,
 		title,
@@ -52,7 +66,18 @@ export const load: PageServerLoad = async function ({ params }) {
 		html: asEmailDocument(broadcast.content),
 		meta: {
 			title: `${title} — Syntax Snack Pack`,
+			description: broadcast.description || text,
 			published: new Date(published_at).toISOString()
-		}
+		},
+		schema_json: to_json_ld(
+			newsletter_issue_schema({ id: broadcast.id, title, published_at, text }, url.origin),
+			breadcrumb_schema(
+				[
+					{ name: 'Snack Pack', path: '/snackpack' },
+					{ name: title, path: issue_url }
+				],
+				url.origin
+			)
+		)
 	};
 };

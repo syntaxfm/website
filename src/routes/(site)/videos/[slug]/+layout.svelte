@@ -3,7 +3,7 @@
 	import PostBody from '#lib/articles/PostBody.svelte';
 	import PageTitle from '#lib/layout/PageTitle.svelte';
 	import { VIDEO_LABEL } from '#lib/shows/show_label.ts';
-	import { to_json_ld, video_object_schema } from '#lib/seo/structured_data.ts';
+	import { breadcrumb_schema, to_json_ld, video_object_schema } from '#lib/seo/structured_data.ts';
 	import VideoBezel from '#lib/videos/VideoBezel.svelte';
 	import YoutubeEmbed from '#lib/videos/YoutubeEmbed.svelte';
 	import { get_media_path } from '$state/player_utils';
@@ -19,13 +19,23 @@
 					youtube_id: video.youtube_id,
 					slug: video.slug,
 					title: video.title,
-					description: data.meta.description ?? '',
+					description: data.summary,
 					thumbnail: video.thumbnail,
 					published_at: video.published_at,
 					duration: data.duration,
 					view_count: video.view_count,
 					tags: video.tags
 				},
+				page.url.origin
+			),
+			breadcrumb_schema(
+				[
+					{ name: 'Episodes and videos', path: '/videos' },
+					{ name: video.title, path: get_media_path(player_video) },
+					...(page.url.pathname.endsWith('/transcript')
+						? [{ name: 'Transcript', path: `${get_media_path(player_video)}/transcript` }]
+						: [])
+				],
 				page.url.origin
 			)
 		)

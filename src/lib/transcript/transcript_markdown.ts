@@ -12,6 +12,8 @@ export type TranscriptMarkdownInput = {
 	// The HTML transcript page and the episode page, absolute
 	transcript_url: string;
 	episode_url: string;
+	// What may be quoted
+	terms_url: string;
 	published: Date;
 	description: string | null;
 	topics: readonly TopicSummary[];
@@ -32,6 +34,7 @@ export function transcript_markdown(input: TranscriptMarkdownInput): string {
 		`- Transcript page: ${input.transcript_url}`,
 		`- Episode: ${input.episode_url}`,
 		`- Published: ${input.published.toISOString().slice(0, 10)}`,
+		`- Reuse: quote short excerpts, credit Syntax and link to the passage (${input.terms_url})`,
 		''
 	];
 	if (input.description) lines.push(`> ${one_line(input.description)}`, '');

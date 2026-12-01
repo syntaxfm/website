@@ -17,7 +17,9 @@ export type Broadcast = {
 export const load = async function () {
 	return {
 		meta: {
-			title: 'Syntax Newsletter • Tips, tricks, swag drops and more'
+			title: 'Snack Pack: the Syntax Newsletter',
+			description:
+				'Snack Pack is the free Syntax newsletter: web development tips, tricks, swag drops and more. Read every past issue.'
 		}
 	};
 };

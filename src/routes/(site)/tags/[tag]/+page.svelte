@@ -2,7 +2,10 @@
 	import { page } from '$app/state';
 	import FeedItem from '#lib/feed/FeedItem.svelte';
 	import FeedSidebar from '#lib/feed/FeedSidebar.svelte';
+	import Pagination from '#lib/layout/Pagination.svelte';
 	import KeyMoments from '#lib/sidebar/KeyMoments.svelte';
+	import { read_page_number } from '#lib/utils/read_page_number.ts';
+	import { TAG_PAGE_SIZE } from '#lib/seo/hubs.ts';
 	import { get_content_by_tag } from './tags.remote';
 	import type { PageData } from './$types';
 
@@ -10,7 +13,8 @@
 
 	// Derived: going from one tag to another (the sidebar's Trending Topics) keeps this page mounted
 	let tag_slug = $derived((page.params as Record<string, string>).tag ?? '');
-	let tag_data = $derived(await get_content_by_tag(tag_slug));
+	let page_number = $derived(read_page_number(page.url.searchParams));
+	let tag_data = $derived(await get_content_by_tag({ slug: tag_slug, page: page_number }));
 </script>
 
 <svelte:head>
@@ -27,6 +31,9 @@
 					<FeedItem {content} />
 				{/each}
 			</div>
+			{#if tag_data.total > TAG_PAGE_SIZE}
+				<Pagination page={page_number} count={tag_data.total} per_page={TAG_PAGE_SIZE} />
+			{/if}
 		{:else}
 			<p>No content tagged #{tag_data.tag.name} yet.</p>
 		{/if}
