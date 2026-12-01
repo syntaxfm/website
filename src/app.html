@@ -35,7 +35,7 @@
 
 		<script>
 			// A deploy replaces the build's files, so a page from just before it can ask for ones that
-			// are gone. It loads again, once, to get the new build.
+			// are gone. It loads again, once, past the cached copy of itself.
 			(function () {
 				function reload_once() {
 					try {
@@ -45,7 +45,14 @@
 					} catch {
 						return;
 					}
-					location.reload();
+					var fresh = new URL(location.href);
+					fresh.searchParams.set('fresh', Date.now().toString(36));
+					location.replace(fresh);
+				}
+				var here = new URL(location.href);
+				if (here.searchParams.has('fresh')) {
+					here.searchParams.delete('fresh');
+					history.replaceState(history.state, '', here);
 				}
 				addEventListener(
 					'error',

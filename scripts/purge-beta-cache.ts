@@ -1,7 +1,9 @@
 // Runs after `alchemy deploy` (pnpm deploy:beta). The Worker caches pages in Cloudflare's edge
 // cache, and a cached page names the JS/CSS files of the build that rendered it. A deploy
 // replaces those files, so pages cached before it would load missing files (404s, no hydration).
-// Purging the beta hostname makes the next request render with the new build. Uses Alchemy's
+// Purging the beta hostname makes the next request render with the new build. The old build still
+// answers here and there for a minute after a deploy, and a page it renders then would be cached
+// again, so it purges a second time once that's over. Uses Alchemy's
 // Cloudflare login, so it needs no token of its own.
 import * as Cloudflare from '@alchemy.run/cloudflare';
 import * as Auth from 'alchemy/Auth';
@@ -12,6 +14,8 @@ import * as Layer from 'effect/Layer';
 import * as Redacted from 'effect/Redacted';
 
 const BETA_HOST = 'beta.syntax.fm';
+// How long Cloudflare takes to move everywhere to a new build
+const ROLLOUT_WAIT = '75 seconds';
 const SYNTAX_ZONE_ID = '8ae25a4028e93b0cbb671435aab8acb0'; // syntax.fm
 
 const purge = Effect.gen(function* () {
@@ -47,6 +51,8 @@ const purge = Effect.gen(function* () {
 
 await Effect.runPromise(
 	purge.pipe(
+		Effect.andThen(Effect.sleep(ROLLOUT_WAIT)),
+		Effect.andThen(purge),
 		Effect.provide(
 			Cloudflare.CloudflareApiLive().pipe(
 				Layer.orDie,

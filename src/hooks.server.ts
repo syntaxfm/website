@@ -171,10 +171,7 @@ const page_cache: Handle = async function ({ event, resolve }) {
 	}
 	if (response.status !== 200 || response.headers.has('cache-control')) return response;
 
-	// Two headers: the zone's Browser Cache TTL turns `max-age=0` into four hours on a cached page, and
-	// a page kept that long asks for a build that's gone
-	response.headers.set('cache-control', 'no-cache');
-	response.headers.set('cloudflare-cdn-cache-control', `public, s-maxage=${PAGE_CACHE_SECONDS}`);
+	response.headers.set('cache-control', `public, max-age=0, s-maxage=${PAGE_CACHE_SECONDS}`);
 	if (!is_page) return response;
 
 	const html = (await response.text()).replace(SENTRY_TRACE_TAGS, '');
