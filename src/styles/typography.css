@@ -150,4 +150,13 @@
 	.fv-900-i {
 		font-variation-settings: var(--fv-900-italic);
 	}
+
+	/* Code from show notes scrolls in its own box, or wraps in a line, instead of widening the page */
+	pre {
+		overflow-x: auto;
+	}
+
+	:not(pre) > code {
+		overflow-wrap: anywhere;
+	}
 }

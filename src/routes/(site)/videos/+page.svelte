@@ -71,6 +71,8 @@
 			onchange={(is_grid) => (view = is_grid ? 'grid' : 'list')}
 			on_icon="grid"
 			off_icon="list"
+			on_label="Grid"
+			off_label="List"
 			checked={view === 'grid'}
 		/>
 	</div>

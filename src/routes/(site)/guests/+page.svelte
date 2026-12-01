@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { github_avatar } from '#lib/utils/github_avatar.ts';
 	import get_show_path from '$utilities/slug';
 	import { resolve } from '$app/paths';
 	import HostSocialLink from '#lib/hosts/HostSocialLink.svelte';
@@ -102,7 +103,7 @@
 						aria-hidden="true"
 					>
 						<img
-							src={`https://github.com/${guest.github || 'null'}.png`}
+							src={github_avatar(guest.github, 300)}
 							alt={guest.name}
 							width="300"
 							height="300"

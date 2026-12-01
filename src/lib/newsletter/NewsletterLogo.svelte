@@ -5,7 +5,7 @@
 <!--
 	Snack Pack title graphic. "Syntax." is the vector wordmark traced in Figma;
 	"Snack Pack" is set live in the brand MD IO face so it stays crisp at any size.
-	The grit knockout reuses the site's own grit shapes (see /svg/grit.svg) so the
+	The grit knockout reuses the site's own grit shapes (see $assets/grit-light.svg) so the
 	texture reads through to whatever sits behind each shape.
 -->
 <svg

@@ -41,27 +41,48 @@
 		</ul>
 	</div>
 	<div class="social-links">
-		<a target="_blank" rel="noopener" href="https://x.com/syntaxfm"
+		<a target="_blank" rel="noopener" aria-label="Syntax on X" href="https://x.com/syntaxfm"
 			><Icon name="twitter" width={24} height={24} weight={1.5} /></a
 		>
 
-		<a target="_blank" rel="noopener" href="https://github.com/syntaxfm"
+		<a
+			target="_blank"
+			rel="noopener"
+			aria-label="Syntax on GitHub"
+			href="https://github.com/syntaxfm"
 			><Icon name="github" width={24} height={24} weight={1.5} /></a
 		>
 
-		<a target="_blank" rel="noopener" href="https://discord.gg/W5y68HMfZV"
+		<a
+			target="_blank"
+			rel="noopener"
+			aria-label="Syntax on Discord"
+			href="https://discord.gg/W5y68HMfZV"
 			><Icon name="discord" width={24} height={24} weight={1.5} /></a
 		>
 
-		<a target="_blank" rel="noopener" href="https://www.youtube.com/@syntaxfm"
+		<a
+			target="_blank"
+			rel="noopener"
+			aria-label="Syntax on YouTube"
+			href="https://www.youtube.com/@syntaxfm"
 			><Icon name="youtube" width={24} height={24} weight={1.5} /></a
 		>
 
-		<a target="_blank" rel="noopener" href="https://www.tiktok.com/@syntaxfm"
+		<a
+			target="_blank"
+			rel="noopener"
+			aria-label="Syntax on TikTok"
+			href="https://www.tiktok.com/@syntaxfm"
 			><Icon name="tiktok" width={24} height={24} weight={1.5} /></a
 		>
 
-		<a target="_blank" rel="noopener" href="https://www.instagram.com/syntax_fm/">
+		<a
+			target="_blank"
+			rel="noopener"
+			aria-label="Syntax on Instagram"
+			href="https://www.instagram.com/syntax_fm/"
+		>
 			<Icon name="instagram" width={24} height={24} weight={1.5} />
 		</a>
 	</div>

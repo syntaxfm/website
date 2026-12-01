@@ -33,6 +33,37 @@
 			}
 		</script>
 
+		<script>
+			// A deploy replaces the build's files, so a page from just before it can ask for ones that
+			// are gone. It loads again, once, to get the new build.
+			(function () {
+				function reload_once() {
+					try {
+						var last = Number(sessionStorage.getItem('build-reload') || 0);
+						if (Date.now() - last < 60000) return;
+						sessionStorage.setItem('build-reload', String(Date.now()));
+					} catch {
+						return;
+					}
+					location.reload();
+				}
+				addEventListener(
+					'error',
+					function (event) {
+						var el = event.target;
+						var url = el && (el.src || el.href);
+						if (typeof url === 'string' && url.includes('/_app/immutable/')) reload_once();
+					},
+					true
+				);
+				addEventListener('unhandledrejection', function (event) {
+					if (/dynamically imported module|Importing a module script failed/.test(event.reason)) {
+						reload_once();
+					}
+				});
+			})();
+		</script>
+
 		%syntax.analytics% %sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

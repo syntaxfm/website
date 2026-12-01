@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './style.css';
+	import grit from '$assets/grit-dark.svg';
 	import 'media-chrome';
 	import 'youtube-video-element';
 	import { Toaster } from 'svelte-french-toast';
@@ -63,6 +64,12 @@
 		});
 	});
 </script>
+
+<svelte:head>
+	<!-- Behind the player bar and Home's hero, often the largest thing to paint. Otherwise found only
+	     once the CSS has loaded. -->
+	<link rel="preload" as="image" type="image/svg+xml" href={grit} fetchpriority="high" />
+</svelte:head>
 
 <SiteFont />
 <Meta />

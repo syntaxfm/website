@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { github_avatar } from '#lib/utils/github_avatar.ts';
 	import HostSocialLink from './HostSocialLink.svelte';
 	interface Props {
 		guest?: boolean;
@@ -17,7 +18,7 @@
 <div class="person">
 	<figure>
 		<!--Kind of an interesting exemption to this: https://twitter.com/wesbos/status/1831327448266326385 -->
-		<img src={`https://github.com/${host.github}.png`} alt={host.name} role="presentation" />
+		<img src={github_avatar(host.github, 70)} alt="" width="70" height="70" decoding="async" />
 		<figcaption>
 			<p>
 				{#if guest}

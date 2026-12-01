@@ -29,7 +29,7 @@
 
 	// One column on phones, two from 660px, three from 966px, capped by the 1200px site column
 	const GRID_THUMBNAIL_SIZES =
-		'(min-width: 1264px) 380px, (min-width: 966px) 33vw, (min-width: 660px) 50vw, 100vw';
+		'(min-width: 1264px) 380px, (min-width: 966px) 30vw, (min-width: 660px) 45vw, calc(100vw - 4rem)';
 
 	let { show, type, href, onselect, data_has_node = false, preload_data = false }: Props = $props();
 	let show_href = $derived(

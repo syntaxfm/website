@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { github_avatar } from '#lib/utils/github_avatar.ts';
 	import Collage from '#lib/collage/Collage.svelte';
 	import HostSocialLink from '#lib/hosts/HostSocialLink.svelte';
 	import { string_hash } from '#lib/utils/string_hash.ts';
@@ -54,7 +55,7 @@
 				</div>
 				<img
 					class="portrait-photo"
-					src={`https://github.com/${guest.github || 'null'}.png`}
+					src={github_avatar(guest.github, 300)}
 					alt={guest.name}
 					width="300"
 					height="300"

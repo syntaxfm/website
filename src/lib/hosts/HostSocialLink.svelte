@@ -16,13 +16,23 @@
 </script>
 
 {#if host.twitter}
-	<a href={`https://x.com/${host.twitter}`} target="_blank" class="social-icon">
+	<a
+		href={`https://x.com/${host.twitter}`}
+		target="_blank"
+		class="social-icon"
+		aria-label={`${host.name} on X`}
+	>
 		<Icon name="twitter" title={`${host.name} on X`} />
 	</a>
 {/if}
 
 {#if host.github}
-	<a href={`https://github.com/${host.github}`} target="_blank" class="social-icon">
+	<a
+		href={`https://github.com/${host.github}`}
+		target="_blank"
+		class="social-icon"
+		aria-label={`${host.name} on GitHub`}
+	>
 		<Icon name="github" title={`${host.name} on GitHub`} />
 	</a>
 {/if}

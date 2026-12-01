@@ -44,10 +44,18 @@
 	<TagRow {tags} />
 </header>
 
-<style>
+<style lang="postcss">
 	header[class~='title-type-NORMAL'] h1 {
 		width: fit-content;
+		max-width: 100%;
 		line-height: 1.75;
+
+		/* A long word ("JavaScript's") is wider than a phone at full size */
+		@media (--below-med) {
+			font-size: clamp(var(--fs-5), 8vw, var(--fs-9));
+			overflow-wrap: break-word;
+			hyphens: auto;
+		}
 	}
 
 	.youtube-cta {

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { github_avatar } from '#lib/utils/github_avatar.ts';
+
 	type FaceForThePile = {
 		name: string;
 		github: string;
@@ -14,7 +16,7 @@
 <div class="pile" style:--face-size={size} style:--face-count={faces.length}>
 	{#each faces as face, index (index)}
 		<span>
-			<img src="https://github.com/{face.github || 'null'}.png" alt={face.name} />
+			<img src={github_avatar(face.github, parseInt(size))} alt={face.name} />
 		</span>
 	{/each}
 </div>

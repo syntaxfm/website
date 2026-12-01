@@ -5,10 +5,19 @@
 		checked: boolean;
 		on_icon: IconName[number];
 		off_icon: IconName[number];
+		on_label: string;
+		off_label: string;
 		onchange?: (checked: boolean) => void;
 	}
 
-	let { checked = $bindable(true), on_icon, off_icon, onchange }: Props = $props();
+	let {
+		checked = $bindable(true),
+		on_icon,
+		off_icon,
+		on_label,
+		off_label,
+		onchange
+	}: Props = $props();
 </script>
 
 <div class="toggle">
@@ -19,6 +28,8 @@
 			checked = true;
 			onchange?.(true);
 		}}
+		aria-label={on_label}
+		aria-pressed={checked}
 		data-testid="toggle-on"
 	>
 		<Icon width={16} height={16} name={on_icon} weight={0} />
@@ -29,6 +40,8 @@
 			checked = false;
 			onchange?.(false);
 		}}
+		aria-label={off_label}
+		aria-pressed={!checked}
 		data-testid="toggle-off"
 	>
 		<Icon width={16} height={16} name={off_icon} weight={0} />
