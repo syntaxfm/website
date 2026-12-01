@@ -31,11 +31,12 @@
 		margin: 0;
 		padding: 0;
 
-		--border-color: var(--c-black-1);
+		--border-color: var(--c-fg-2);
 
 		border: 1px solid var(--border-color);
 		border-radius: 10px;
 		display: grid;
+		overflow: clip;
 
 		--min: 400px;
 
@@ -50,17 +51,12 @@
 		line-height: initial;
 		list-style: none;
 		padding: 10px;
+		border-right: 1px solid var(--border-color);
 		border-bottom: 1px solid var(--border-color);
+
+		/* Tucks the outer lines under the list's own border, for any number of columns */
+		margin: 0 -1px -1px 0;
 		font-size: var(--fs-3);
-
-		&:nth-child(odd) {
-			border-right: 1px solid var(--border-color);
-		}
-
-		&:last-child,
-		&:nth-last-child(2) {
-			border-bottom: none;
-		}
 	}
 
 	a {
@@ -71,6 +67,6 @@
 	.timestamp {
 		display: inline;
 		font-size: var(--fs-2);
-		color: var(--c-black-1);
+		color: var(--c-fg-7);
 	}
 </style>
