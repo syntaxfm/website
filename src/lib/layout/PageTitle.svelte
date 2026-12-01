@@ -85,7 +85,9 @@
 	}
 
 	.flex {
+		flex-wrap: wrap;
 		align-items: center;
+		white-space: nowrap;
 
 		span {
 			display: inline-flex;

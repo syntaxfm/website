@@ -33,6 +33,7 @@
 	}
 
 	let current_show = $derived($player.current_show ?? (is_restoring ? latest_show : null));
+	let is_playing = $derived($player.status === 'PLAYING');
 	let mix_max_verb = $derived($player_window_status === 'MINI' ? 'Maximize' : 'Minimize');
 	// An episode with a video can switch between the two. A video that isn't an episode has no audio.
 	let current_episode = $derived(
@@ -135,6 +136,14 @@
 
 		<div class="player-content stack" style:--stack-gap="0.5rem">
 			{#if current_show}
+				{#if $player_window_status === 'MINI'}
+					<button
+						class="mini-play"
+						onclick={is_playing ? player.pause : player.play}
+						aria-label={`${is_playing ? 'Pause' : 'Play'} ${get_media_name(current_show)}`}
+						><Icon name={is_playing ? 'pause' : 'play'} width={24} height={24} /></button
+					>
+				{/if}
 				<p>
 					<a id="player_show_title" href={resolve(get_media_path(current_show))}
 						>{get_media_title(current_show)}</a
@@ -183,7 +192,7 @@
 										<Icon name="play" width={34} height={34} />
 									</span>
 									<span slot="pause">
-										<Icon name="pause" />
+										<Icon name="pause" width={34} height={34} />
 									</span>
 								</media-play-button>
 								<media-seek-forward-button>
@@ -193,23 +202,18 @@
 								</media-seek-forward-button>
 							</div>
 						</div>
-						<!-- The stacked bar swaps in its own rate button and combined time, the others are hidden with CSS -->
+						<!-- The stacked bar has its rate button on the seek bar's row, the other is hidden with CSS -->
 						<div class="media-range">
-							<media-time-display aria-hidden={is_stacked_video_bar}></media-time-display>
+							<media-time-display></media-time-display>
 							<div class="media-range-bookmarks">
 								<media-time-range
 									style:--media-range-bar-color="var(--c-white)"
 									style:--media-range-thumb-background="var(--c-primary)"
 								></media-time-range>
 							</div>
-							<media-duration-display aria-hidden={is_stacked_video_bar}></media-duration-display>
+							<media-duration-display></media-duration-display>
 							<media-playback-rate-button class="docked-rate" aria-hidden={!is_stacked_video_bar}
 							></media-playback-rate-button>
-							<media-time-display
-								class="time-with-duration"
-								showduration
-								aria-hidden={!is_stacked_video_bar}
-							></media-time-display>
 						</div>
 						<div class="media-sound">
 							<media-playback-rate-button aria-hidden={is_stacked_video_bar}
@@ -240,18 +244,22 @@
 </section>
 
 <style lang="postcss">
+	/* On phones the seek bar has its own row, over the buttons in the middle. Phones have volume buttons
+	   of their own (and iPhones ignore a page's), so there it's left out. */
 	.media-bar {
 		display: grid;
-		grid-template-rows: [start top] auto [top bottom] auto [bottom end];
-		grid-template-columns: [start controls] auto [controls range] auto [range end];
+		grid-template:
+			'range range range' auto
+			'sound controls .' auto
+			/ 1fr auto 1fr;
+		width: 100%;
 		height: 100%;
 		align-items: center;
-		gap: 20px;
+		gap: 4px 12px;
 
 		@container (min-width: 650px) {
-			grid-template-columns: [start controls] auto [controls range] 1fr [range sound] auto [sound end];
-			grid-template-rows: 1fr;
-			grid-column: range / range;
+			grid-template: 'controls range sound' 1fr / auto 1fr auto;
+			gap: 20px;
 		}
 	}
 
@@ -262,29 +270,44 @@
 	}
 
 	.media-range {
-		grid-row: top / top;
-		grid-column: start / end;
+		grid-area: range;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 10px;
-
-		@container (min-width: 650px) {
-			grid-column: range / range;
-			grid-row: 1;
-		}
+		min-width: 0;
 	}
 
 	.media-controls {
-		grid-column: controls / controls;
-		grid-row: bottom / bottom;
+		grid-area: controls;
 		display: flex;
-		gap: 16px;
 		align-items: center;
 
 		@container (min-width: 650px) {
-			grid-column: controls / controls;
-			grid-row: 1;
+			gap: 16px;
+		}
+	}
+
+	.media-sound {
+		grid-area: sound;
+		display: flex;
+		align-items: center;
+	}
+
+	/* Big enough to tap */
+	@container (max-width: 649px) {
+		media-seek-backward-button,
+		media-seek-forward-button {
+			padding: 14px;
+		}
+
+		media-play-button {
+			padding: 6px;
+		}
+
+		media-mute-button,
+		media-volume-range {
+			display: none;
 		}
 	}
 
@@ -322,9 +345,14 @@
 		width: 100%;
 	}
 
+	/* One line, cut off before the window controls at the top right */
 	p {
 		margin-top: 0;
+		padding-right: var(--window-controls-width);
 		font-size: var(--fs-3);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	a {
@@ -364,14 +392,9 @@
 					display: contents;
 				}
 
-				/* At the top beside the window controls, cut off with an ellipsis before them */
 				.player-content > p {
 					grid-area: title;
 					margin: 0;
-					padding-right: var(--window-controls-width);
-					white-space: nowrap;
-					overflow: hidden;
-					text-overflow: ellipsis;
 				}
 
 				media-controller {
@@ -381,92 +404,50 @@
 					min-width: 0;
 				}
 
+				/* The video beside its buttons, over the seek bar */
 				.media-bar {
-					width: 100%;
-
-					/* The flexible rows take the space left by the taller video, keeping the controls packed together */
 					grid-template:
-						'video . . .' 1fr
-						'video controls range rate' auto
-						'video . time .' auto
-						'video actions volume .' auto
-						'video . . .' 1fr
-						/ auto auto 1fr auto;
-					gap: 0 8px;
-				}
-
-				.video-actions {
-					/* Same column as the play buttons, so the same width, centered under them */
-					grid-area: actions;
-					justify-self: stretch;
-					justify-content: center;
-					display: flex;
-					gap: 6px;
-
-					button {
-						display: grid;
-						place-items: center;
-						padding: 0;
-					}
-				}
-
-				.media-range {
-					display: contents;
-				}
-
-				.media-sound {
-					grid-area: volume;
-					display: flex;
-					justify-content: flex-end;
-					align-items: center;
-					min-width: 0;
-				}
-
-				.media-range-bookmarks {
-					grid-area: range;
+						'video controls actions' auto
+						'range range range' auto
+						/ auto 1fr auto;
+					gap: 6px 8px;
 				}
 
 				.video-dock {
 					grid-area: video;
-					width: 120px;
-					margin-right: 4px;
+					width: clamp(96px, 30vw, 200px);
 				}
 
 				.media-controls {
-					grid-area: controls;
-					align-items: center;
-					gap: 8px;
+					justify-self: center;
+				}
+
+				.video-actions {
+					grid-area: actions;
+					display: flex;
+
+					button {
+						display: grid;
+						place-items: center;
+						padding: 10px;
+					}
 				}
 
 				.docked-rate {
-					grid-area: rate;
-					align-self: center;
 					display: inline-flex;
 				}
 
-				/* The seek bar's track sits mid-row, so this pulls the text up to about 2px under it */
-				.time-with-duration {
-					grid-area: time;
-					display: inline-flex;
-					justify-self: end;
-					line-height: 1;
-					margin-top: -8px;
-				}
-
-				media-mute-button,
-				media-volume-range {
-					flex-shrink: 0;
-				}
-
-				/* Half media-chrome's default 100px */
-				media-volume-range {
-					width: 50px;
-				}
-
-				.media-range > media-time-display:not(.time-with-duration),
-				media-duration-display,
-				.media-sound media-playback-rate-button {
+				.media-sound {
 					display: none;
+				}
+
+				/* The phone's row holds five buttons beside the video */
+				@media (width < 400px) {
+					media-seek-backward-button,
+					media-seek-forward-button,
+					.video-actions button {
+						padding: 8px;
+					}
 				}
 			}
 		}
@@ -477,7 +458,6 @@
 		min-width: 0;
 	}
 
-	.time-with-duration,
 	.docked-rate {
 		display: none;
 	}
@@ -540,24 +520,34 @@
 				}
 			}
 
-			p {
-				margin: 0;
-			}
-
-			.media-range {
-				width: 100%;
-			}
-
-			.media-bar,
+			/* One row: play, the title, and the window controls at its end */
 			.player-container {
-				height: max-content;
-				padding: 10px;
+				padding: 6px 10px;
 			}
 
-			media-control-bar {
+			.player-content {
 				display: flex;
-				width: 100%;
+				flex-direction: row;
 				align-items: center;
+				gap: 4px;
+			}
+
+			.window-controls {
+				inset-block: 0;
+				align-items: center;
+
+				/* A phone's one row keeps its width for the title */
+				@container (max-width: 649px) {
+					:global(button:not(.minimize, .close)) {
+						display: none;
+					}
+				}
+			}
+
+			p {
+				flex: 1;
+				min-width: 0;
+				margin: 0;
 			}
 		}
 	}
@@ -583,6 +573,14 @@
 		background: transparent;
 		color: inherit;
 		padding: 0;
+	}
+
+	.mini-play {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 44px;
+		height: 44px;
 	}
 
 	media-seek-backward-button,
