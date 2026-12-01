@@ -58,8 +58,10 @@
 					'error',
 					function (event) {
 						var el = event.target;
-						var url = el && (el.src || el.href);
-						if (typeof url === 'string' && url.includes('/_app/immutable/')) reload_once();
+						if (!el || !el.matches) return;
+						// Scripts and styles: without a picture the page still works
+						if (!el.matches('script, link[rel="stylesheet"], link[rel="modulepreload"]')) return;
+						if ((el.src || el.href || '').includes('/_app/immutable/')) reload_once();
 					},
 					true
 				);
