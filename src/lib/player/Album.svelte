@@ -20,7 +20,7 @@
 <style lang="postcss">
 	.album {
 		padding: 5px;
-		background-size: cover;
+		background: var(--c-black);
 		border-radius: 4px;
 	}
 </style>

@@ -114,7 +114,14 @@ const document_policy: Handle = async function ({ event, resolve }) {
 // Before anything is cached or asked: other addresses of the site go to its own (canonical_host.ts)
 const canonical_host: Handle = async function ({ event, resolve }) {
 	const location = canonical_redirect(event.url, event.request.method, PUBLIC_URL);
-	if (location) return new Response(null, { status: 301, headers: { location } });
+	if (location) {
+		// Browsers keep a permanent redirect for good unless told otherwise. An hour is enough, and lets
+		// the move be undone.
+		return new Response(null, {
+			status: 301,
+			headers: { location, 'cache-control': 'private, max-age=3600' }
+		});
+	}
 
 	const response = await resolve(event);
 	const is_page = response.headers.get('x-sveltekit-page') === 'true';
