@@ -23,7 +23,7 @@
 	<section class="layout-sidebar guest-feed">
 		<div class="feed">
 			<h2 class="visually-hidden">Episodes with {guest.name}</h2>
-			<div class="stack">
+			<div class="stack feed-list">
 				{#each feed as content (content.id)}
 					<FeedItem {content} />
 				{/each}

@@ -26,7 +26,7 @@
 		<h1 class="h3">#{tag_data.tag.name}</h1>
 
 		{#if tag_data.items.length > 0}
-			<div class="stack">
+			<div class="stack feed-list">
 				{#each tag_data.items as content (content.id)}
 					<FeedItem {content} />
 				{/each}

@@ -5,7 +5,7 @@
 
 <section>
 	<h2 class="h3">Today's Feed</h2>
-	<div class="stack">
+	<div class="stack feed-list">
 		{#each await get_feed_content() as content (content.id)}
 			<FeedItem {content} />
 		{/each}

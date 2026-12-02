@@ -213,6 +213,14 @@
 	--pad-large: 24px;
 	--pad-xlarge: 32px;
 
+	/* The room between the page's content and the sides of the screen (.layout-main): half on a
+	   phone, where 2rem a side took a sixth of the width */
+	--layout-padding: 2rem;
+
+	@media (--below-med) {
+		--layout-padding: 1rem;
+	}
+
 	/* GRIT */
 	--c-bg-grit-light: url('$assets/grit-light.svg');
 	--c-bg-grit-dark: url('$assets/grit-dark.svg');

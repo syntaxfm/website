@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Logo from '#lib/layout/Logo.svelte';
@@ -16,11 +17,30 @@
 	const has_home_hero = $derived(
 		page.url.pathname === '/' && Boolean(page.data.hero_video || page.data.debug_live_stream)
 	);
+
+	// On a phone, once the header has scrolled away or while the menu is open, Nav pins the logo,
+	// search and menu button to the top of the screen
+	let is_past_header = $state(false);
+	let is_menu_open = $state(false);
+	const is_compact = $derived(is_past_header || is_menu_open);
+
+	const watch_header: Attachment<HTMLElement> = (element) => {
+		const observer = new IntersectionObserver(([entry]) => {
+			is_past_header = !entry.isIntersecting;
+		});
+		observer.observe(element);
+		return () => observer.disconnect();
+	};
 </script>
 
 {#if !is_admin_route}
-	<header class={{ 'has-home-hero': has_home_hero }}>
-		<div class={['layout-main', { 'has-home-hero': has_home_hero }]}>
+	<header {@attach watch_header} class={{ 'has-home-hero': has_home_hero }}>
+		<div
+			class={[
+				'layout-main',
+				{ 'has-home-hero': has_home_hero, 'is-over-hero': has_home_hero && !is_compact }
+			]}
+		>
 			{#if page_type === 'interior'}
 				{#if !has_home_hero}
 					<a title="Syntax Podcast Home" href={resolve('')}>
@@ -30,7 +50,7 @@
 			{:else}
 				<Logo height="185px" --logo-color="var(--c-primary)" />
 			{/if}
-			<Nav />
+			<Nav bind:is_open={is_menu_open} {is_compact} />
 		</div>
 	</header>
 {/if}
@@ -58,7 +78,10 @@
 
 	.layout-main.has-home-hero {
 		justify-content: flex-end;
+	}
 
+	/* White over Home's video; the compact bar has the page's own background */
+	.layout-main.is-over-hero {
 		--c-fg: var(--c-white);
 	}
 

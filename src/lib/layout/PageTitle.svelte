@@ -50,11 +50,12 @@
 		max-width: 100%;
 		line-height: 1.75;
 
-		/* A long word ("JavaScript's") is wider than a phone at full size */
+		/* Small enough on a phone that a long word ("JavaScript's") fits whole: words never get
+		   hyphens, and break only if one is still wider than the screen */
 		@media (--below-med) {
-			font-size: clamp(var(--fs-5), 8vw, var(--fs-9));
+			font-size: clamp(var(--fs-4), 6vw, var(--fs-6));
+			line-height: 1.8;
 			overflow-wrap: break-word;
-			hyphens: auto;
 		}
 	}
 

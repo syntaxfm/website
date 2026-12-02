@@ -1226,7 +1226,7 @@
 	@media (--below-med) {
 		/* On phones the sheet reaches close to the screen edge, so the page's gutter isn't doubled */
 		.admin {
-			margin-inline: calc(var(--pad-small) - var(--layout-padding, var(--padding, 2rem)));
+			margin-inline: calc(var(--pad-small) - var(--layout-padding));
 			padding: var(--pad-medium) var(--pad-small);
 		}
 

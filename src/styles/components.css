@@ -30,3 +30,19 @@
 	border-radius: var(--graphic-card-radius);
 	box-shadow: var(--graphic-card-shadow);
 }
+
+/*
+ * A list of feed cards (Home, a guest, a tag). On a phone the cards fill the width, so a rule
+ * between them shows where one ends and the next begins: each card's own 2rem bottom padding
+ * above it, the same below.
+ */
+.feed-list {
+	@media (--below-med) {
+		--stack-gap: 0;
+
+		& > * + * {
+			padding-top: 2rem;
+			border-top: solid 1px var(--c-fg-2);
+		}
+	}
+}

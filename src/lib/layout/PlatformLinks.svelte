@@ -1,23 +1,18 @@
 <script lang="ts">
 	import Icon from '#lib/Icon.svelte';
 	import { FEATURED_PODCAST_PLATFORMS, type Platform } from '#lib/social/platforms.ts';
+	import PlatformBadge from './PlatformBadge.svelte';
 
 	const { platforms = FEATURED_PODCAST_PLATFORMS }: { platforms?: Platform[] } = $props();
 </script>
 
 <div class="platform-links">
-	{#each platforms as { href, label, action, icon, image, bg, fg } (label)}
-		<a {href} target="_blank" rel="noopener external" class="platform">
-			<span class="badge" style:--badge-bg={bg} style:--badge-fg={fg ?? '#fff'}>
-				{#if icon}
-					<Icon name={icon} width={24} height={24} />
-				{:else if image}
-					<img src={image} alt="" />
-				{/if}
-			</span>
+	{#each platforms as platform (platform.label)}
+		<a href={platform.href} target="_blank" rel="noopener external" class="platform">
+			<PlatformBadge {platform} />
 			<span class="labels">
-				<span class="name fv-700-i">{label}</span>
-				<span class="action">{action}</span>
+				<span class="name fv-700-i">{platform.label}</span>
+				<span class="action">{platform.action}</span>
 			</span>
 			<Icon name="link-out" width={18} height={18} />
 		</a>
@@ -65,24 +60,6 @@
 	/* The card uses an explicit link-out icon, so suppress the global external-link ↗. */
 	.platform::after {
 		content: none;
-	}
-
-	.badge {
-		flex-shrink: 0;
-		display: grid;
-		place-items: center;
-		width: 48px;
-		height: 48px;
-		border-radius: 50%;
-		background: var(--badge-bg, transparent);
-		color: var(--badge-fg, var(--c-white));
-		overflow: hidden;
-
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
 	}
 
 	.labels {
