@@ -35,7 +35,7 @@ Number ADRs sequentially. Keep them short — one paragraph is often enough. See
 ## Project snapshot
 
 - Stack: SvelteKit 3 + Svelte 5 + TypeScript + Vite.
-- Runtime target: Cloudflare Worker (beta.syntax.fm), deployed by Alchemy (`alchemy.run.ts`, `pnpm deploy:beta`) on every push to `v_3`; app secrets are set on the Worker. Kit config lives in `vite.config.ts` (no `svelte.config.js`). `pnpm dev` runs on Node.
+- Runtime target: Cloudflare Worker (syntax.fm), deployed by Alchemy (`alchemy.run.ts`, `pnpm deploy:beta`) on every push to `main`; app secrets are set on the Worker. Kit config lives in `vite.config.ts` (no `svelte.config.js`). `pnpm dev` runs on Node.
 - Package manager: `pnpm`.
 - Database: PostgreSQL via Drizzle ORM. Schema in `src/server/db/schema.ts`. See [ADR-0001](./docs/adr/0001-drizzle-postgres-over-prisma-mysql.md). Local dev uses the Docker Postgres from `docker-compose.yml` on port 5434.
 - Auth: central Syntax Auth (`auth.syntax.fm`; local Syntax Auth in dev); roles live on local Profiles. See [ADR-0007](./docs/adr/0007-central-syntax-auth.md) and the README's "Admin sign-in" section.
@@ -218,7 +218,7 @@ See [`docs/schema-workflow.md`](./docs/schema-workflow.md) for the full procedur
 Quick form for new work post-cutover:
 
 1. Edit `src/server/db/schema.ts`.
-2. `git fetch` and merge `origin/v_3` first, so the migration number doesn't clash with one pushed from elsewhere. Then `pnpm drizzle-kit generate` — review generated SQL. Migrations hold schema only; a one-off data fix is a script, not a migration.
+2. `git fetch` and merge `origin/main` first, so the migration number doesn't clash with one pushed from elsewhere. Then `pnpm drizzle-kit generate` — review generated SQL. Migrations hold schema only; a one-off data fix is a script, not a migration.
 3. Apply it locally with `pnpm preheat`; test.
 4. Commit the migration SQL, snapshot, and journal in `drizzle/pg-migrations/`, plus an entry in `docs/schema-changelog.md`.
 5. Production is **not** migrated automatically: not by `pnpm preheat`, `pnpm db:pull`, `pnpm dev`, the build, or a deploy. `scripts/preheat.js` only touches the local Docker DB. Local dev must never point `DATABASE_URL`/`POSTGRES_DATABASE_URL` at prod; prod is only read via `PROD_DATABASE_URL` by `pnpm preheat`/`pnpm db:pull`. An agent migrates production only with Scott's approval for that migration, following [Production](./docs/schema-workflow.md#production).

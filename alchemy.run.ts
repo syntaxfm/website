@@ -109,7 +109,7 @@ const issue_screenshots = Cloudflare.R2.Bucket('IssueScreenshots');
 
 // The app's secrets (CRON_SECRET, Kit, xAI, Megaphone, OpenAI, YouTube) aren't here: they're
 // set on the Worker itself (Cloudflare dashboard, or wrangler secret put) and Alchemy leaves
-// secrets it didn't upload alone. So a deploy, including one Cloudflare runs on every push to v_3,
+// secrets it didn't upload alone. So a deploy, including one Cloudflare runs on every push to main,
 // needs no 1Password. $app/env/private reads them from the Worker env.
 export const website_props = Effect.gen(function* () {
 	const turnstile = yield* submission_turnstile;
