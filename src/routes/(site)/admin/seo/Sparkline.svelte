@@ -1,21 +1,35 @@
 <script lang="ts">
 	import { sparkline_points } from './seo_charts';
 
-	let { values, label }: { values: number[]; label: string } = $props();
+	// A trend line as wide as the space it's given
 
-	const WIDTH = 120;
-	const HEIGHT = 32;
+	let {
+		values,
+		label,
+		height = 32
+	}: { values: number[]; label: string; height?: number } = $props();
 
-	let points = $derived(sparkline_points(values, WIDTH, HEIGHT));
+	let width = $state(0);
+	let points = $derived(width > 0 ? sparkline_points(values, width, height) : []);
 	let last_point = $derived(points.at(-1));
 </script>
 
-<svg width={WIDTH} height={HEIGHT} viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label={label}>
-	<polyline points={points.map((point) => `${point.x},${point.y}`).join(' ')} />
-	{#if last_point}
-		<circle cx={last_point.x} cy={last_point.y} r="4" />
+<div
+	class="sparkline"
+	role="img"
+	aria-label={label}
+	style:block-size="{height}px"
+	bind:clientWidth={width}
+>
+	{#if width > 0}
+		<svg {width} {height} viewBox="0 0 {width} {height}" aria-hidden="true">
+			<polyline points={points.map((point) => `${point.x},${point.y}`).join(' ')} />
+			{#if last_point}
+				<circle cx={last_point.x} cy={last_point.y} r="4" />
+			{/if}
+		</svg>
 	{/if}
-</svg>
+</div>
 
 <style>
 	svg {

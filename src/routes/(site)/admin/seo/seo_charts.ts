@@ -6,6 +6,8 @@ import type {
 	SpotifySearchCheck,
 	YoutubeSearchCheck
 } from '$server/seo_tracker/seo_report';
+import type { PageVisits, SourceVisits } from '$server/seo_tracker/site_visits';
+import { split_page_path } from './seo_format';
 
 // View models for the SEO dashboard's charts
 
@@ -119,6 +121,9 @@ export function sparkline_points(
 export type BarRow = {
 	key: string;
 	label: string;
+	// Shown after the label even when the label is cut short, such as a path's /transcript
+	label_end?: string;
+	href?: string;
 	value: number;
 	value_text: string;
 	detail?: string;
@@ -152,14 +157,29 @@ export function rank_tier(position: number | null): RankTier {
 	return 'deep';
 }
 
-// Visits by page or source, most first, as Plausible gives them
-export function visit_rows(rows: readonly { label: string; visits: number }[]): BarRow[] {
-	return rows.map((row) => ({
-		key: row.label,
-		label: row.label,
-		value: row.visits,
-		value_text: row.visits.toLocaleString()
+// Visits by source (ChatGPT, Perplexity…), most first, as Plausible gives them
+export function source_visit_rows(sources: readonly SourceVisits[]): BarRow[] {
+	return sources.map((source) => ({
+		key: source.source,
+		label: source.source,
+		value: source.visits,
+		value_text: source.visits.toLocaleString()
 	}));
+}
+
+// Visits by landing page, most first: each links to its page and keeps its end in view
+export function page_visit_rows(pages: readonly PageVisits[]): BarRow[] {
+	return pages.map((page) => {
+		const { start, end } = split_page_path(page.page);
+		return {
+			key: page.page,
+			label: start,
+			label_end: end || undefined,
+			href: page.page,
+			value: page.visits,
+			value_text: page.visits.toLocaleString()
+		};
+	});
 }
 
 // YouTube search terms by views, with the watch hours each brought beside the bar

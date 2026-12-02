@@ -79,6 +79,14 @@ export function format_result_types(result_types: readonly string[]): string {
 	return labels.join(' · ');
 }
 
+// A path split so its end survives a label cut short: "/show/668/slug/transcript" gives
+// "/show/668/slug" and "/transcript". Paths of three parts or fewer stay whole.
+export function split_page_path(path: string): { start: string; end: string } {
+	const parts = path.split('/').filter(Boolean);
+	if (parts.length <= 3) return { start: path, end: '' };
+	return { start: `/${parts.slice(0, 3).join('/')}`, end: `/${parts.slice(3).join('/')}` };
+}
+
 // The path of a syntax.fm URL, which is all that differs between rows
 export function format_page(url: string): string {
 	try {

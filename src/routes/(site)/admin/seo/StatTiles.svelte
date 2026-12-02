@@ -39,7 +39,7 @@
 					</dd>
 				{/if}
 				{#if tile.trend.length > 1}
-					<dd>
+					<dd class="stat-trend">
 						<Sparkline
 							values={tile.trend}
 							label={`${tile.label} over the last ${tile.trend.length} ${trend_unit}`}
@@ -59,18 +59,30 @@
 		margin: 0;
 	}
 
+	/* The value and its change share a line when there's room; the label and trend span the tile */
 	.stat-tile {
-		display: grid;
-		align-content: start;
-		gap: var(--pad-xsmall);
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		align-items: baseline;
+		gap: var(--pad-xsmall) var(--pad-small);
 		padding: var(--pad-medium);
 		border: 1px solid var(--admin-border);
 		border-radius: var(--br-medium);
 	}
 
+	dt,
+	.stat-trend {
+		flex-basis: 100%;
+	}
+
 	dt {
 		font-size: var(--fs-2);
 		color: var(--admin-muted);
+	}
+
+	.stat-trend {
+		margin-block-start: var(--pad-xsmall);
 	}
 
 	dd {
@@ -86,6 +98,7 @@
 	.stat-change {
 		font-size: var(--fs-2);
 		color: var(--admin-muted);
+		white-space: nowrap;
 	}
 
 	.stat-change[data-direction='up'] {

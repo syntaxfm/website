@@ -5,6 +5,7 @@ import {
 	build_tracked_rows,
 	build_visit_tiles,
 	group_tracked_rows,
+	page_visit_rows,
 	position_band_rows,
 	position_history_runs,
 	position_percent,
@@ -122,6 +123,34 @@ describe('build_visit_tiles', () => {
 	it('leaves a tile empty when Plausible could not give its weeks', () => {
 		const [tile] = build_visit_tiles([{ label: 'Visits from search', weekly: null }], 4);
 		expect(tile).toMatchObject({ value: null, change: null, trend: [] });
+	});
+});
+
+describe('page_visit_rows', () => {
+	it('links each page and keeps the end of a long path in view', () => {
+		expect(
+			page_visit_rows([
+				{ page: '/show/1049/wtf-is-a-software-factory/transcript', visits: 1234 },
+				{ page: '/about', visits: 44 }
+			])
+		).toEqual([
+			{
+				key: '/show/1049/wtf-is-a-software-factory/transcript',
+				label: '/show/1049/wtf-is-a-software-factory',
+				label_end: '/transcript',
+				href: '/show/1049/wtf-is-a-software-factory/transcript',
+				value: 1234,
+				value_text: '1,234'
+			},
+			{
+				key: '/about',
+				label: '/about',
+				label_end: undefined,
+				href: '/about',
+				value: 44,
+				value_text: '44'
+			}
+		]);
 	});
 });
 

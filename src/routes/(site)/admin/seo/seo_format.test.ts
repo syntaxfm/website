@@ -8,8 +8,26 @@ import {
 	format_result_types,
 	format_share_change,
 	format_volume,
-	format_volume_trend
+	format_volume_trend,
+	split_page_path
 } from './seo_format';
+
+describe('split_page_path', () => {
+	it('keeps what comes after an episode slug, such as /transcript, apart', () => {
+		expect(split_page_path('/show/668/hacking-the-tonal/transcript')).toEqual({
+			start: '/show/668/hacking-the-tonal',
+			end: '/transcript'
+		});
+	});
+
+	it('leaves a path of three parts or fewer whole', () => {
+		expect(split_page_path('/videos/cj-syntax/self-host-101')).toEqual({
+			start: '/videos/cj-syntax/self-host-101',
+			end: ''
+		});
+		expect(split_page_path('/')).toEqual({ start: '/', end: '' });
+	});
+});
 
 describe('search demand', () => {
 	it('shortens volumes', () => {
