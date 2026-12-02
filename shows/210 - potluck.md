@@ -52,7 +52,7 @@ LogRocket lets you replay what users do on your site, helping you reproduce bugs
 * [Heist Podcast](https://www.heistpodcast.com/)
 * [Mixergy](https://mixergy.com/)
 * [The Dream](https://podcasts.apple.com/us/podcast/the-dream/id1435743296)
-* [React Podcast](https://reactpodcast.simplecast.fm/)
+* [React Podcast](https://chantastic.fm/)
 * [Indie Hackers](https://www.indiehackers.com/podcast)
 * [Akimbo](https://www.akimbo.link/)
 * [Command Line Heroes](https://www.redhat.com/en/command-line-heroes)
