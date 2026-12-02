@@ -23,9 +23,13 @@
 			published: page.data.meta?.published,
 			modified: page.data.meta?.modified,
 			noindex: page.data.meta?.noindex,
+			// Drawn from this page's title, which og_image.ts reads from og:image:alt below. Error
+			// pages have none.
 			image:
 				page.data.meta?.image ||
-				`${page.url.protocol}//${page.url.host}/og/${encodeURIComponent(title)}.jpg`
+				(page.error
+					? undefined
+					: `${page.url.origin}/og/page.jpg?path=${encodeURIComponent(page.url.pathname)}`)
 		};
 	});
 
@@ -43,7 +47,10 @@
 		href={PODCAST_FEED_URL}
 		title="Syntax RSS Feed"
 	/>
-	<meta name="image" property="og:image" content={meta.image} />
+	{#if meta.image}
+		<meta name="image" property="og:image" content={meta.image} />
+		<meta name="twitter:image" content={meta.image} />
+	{/if}
 	<meta property="og:image:alt" content={meta.title} />
 	<meta name="theme-color" content="#000000" />
 	{#if meta.noindex}
@@ -76,5 +83,4 @@
 	<meta name="twitter:title" content={generateTitle(meta.title)} />
 	<meta name="twitter:site" content="@syntaxfm" />
 	<meta name="twitter:description" content={meta.description} />
-	<meta name="twitter:image" content={meta.image} />
 </svelte:head>

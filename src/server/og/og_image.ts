@@ -1,9 +1,10 @@
-// Share (OG) images: a screenshot of the /og/[show_number_or_title] page, taken with Cloudflare's
-// browser (Browser Rendering) and kept in R2. Each image is keyed by a hash of what it shows, so it
-// renders once, and a changed title or guest list gets a new image on its own.
+// Share (OG) images: a screenshot of the /og/[show_number] page (an episode) or the /og/page page
+// (any other page, by its path), taken with Cloudflare's browser (Browser Rendering) and kept in R2.
+// Each image is keyed by a hash of what it shows, so it renders once, and a changed title or guest
+// list gets a new image on its own.
 import { and, eq } from 'drizzle-orm';
+import { decode_html_entities } from '#lib/utils/html_to_text.ts';
 import { in_order_added } from '#lib/utils/in_order_added.ts';
-import { parse_show_number } from '#lib/utils/parse_show_number.ts';
 import { getRequestEvent } from '$app/server';
 import { released_show_clause } from '$server/content/released';
 import { db } from '$server/db/client';
@@ -41,25 +42,48 @@ export async function load_og_show(show_number: number) {
 	return og_show ?? null;
 }
 
+export type OgShow = NonNullable<Awaited<ReturnType<typeof load_og_show>>>;
+
 async function sha256_hex(text: string) {
 	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
 	return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-// The R2 key for a show number or a page title, or null for a show that doesn't exist
-export async function og_image_key(show_number_or_title: string): Promise<string | null> {
-	const show_number = parse_show_number(show_number_or_title);
-	if (show_number !== null) {
-		const og_show = await edge_cached(
-			`og-show-${show_number}`,
-			{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
-			() => load_og_show(show_number)
-		);
-		if (!og_show) return null;
-		const show_hash = await sha256_hex(JSON.stringify(og_show));
-		return `v${OG_DESIGN_VERSION}/shows/${show_number}-${show_hash.slice(0, 16)}.jpg`;
+// The R2 key for a show's image, or null for a show that doesn't exist (yet)
+export async function og_show_image_key(show_number: number): Promise<string | null> {
+	const og_show = await edge_cached(
+		`og-show-${show_number}`,
+		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
+		() => load_og_show(show_number)
+	);
+	if (!og_show) return null;
+	const show_hash = await sha256_hex(JSON.stringify(og_show));
+	return `v${OG_DESIGN_VERSION}/shows/${show_number}-${show_hash.slice(0, 16)}.jpg`;
+}
+
+// The R2 key for a page's image: by its title, so pages with one title share one image
+export async function og_page_image_key(title: string): Promise<string> {
+	return `v${OG_DESIGN_VERSION}/pages/${(await sha256_hex(title)).slice(0, 32)}.jpg`;
+}
+
+// The title Meta.svelte gives a page, in the page's own HTML
+const PAGE_TITLE_TAG = /<meta property="og:image:alt" content="([^"]*)"/;
+
+/**
+ * The title of the page at this path (from parse_page_path), read from the page itself, so a
+ * share image only ever draws a real page's title. Null unless the page answers 200.
+ */
+export async function load_page_title(
+	fetch: typeof globalThis.fetch,
+	path: string
+): Promise<string | null> {
+	const response = await fetch(path, { redirect: 'manual' });
+	if (response.status !== 200) {
+		await response.body?.cancel();
+		return null;
 	}
-	return `v${OG_DESIGN_VERSION}/pages/${(await sha256_hex(show_number_or_title)).slice(0, 32)}.jpg`;
+	const title = PAGE_TITLE_TAG.exec(await response.text())?.[1];
+	return title ? decode_html_entities(title) : null;
 }
 
 function render_og_image(page_url: string): Promise<Uint8Array> {
@@ -68,6 +92,17 @@ function render_og_image(page_url: string): Promise<Uint8Array> {
 		await page.goto(page_url);
 		await page.waitForSelector(READY_SELECTOR, { timeout: 10_000 });
 		return new Uint8Array(await page.screenshot({ type: 'jpeg' }));
+	});
+}
+
+// The image only changes when what it shows does, and then it gets a new stored image (its key is a
+// hash of what it shows), so browsers keep it a day and Cloudflare's edge a week. Deploys purge the
+// edge cache; the stored copy in R2 answers the next request without a new render.
+const IMAGE_CACHE_CONTROL = `public, max-age=${60 * 60 * 24}, s-maxage=${60 * 60 * 24 * 7}`;
+
+export function og_image_response(image: Uint8Array): Response {
+	return new Response(image.slice().buffer, {
+		headers: { 'content-type': 'image/jpeg', 'cache-control': IMAGE_CACHE_CONTROL }
 	});
 }
 

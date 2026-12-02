@@ -106,13 +106,18 @@
 </div>
 
 <style lang="postcss">
+	/* Placed by the anchor action: it scrolls when it's taller than the room under its button.
+	   Opened before the page's scripts run, it's centered and still fits the window. */
 	[popover] {
 		background: var(--c-bg);
 		box-shadow: inset 0 0 0 1px var(--c-black-1);
 		border-radius: var(--br-medium);
 		padding: 10px;
-		translate: 0 10px;
 		border: none;
+		max-width: calc(100vw - 32px);
+		max-height: calc(100dvh - 32px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	/* Layered so the admin's controls (admin.css) can give the trigger their look */
@@ -151,7 +156,6 @@
 		background: none;
 		text-align: left;
 		box-shadow: none;
-		white-space: nowrap;
 		padding: 8px 14px;
 		cursor: pointer;
 		font-size: var(--fs-4);

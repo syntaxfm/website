@@ -93,13 +93,18 @@
 	{/if}
 </section>
 
-<style>
-	/* Four menus and the view toggle don't fit a phone: the menus scroll sideways, the
-	   cut-off pill at the edge shows there are more */
+<style lang="postcss">
+	/* Four menus and the view toggle don't fit a phone: the menus scroll sideways, and fade out at
+	   the end to show there are more */
 	.filters .flex {
 		flex: 1;
 		min-width: 0;
 		overflow-x: auto;
 		scrollbar-width: none;
+
+		@media (--below-med) {
+			padding-inline-end: 32px;
+			mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+		}
 	}
 </style>

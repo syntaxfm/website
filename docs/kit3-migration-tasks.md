@@ -202,7 +202,6 @@ Use `Response.json(...)` and `new Response(text)` instead.
 - [ ] `src/routes/(site)/snackpack/[issue_id]/+page.server.ts`
 - [ ] `src/routes/api/57475/script.js/+server.ts`
 - [ ] `src/routes/api/errors/+server.ts`
-- [ ] `src/routes/api/seed.json/+server.ts`
 - [ ] `src/routes/api/shows/+server.ts`
 - [ ] `src/routes/api/shows/[number=show_number]/+server.ts`
 - [ ] `src/routes/api/shows/latest/+server.ts`

@@ -108,12 +108,8 @@ export default ts.config(
 	{
 		// Drizzle ORM uses camelCase JS bindings for snake_case tables (standard Drizzle convention);
 		// renaming them cascades across every query/import for no benefit, and the table-export names
-		// collide with relation keys. The seed endpoint mirrors these model names. See ADR-0005.
-		files: [
-			'src/server/db/schema.ts',
-			'src/server/db/relations.ts',
-			'src/routes/api/seed.json/content.server.ts'
-		],
+		// collide with relation keys. See ADR-0005.
+		files: ['src/server/db/schema.ts', 'src/server/db/relations.ts'],
 		rules: {
 			'@typescript-eslint/naming-convention': 'off'
 		}

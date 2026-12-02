@@ -1,20 +1,21 @@
 <!-- TODO update to new look -->
 <script lang="ts">
 	import FacePile from '#lib/hosts/FacePile.svelte';
-	import type { LatestShow } from '$server/ai/queries';
+	import type { OgShow } from '$server/og/og_image';
 	import { format_show_type } from '$utilities/format_show_type';
 	import { format } from 'date-fns';
 	import { tick } from 'svelte';
 
 	interface Props {
-		show: LatestShow & { isPage?: boolean };
+		// An episode, or a page drawn as only its title
+		show: Partial<OgShow> & { title: string; isPage?: boolean };
 		show_date?: Date | null;
 	}
 
 	let { show, show_date = show.date ? new Date(show.date) : null }: Props = $props();
 
 	let hosts = $derived(
-		(show.hosts?.length > 0
+		(show.hosts?.length
 			? show.hosts.map((host) => host.profile)
 			: [
 					{ name: 'Wes Bos', username: 'wesbos' },
@@ -98,7 +99,7 @@
 		<header>
 			{#if show_date}
 				<p class="date">
-					{format_show_type(show.date)}
+					{format_show_type(show_date)}
 					<span aria-hidden="true">×</span>
 					<time datetime={show_date.toISOString()}>
 						{format(show_date, 'MMMM do, yyyy')}

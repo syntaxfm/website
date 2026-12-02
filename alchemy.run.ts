@@ -106,6 +106,9 @@ export const website_props = Effect.gen(function* () {
 		domain: BETA_DOMAIN,
 		workersDev: false,
 		compatibility: COMPATIBILITY,
+		// Workers Logs: what Sentry can't see (a request Cloudflare stopped for using too much CPU or
+		// memory) and the console.error warnings the site logs without sending to Sentry
+		observability: { enabled: true },
 		env: {
 			HYPERDRIVE: syntax_database,
 			BROWSER: Cloudflare.Browser(),
