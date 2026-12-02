@@ -30,7 +30,7 @@
 		"stylelint": "NODE_OPTIONS=--no-deprecation stylelint \"**/*.{css,svelte}\"",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
-		"deploy:beta": "svelte-kit sync && PUBLIC_URL=beta.syntax.fm varlock run -- alchemy deploy --stage beta --yes",
+		"deploy:beta": "svelte-kit sync && PUBLIC_URL=syntax.fm varlock run -- alchemy deploy --stage beta --yes",
 		"postdeploy:beta": "node scripts/purge-beta-cache.ts"
 	},
 	"devDependencies": {

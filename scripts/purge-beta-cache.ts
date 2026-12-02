@@ -1,7 +1,7 @@
 // Runs after `alchemy deploy` (pnpm deploy:beta). The Worker caches pages in Cloudflare's edge
 // cache, and a cached page names the JS/CSS files of the build that rendered it. A deploy
 // replaces those files, so pages cached before it would load missing files (404s, no hydration).
-// Purging the beta hostname makes the next request render with the new build. The old build still
+// Purging the site's hostnames makes the next request render with the new build. The old build still
 // answers here and there for a minute after a deploy, and a page it renders then would be cached
 // again, so it purges a second time once that's over. Uses Alchemy's
 // Cloudflare login, so it needs no token of its own.
@@ -13,7 +13,7 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as Redacted from 'effect/Redacted';
 
-const BETA_HOST = 'beta.syntax.fm';
+const SITE_HOSTS = ['syntax.fm', 'www.syntax.fm', 'beta.syntax.fm'];
 // How long Cloudflare takes to move everywhere to a new build
 const ROLLOUT_WAIT = '75 seconds';
 const SYNTAX_ZONE_ID = '8ae25a4028e93b0cbb671435aab8acb0'; // syntax.fm
@@ -34,7 +34,7 @@ const purge = Effect.gen(function* () {
 				Authorization: `Bearer ${Redacted.value(token)}`,
 				'Content-Type': 'application/json'
 			},
-			body: JSON.stringify({ hosts: [BETA_HOST] })
+			body: JSON.stringify({ hosts: SITE_HOSTS })
 		})
 	);
 	const result = (yield* Effect.promise(() => response.json())) as {
@@ -43,10 +43,10 @@ const purge = Effect.gen(function* () {
 	};
 	if (!result.success) {
 		return yield* Effect.die(
-			new Error(`Purging ${BETA_HOST} failed: ${JSON.stringify(result.errors)}`)
+			new Error(`Purging ${SITE_HOSTS.join(', ')} failed: ${JSON.stringify(result.errors)}`)
 		);
 	}
-	console.log(`Purged the edge cache for ${BETA_HOST}`);
+	console.log(`Purged the edge cache for ${SITE_HOSTS.join(', ')}`);
 });
 
 await Effect.runPromise(

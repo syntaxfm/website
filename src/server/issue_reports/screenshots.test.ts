@@ -52,7 +52,7 @@ describe('store_screenshot', () => {
 		expect(put).toHaveBeenCalledWith('public/2026-11/a.png', bytes, {
 			httpMetadata: { contentType: 'image/png' }
 		});
-		expect(url).toBe('https://beta.syntax.fm/issue-screenshots/public/2026-11/a.png');
+		expect(url).toBe('https://syntax.fm/issue-screenshots/public/2026-11/a.png');
 	});
 
 	it('hands it to the deployed site without R2 (pnpm dev)', async () => {
@@ -61,7 +61,7 @@ describe('store_screenshot', () => {
 		vi.stubGlobal('fetch', fetch_mock);
 		await store_screenshot('public/2026-11/a.png', bytes, 'image/png');
 		expect(fetch_mock).toHaveBeenCalledWith(
-			'https://beta.syntax.fm/issue-screenshots/public/2026-11/a.png',
+			'https://syntax.fm/issue-screenshots/public/2026-11/a.png',
 			expect.objectContaining({
 				method: 'PUT',
 				headers: { authorization: 'Bearer secret', 'content-type': 'image/png' }

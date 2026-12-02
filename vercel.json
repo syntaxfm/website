@@ -1,19 +1,5 @@
 {
 	"buildCommand": "pnpm build",
-	"crons": [
-		{
-			"path": "/webhooks/transcripts",
-			"schedule": "*/20 * * * *"
-		},
-		{
-			"path": "/webhooks/refresh",
-			"schedule": "0 * * * *"
-		},
-		{
-			"path": "/webhooks/ai",
-			"schedule": "*/5 * * * *"
-		}
-	],
 	"git": {
 		"deploymentEnabled": false
 	},

@@ -1,6 +1,6 @@
 // The website's Alchemy stack (modelled on ../syntax-lab/alchemy.run.ts). `pnpm deploy:beta` deploys
-// it to beta.syntax.fm: the SvelteKit app as a Cloudflare Worker, its Hyperdrive connection to
-// PlanetScale Postgres, and its Turnstile keys. The app's other secrets are set on the Worker (see
+// it to syntax.fm (and beta.syntax.fm, which redirects there): the SvelteKit app as a Cloudflare
+// Worker, its Hyperdrive connection to PlanetScale Postgres, and its Turnstile keys. The app's other secrets are set on the Worker (see
 // below). Local work stays on `pnpm dev` (Node).
 import * as Alchemy from 'alchemy';
 import * as Cloudflare from '@alchemy.run/cloudflare';
@@ -17,6 +17,17 @@ const SYNTAX_CLOUDFLARE_ACCOUNT_ID = '3ebe60b8bb090efeda7702aff60769bb';
 // `alchemy deploy` would otherwise create a second copy of everything.
 const BETA_STAGE = 'beta';
 const BETA_DOMAIN = 'beta.syntax.fm';
+const SITE_DOMAIN = 'syntax.fm';
+const SYNTAX_ZONE_ID = '8ae25a4028e93b0cbb671435aab8acb0'; // syntax.fm
+
+// syntax.fm and www reach the Worker through zone routes, not custom domains: the zone's DNS still
+// points at Vercel, so deleting these two routes in the dashboard sends visitors straight back there
+// (rollback). They must stay listed here: a deploy deletes any route on the Worker it doesn't list.
+// www redirects to syntax.fm (src/server/canonical_host.ts).
+const SITE_ROUTES = [
+	{ pattern: `${SITE_DOMAIN}/*`, zoneId: SYNTAX_ZONE_ID },
+	{ pattern: `www.${SITE_DOMAIN}/*`, zoneId: SYNTAX_ZONE_ID }
+];
 
 // nodejs_compat: postgres.js, Deepgram streams and Sentry use Node APIs
 const COMPATIBILITY = { date: '2026-11-01', flags: ['nodejs_compat'] };
@@ -84,7 +95,7 @@ const syntax_database = Cloudflare.Hyperdrive.lookup('SyntaxDatabase', {
 // newsletter signup card
 const submission_turnstile = Cloudflare.Turnstile.Widget('SubmissionForm', {
 	name: 'syntax-website-beta-submissions',
-	domains: [BETA_DOMAIN],
+	domains: [SITE_DOMAIN, BETA_DOMAIN],
 	mode: 'managed'
 });
 
@@ -104,6 +115,7 @@ export const website_props = Effect.gen(function* () {
 	const turnstile = yield* submission_turnstile;
 	return {
 		domain: BETA_DOMAIN,
+		routes: SITE_ROUTES,
 		workersDev: false,
 		compatibility: COMPATIBILITY,
 		// Workers Logs: what Sentry can't see (a request Cloudflare stopped for using too much CPU or
@@ -148,7 +160,7 @@ const scheduled_jobs = Cloudflare.Worker('TranscriptCron', {
 	observability: { enabled: true },
 	env: {
 		WEBSITE: syntax_website,
-		WEBSITE_URL: `https://${BETA_DOMAIN}`,
+		WEBSITE_URL: `https://${SITE_DOMAIN}`,
 		TRANSCRIPT_SCHEDULE,
 		SEO_SCHEDULE,
 		SHOW_SCHEDULE,

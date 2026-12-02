@@ -8,7 +8,7 @@ import type { ScreenshotMediaType } from '#lib/issue_reports/issue_report_schema
 import { is_admin_page } from './public_page_facts';
 
 // `pnpm dev` has no R2, so it hands screenshots to the deployed site, and every link points there
-export const SCREENSHOT_SITE_ORIGIN = 'https://beta.syntax.fm';
+export const SCREENSHOT_SITE_ORIGIN = 'https://syntax.fm';
 
 export type ScreenshotVisibility = 'public' | 'admin';
 
