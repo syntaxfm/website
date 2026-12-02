@@ -10,6 +10,7 @@ export const variables = defineEnvVars({
 	YOUTUBE_CLIENT_ID: { schema: optional },
 	YOUTUBE_CLIENT_SECRET: { schema: optional },
 	FIRECRAWL_API_KEY: { schema: optional },
+	PLAUSIBLE_API_KEY: { schema: optional },
 	XAI_API_KEY: { schema: optional },
 	POSTGRES_DATABASE_URL: { schema: optional },
 	DATABASE_URL: { schema: optional },

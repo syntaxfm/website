@@ -3,6 +3,7 @@ import type { DomainOverview } from '$server/seo_tracker/seo_report';
 import {
 	build_stat_tiles,
 	build_tracked_rows,
+	build_visit_tiles,
 	group_tracked_rows,
 	position_band_rows,
 	position_history_runs,
@@ -95,6 +96,32 @@ describe('build_stat_tiles', () => {
 		expect(keywords?.change).toBeNull();
 		const linking = build_stat_tiles([summary(15, null, null)]).at(-1);
 		expect(linking).toMatchObject({ value: null, trend: [] });
+	});
+});
+
+describe('build_visit_tiles', () => {
+	it('sums the latest weeks and compares them with the same number of weeks before', () => {
+		const [search, ai] = build_visit_tiles(
+			[
+				{ label: 'Visits from search', weekly: [10, 20, 30, 40, 50, 60] },
+				{ label: 'Visits from AI assistants', weekly: [1, 2, 3] }
+			],
+			2
+		);
+		expect(search).toEqual({
+			label: 'Visits from search',
+			value: 110,
+			format: 'count',
+			change: 40,
+			trend: [10, 20, 30, 40, 50, 60]
+		});
+		// Only one week before the latest two: no change to show
+		expect(ai).toMatchObject({ value: 5, change: null });
+	});
+
+	it('leaves a tile empty when Plausible could not give its weeks', () => {
+		const [tile] = build_visit_tiles([{ label: 'Visits from search', weekly: null }], 4);
+		expect(tile).toMatchObject({ value: null, change: null, trend: [] });
 	});
 });
 

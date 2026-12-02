@@ -14,6 +14,7 @@ import {
 } from '$server/db/schema';
 import * as guests from '$server/guests/guests';
 import * as seo_queries from '$server/seo_tracker/seo_queries';
+import * as site_visits from '$server/seo_tracker/site_visits';
 import * as show_editor from '$server/shows/show_editor';
 import * as submissions from '$server/submissions/submissions';
 import * as tags from '$server/tags/tags';
@@ -571,6 +572,17 @@ const list_seo_opportunities = define_tool({
 	run: (actor, input) => seo_queries.list_seo_opportunities(actor, input.limit ?? 20)
 });
 
+const get_seo_visits = define_tool({
+	name: 'get_seo_visits',
+	description:
+		"Admin only. Who actually came to syntax.fm from search engines and from AI assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot), from Plausible, read live: visits each week for the last 12 whole weeks (Monday to Sunday), and for the latest 4 weeks the AI assistants by visits, the pages people landed on from search and from AI, and the broken addresses (404s) people hit with where they came from. Rankings (get_seo_overview, list_seo_searches) are the cause; these visits are the result. is_online false: Plausible isn't set up. A list in errors couldn't be read and is null.",
+	access: 'admin',
+	is_read_only: true,
+	is_idempotent: true,
+	input: no_input,
+	run: (actor) => site_visits.get_site_visits(actor)
+});
+
 const create_show = define_tool({
 	name: 'create_show',
 	description:
@@ -953,6 +965,7 @@ export const MCP_TOOLS: readonly McpTool[] = [
 	get_seo_search,
 	search_seo_keywords,
 	list_seo_opportunities,
+	get_seo_visits,
 	create_show,
 	update_show,
 	search_hosts,

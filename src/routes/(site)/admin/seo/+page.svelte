@@ -3,7 +3,7 @@
 	import AdminEditorHeader from '#lib/admin/AdminEditorHeader.svelte';
 	import AdminTable from '#lib/admin/AdminTable.svelte';
 	import { error_message } from '#lib/utils/error_message.ts';
-	import { get_seo_dashboard, run_seo_snapshot } from './admin_seo.remote';
+	import { get_seo_dashboard, get_site_visits, run_seo_snapshot } from './admin_seo.remote';
 	import BarList from './BarList.svelte';
 	import RankChip from './RankChip.svelte';
 	import {
@@ -13,6 +13,7 @@
 		position_band_rows,
 		search_term_rows
 	} from './seo_charts';
+	import SiteVisits from './SiteVisits.svelte';
 	import StatTiles from './StatTiles.svelte';
 	import TrackedSearchTable from './TrackedSearchTable.svelte';
 	import {
@@ -28,6 +29,7 @@
 	type Feedback = { tone: 'positive' | 'negative'; message: string };
 
 	let dashboard = $derived(await get_seo_dashboard());
+	let visits = $derived(await get_site_visits());
 	let is_running = $state(false);
 	let run_feedback = $state<Feedback | null>(null);
 
@@ -78,6 +80,7 @@
 	let sections = $derived(
 		dashboard.latest
 			? [
+					...(visits.is_online ? [{ id: 'seo-visits', label: 'Visits' }] : []),
 					...(dashboard.comparison ? [{ id: 'seo-changes', label: 'Changes' }] : []),
 					{ id: 'seo-tracked', label: 'Tracked searches' },
 					{ id: 'seo-opportunities', label: 'Close to the top' },
@@ -144,6 +147,11 @@
 			Offline: FIRECRAWL_API_KEY isn't set
 		</p>
 	{/if}
+	{#if !visits.is_online}
+		<p class="admin-feedback" data-tone="negative" role="status">
+			Visits offline: PLAUSIBLE_API_KEY isn't set
+		</p>
+	{/if}
 	{#if run_feedback}
 		<p
 			class="admin-feedback"
@@ -166,6 +174,10 @@
 				{errors.length === 1 ? 'call' : 'calls'} failed, so some numbers are missing ·
 				<a href="#seo-failed">See which</a>
 			</p>
+		{/if}
+
+		{#if visits.is_online}
+			<SiteVisits {visits} />
 		{/if}
 
 		{#if comparison}
@@ -307,7 +319,7 @@
 			{#if report.overview}
 				<section class="admin-panel">
 					<h2>{format_count(report.overview.keyword_count)} Google keywords by position</h2>
-					<div class="seo-panel-body">
+					<div class="admin-panel-body">
 						<BarList rows={position_band_rows(report.overview)} />
 					</div>
 				</section>
@@ -551,7 +563,6 @@
 		white-space: nowrap;
 	}
 
-	.seo-panel-body,
 	.seo-note {
 		grid-column: 1 / -1;
 	}

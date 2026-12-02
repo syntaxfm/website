@@ -77,6 +77,26 @@ export function build_stat_tiles(newest_first: readonly SnapshotSummary[]): Stat
 	});
 }
 
+// Visits over the latest weeks, against the same number of weeks just before; the trend is weekly
+export function build_visit_tiles(
+	tiles: readonly { label: string; weekly: readonly number[] | null }[],
+	recent_weeks: number
+): StatTile[] {
+	const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
+	return tiles.map(({ label, weekly }) => {
+		if (!weekly) return { label, value: null, format: 'count', change: null, trend: [] };
+		const recent = sum(weekly.slice(-recent_weeks));
+		const before = weekly.slice(-recent_weeks * 2, -recent_weeks);
+		return {
+			label,
+			value: recent,
+			format: 'count',
+			change: before.length === recent_weeks ? recent - sum(before) : null,
+			trend: [...weekly]
+		};
+	});
+}
+
 // SVG polyline points for a sparkline filling width × height, with `inset` room for the end dot
 export function sparkline_points(
 	values: readonly number[],
@@ -130,6 +150,16 @@ export function rank_tier(position: number | null): RankTier {
 	if (position <= 3) return 'top';
 	if (position <= 10) return 'page';
 	return 'deep';
+}
+
+// Visits by page or source, most first, as Plausible gives them
+export function visit_rows(rows: readonly { label: string; visits: number }[]): BarRow[] {
+	return rows.map((row) => ({
+		key: row.label,
+		label: row.label,
+		value: row.visits,
+		value_text: row.visits.toLocaleString()
+	}));
 }
 
 // YouTube search terms by views, with the watch hours each brought beside the bar

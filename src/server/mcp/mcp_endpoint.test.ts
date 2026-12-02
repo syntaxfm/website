@@ -62,6 +62,7 @@ vi.mock('$server/seo_tracker/seo_queries', () => ({
 	search_seo_keywords: vi.fn(),
 	list_seo_opportunities: vi.fn()
 }));
+vi.mock('$server/seo_tracker/site_visits', () => ({ get_site_visits: vi.fn() }));
 vi.mock('$server/submissions/submissions', () => ({
 	list_submissions: vi.fn(),
 	bulk_update_submission_status: vi.fn()
@@ -194,7 +195,8 @@ describe('answer_mcp_request', () => {
 				'list_seo_searches',
 				'get_seo_search',
 				'search_seo_keywords',
-				'list_seo_opportunities'
+				'list_seo_opportunities',
+				'get_seo_visits'
 			])
 		);
 		expect(tool_names).not.toContain('get_seo_report');

@@ -3,7 +3,11 @@
 	import { format_change, format_count, format_percent, format_share_change } from './seo_format';
 	import Sparkline from './Sparkline.svelte';
 
-	let { tiles }: { tiles: StatTile[] } = $props();
+	// trend_unit: what each sparkline point is, for its label
+	let {
+		tiles,
+		trend_unit = 'snapshots'
+	}: { tiles: StatTile[]; trend_unit?: 'snapshots' | 'weeks' } = $props();
 
 	function value_text(tile: StatTile): string {
 		return tile.format === 'percent' ? format_percent(tile.value) : format_count(tile.value);
@@ -38,7 +42,7 @@
 					<dd>
 						<Sparkline
 							values={tile.trend}
-							label={`${tile.label} over the last ${tile.trend.length} snapshots`}
+							label={`${tile.label} over the last ${tile.trend.length} ${trend_unit}`}
 						/>
 					</dd>
 				{/if}
