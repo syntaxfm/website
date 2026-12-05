@@ -6,28 +6,10 @@ import {
 	apply_deterministic_fixes,
 	clean_caption_cues,
 	diff_cue_words,
-	format_srt,
-	format_srt_time,
 	is_safe_cue_edit,
 	parse_cleaner_response
 } from './caption_cleaner';
-import { parse_srt } from './video_captions';
-
-describe('format_srt_time & format_srt', () => {
-	it('formats timestamps with hours, minutes, seconds and milliseconds', () => {
-		expect(format_srt_time(0.08)).toBe('00:00:00,080');
-		expect(format_srt_time(65.5)).toBe('00:01:05,500');
-		expect(format_srt_time(3661.125)).toBe('01:01:01,125');
-	});
-
-	it('round-trips through parse_srt without losing timing or text', () => {
-		const cues = [
-			{ start: 0.08, end: 3.2, text: "Hey, what's up? This is Scott with Level Up Tuts" },
-			{ start: 3.2, end: 6.45, text: 'Talking about Claude Code and MCP servers' }
-		];
-		expect(parse_srt(format_srt(cues))).toEqual(cues);
-	});
-});
+import { count_overlapping_cues } from './caption_srt';
 
 describe('apply_deterministic_fixes', () => {
 	it('fixes unambiguous Syntax ASR mangles without touching unrelated substrings', () => {
@@ -85,11 +67,14 @@ describe('diff_cue_words & build_caption_clean_report', () => {
 
 	it('aggregates counts and samples sorted by misheard first, then frequency', async () => {
 		const original = [
-			{ start: 0, end: 2, text: 'Hey Westboss from Level Up Tutts' },
-			{ start: 2, end: 4, text: 'Westboss loves speltkit' },
-			{ start: 4, end: 6, text: 'Nothing wrong on this line' }
+			{ start: 0, end: 4, text: 'Hey Westboss from Level Up Tutts' },
+			{ start: 2, end: 6, text: 'Westboss loves speltkit' },
+			{ start: 4, end: 7, text: 'Nothing wrong on this line' }
 		];
 		const result = await clean_caption_cues(original, { title: 'Test' }, { skip_llm: true });
+		expect(count_overlapping_cues(result.cues)).toBe(0);
+		expect(result.cues[0].end).toBe(2);
+		expect(result.cues[1].end).toBe(4);
 		expect(result.report.total_cues).toBe(3);
 		expect(result.report.cues_changed).toBe(2);
 		expect(result.report.misheard_fixes).toBe(4);

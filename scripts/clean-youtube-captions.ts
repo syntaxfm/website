@@ -1,16 +1,29 @@
 // Resumable CLI for trickling priority YouTube ASR caption cleanups inside the default 10,000
-// daily YouTube Data API quota (650 units/video: captions.list 50 + download 200 + insert 400).
+// daily YouTube Data API quota (650 units/video: captions.list 50 + download 200 + insert 400),
+// and repairing overlapping ASR timestamps on already-uploaded standard tracks in place
+// (450 units/video: yt-dlp read 0 + captions.update 450, $0 LLM).
 //
 // Usage:
 //   node scripts/clean-youtube-captions.ts --status
 //   node scripts/clean-youtube-captions.ts --limit=3 --dry-run --prod-token
 //   node scripts/clean-youtube-captions.ts --limit=3 --prod-token
 //   node scripts/clean-youtube-captions.ts --video=1FqiNnOsrgM --prod-token
+//   node scripts/clean-youtube-captions.ts --repair --limit=15 --prod-token
+//   node scripts/clean-youtube-captions.ts --repair --video=QKdKcFjjZhE --prod-token
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { keywords, replacements } from '../src/server/transcripts/fixes.ts';
+import {
+	count_overlapping_cues,
+	deoverlap_caption_cues,
+	format_srt,
+	format_srt_time,
+	parse_srt
+} from '../src/server/video/caption_srt.ts';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const QUEUE_PATH = path.join(ROOT, 'scripts/youtube-caption-queue.json');
@@ -28,6 +41,9 @@ type QueueEntry = {
 	status: 'pending' | 'done' | 'skipped';
 	cleaned_at?: string;
 	track_id?: string;
+	timings_fixed?: boolean;
+	repaired_at?: string;
+	overlaps_fixed?: number;
 	words?: number;
 	cues_changed?: number;
 	misheard_fixes?: number;
@@ -40,8 +56,6 @@ type QueueFile = {
 	note: string;
 	videos: QueueEntry[];
 };
-
-type Cue = { start: number; end: number; text: string };
 
 function load_env(): Record<string, string> {
 	const env: Record<string, string> = {};
@@ -68,11 +82,16 @@ function print_status(queue: QueueFile): void {
 	const done = queue.videos.filter((v) => v.status === 'done');
 	const pending = queue.videos.filter((v) => v.status === 'pending');
 	const skipped = queue.videos.filter((v) => v.status === 'skipped');
+	const repaired = done.filter((v) => v.timings_fixed);
+	const needs_repair = done.filter((v) => !v.timings_fixed);
 	const total_misheard = done.reduce((sum, v) => sum + (v.misheard_fixes ?? 0), 0);
 	const total_format = done.reduce((sum, v) => sum + (v.format_fixes ?? 0), 0);
 
 	console.log(
 		`YouTube ASR Caption Queue: ${done.length}/${queue.videos.length} done · ${pending.length} pending · ${skipped.length} skipped`
+	);
+	console.log(
+		`Timing overlaps repaired: ${repaired.length}/${done.length} verified clean · ${needs_repair.length} left for --repair`
 	);
 	console.log(
 		`Total corrections uploaded so far: ${total_misheard} misheard words + ${total_format} format fixes`
@@ -137,51 +156,6 @@ async function get_youtube_token(
 		throw new Error(`Token refresh failed: ${body.error ?? response.status}`);
 	}
 	return body.access_token;
-}
-
-function pad(value: number, width = 2): string {
-	return String(Math.floor(value)).padStart(width, '0');
-}
-
-function format_srt_time(seconds: number): string {
-	const safe = Math.max(0, Math.round(seconds * 1000));
-	const ms = safe % 1000;
-	const tot = Math.floor(safe / 1000);
-	const secs = tot % 60;
-	const tot_mins = Math.floor(tot / 60);
-	return `${pad(Math.floor(tot_mins / 60))}:${pad(tot_mins % 60)}:${pad(secs)},${pad(ms, 3)}`;
-}
-
-function format_srt(cues: readonly Cue[]): string {
-	return cues
-		.map((c, i) => `${i + 1}\n${format_srt_time(c.start)} --> ${format_srt_time(c.end)}\n${c.text}`)
-		.join('\n\n');
-}
-
-function srt_seconds(time: string): number {
-	const match = time.trim().match(/^(\d+):(\d{2}):(\d{2})[,.](\d{3})$/);
-	if (!match) throw new Error(`Invalid SRT time: ${time}`);
-	return (
-		Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]) + Number(match[4]) / 1000
-	);
-}
-
-function parse_srt(srt: string): Cue[] {
-	return srt
-		.replace(/\r/g, '')
-		.split(/\n{2,}/)
-		.flatMap((block) => {
-			const lines = block.trim().split('\n');
-			const ti = lines.findIndex((l) => l.includes('-->'));
-			if (ti === -1) return [];
-			const [start, end] = lines[ti].split('-->');
-			const text = lines
-				.slice(ti + 1)
-				.join(' ')
-				.replace(/\s+/g, ' ')
-				.trim();
-			return text ? [{ start: srt_seconds(start), end: srt_seconds(end), text }] : [];
-		});
 }
 
 function escape_regex(text: string): string {
@@ -505,11 +479,137 @@ async function clean_one_video(
 		status: 'done',
 		cleaned_at: new Date().toISOString(),
 		track_id: uploaded.id,
+		timings_fixed: true,
 		words,
 		cues_changed,
 		misheard_fixes,
 		format_fixes,
 		top_changes
+	};
+}
+
+// Reads the already-uploaded standard English SRT via yt-dlp (0 YouTube Data API quota, $0 LLM)
+function download_live_standard_srt(video_id: string): string {
+	const tmp_dir = fs.mkdtempSync(path.join(os.tmpdir(), 'syntax-caption-repair-'));
+	try {
+		execFileSync(
+			'yt-dlp',
+			[
+				'--no-update',
+				'--skip-download',
+				'--write-subs',
+				'--sub-lang',
+				'en',
+				'--sub-format',
+				'srt',
+				'-o',
+				path.join(tmp_dir, '%(id)s'),
+				`https://www.youtube.com/watch?v=${video_id}`
+			],
+			{ stdio: ['ignore', 'pipe', 'pipe'] }
+		);
+		const srt_file = fs.readdirSync(tmp_dir).find((file) => file.endsWith('.srt'));
+		if (!srt_file) {
+			throw new Error(`yt-dlp found no uploaded English SRT track for ${video_id}`);
+		}
+		return fs.readFileSync(path.join(tmp_dir, srt_file), 'utf8');
+	} finally {
+		fs.rmSync(tmp_dir, { recursive: true, force: true });
+	}
+}
+
+async function resolve_standard_track_id(entry: QueueEntry, yt_token: string): Promise<string> {
+	if (entry.track_id) return entry.track_id;
+	const list_res = await yt_fetch(`${YT_API}/captions?part=snippet&videoId=${entry.id}`, {
+		headers: { authorization: `Bearer ${yt_token}` }
+	});
+	const list_json = (await list_res.json()) as {
+		items?: { id: string; snippet: { language?: string; trackKind?: string } }[];
+	};
+	const standard = (list_json.items ?? []).find(
+		(t) => t.snippet.language?.startsWith('en') && t.snippet.trackKind?.toLowerCase() === 'standard'
+	);
+	if (!standard)
+		throw new Error(`No standard English caption track found on YouTube for ${entry.id}`);
+	return standard.id;
+}
+
+async function repair_one_video(
+	entry: QueueEntry,
+	yt_token: string | null,
+	dry_run: boolean
+): Promise<Partial<QueueEntry> | null> {
+	const raw_srt = download_live_standard_srt(entry.id);
+	const cues = parse_srt(raw_srt);
+	if (cues.length === 0) throw new Error(`Downloaded SRT for ${entry.id} had 0 cues`);
+
+	const overlaps = count_overlapping_cues(cues);
+	// Real human/Studio tracks have 0% (or <5% stray) overlaps; skip them with 0 quota spent
+	if (overlaps === 0 || (cues.length >= 20 && overlaps / cues.length < 0.05)) {
+		console.log(
+			`CLEAN ${entry.id} (${entry.title}): ${overlaps}/${cues.length} overlaps — no update needed (0 quota)`
+		);
+		return { timings_fixed: true, overlaps_fixed: 0 };
+	}
+
+	const fixed = deoverlap_caption_cues(cues);
+	if (fixed.length !== cues.length || count_overlapping_cues(fixed) !== 0) {
+		throw new Error(`De-overlap sanity check failed for ${entry.id}`);
+	}
+	const fixed_srt = format_srt(fixed);
+
+	console.log(
+		`\n=== ${dry_run ? 'DRY-RUN REPAIR' : 'REPAIRING'}: ${entry.id} (${entry.title}) ===`
+	);
+	console.log(
+		`Cues: ${cues.length} | Overlaps: ${overlaps} (${Math.round((overlaps / cues.length) * 100)}%) -> 0`
+	);
+	for (let i = 0; i < Math.min(2, cues.length); i++) {
+		console.log(
+			`  #${i + 1}: ${format_srt_time(cues[i].start)} -> ${format_srt_time(cues[i].end)}  ==>  ${format_srt_time(fixed[i].start)} -> ${format_srt_time(fixed[i].end)} | ${cues[i].text}`
+		);
+	}
+
+	if (dry_run) return null;
+	if (!yt_token) throw new Error('YouTube OAuth token is required for live repair');
+
+	const track_id = await resolve_standard_track_id(entry, yt_token);
+	const boundary = `syntax-captions-${randomUUID()}`;
+	const metadata = { id: track_id, snippet: { isDraft: false } };
+	const multipart = [
+		`--${boundary}`,
+		'Content-Type: application/json; charset=UTF-8',
+		'',
+		JSON.stringify(metadata),
+		`--${boundary}`,
+		'Content-Type: application/octet-stream',
+		'',
+		fixed_srt,
+		`--${boundary}--`,
+		''
+	].join('\r\n');
+
+	const update_res = await yt_fetch(`${YT_UPLOAD}/captions?part=snippet&uploadType=multipart`, {
+		method: 'PUT',
+		headers: {
+			authorization: `Bearer ${yt_token}`,
+			'content-type': `multipart/related; boundary=${boundary}`
+		},
+		body: multipart
+	});
+	const update_text = await update_res.text();
+	if (!update_res.ok) {
+		throw new Error(`captions.update ${update_res.status}: ${update_text.slice(0, 300)}`);
+	}
+	console.log(
+		`Updated standard track in place: ${track_id} (450 quota units, SEO track kept live)`
+	);
+
+	return {
+		track_id,
+		timings_fixed: true,
+		repaired_at: new Date().toISOString(),
+		overlaps_fixed: overlaps
 	};
 }
 
@@ -522,6 +622,7 @@ async function main(): Promise<void> {
 		return;
 	}
 
+	const repair_mode = args.includes('--repair');
 	const dry_run = args.includes('--dry-run');
 	const use_prod_token = args.includes('--prod-token');
 	const limit_arg = args.find((a) => a.startsWith('--limit='));
@@ -529,6 +630,43 @@ async function main(): Promise<void> {
 	const video_arg = args.find((a) => a.startsWith('--video='))?.split('=')[1];
 
 	const env = load_env();
+
+	if (repair_mode) {
+		const yt_token = dry_run ? null : await get_youtube_token(env, use_prod_token);
+		const targets = video_arg
+			? queue.videos.filter((v) => v.id === video_arg)
+			: queue.videos.filter((v) => v.status === 'done' && !v.timings_fixed).slice(0, limit);
+
+		if (targets.length === 0) {
+			console.log(
+				video_arg
+					? `Video ${video_arg} not found in queue.`
+					: 'All uploaded caption tracks have verified non-overlapping timings!'
+			);
+			return;
+		}
+
+		for (const entry of targets) {
+			try {
+				const update = await repair_one_video(entry, yt_token, dry_run);
+				if (!dry_run && update) {
+					Object.assign(entry, update);
+					write_queue(queue);
+				}
+			} catch (err) {
+				if (err instanceof QuotaExceededError) {
+					console.error(`\n${err.message}`);
+					break;
+				}
+				console.error(`Failed repairing ${entry.id}:`, err);
+			}
+		}
+
+		console.log('');
+		print_status(queue);
+		return;
+	}
+
 	if (!env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not set');
 	const yt_token = await get_youtube_token(env, use_prod_token);
 

@@ -18,6 +18,7 @@ import {
 	type CaptionCleanContext,
 	type CaptionCleanReport
 } from './caption_cleaner';
+import { deoverlap_caption_cues, parse_srt, type CaptionCue } from './caption_srt';
 import { get_youtube_owner_token } from './youtube_owner';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3';
@@ -35,42 +36,13 @@ const PASSAGE_PAUSE_SECONDS = 2;
 const UNSCORED = 1;
 const ROWS_PER_INSERT = 2000;
 
-export type CaptionCue = { start: number; end: number; text: string };
-
 export type CaptionPassage = { start: number; end: number; text: string };
 
 export type CaptionTrackInfo = { id: string; kind: 'standard' | 'asr' };
 
-function srt_seconds(time: string): number {
-	const match = time.trim().match(/^(\d+):(\d{2}):(\d{2})[,.](\d{3})$/);
-	if (!match) throw new Error(`Not an SRT time: ${time}`);
-	const [, hours, minutes, seconds, milliseconds] = match;
-	return (
-		Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds) + Number(milliseconds) / 1000
-	);
-}
-
-export function parse_srt(srt: string): CaptionCue[] {
-	return srt
-		.replace(/\r/g, '')
-		.split(/\n{2,}/)
-		.flatMap((block) => {
-			const lines = block.trim().split('\n');
-			const timing_index = lines.findIndex((line) => line.includes('-->'));
-			if (timing_index === -1) return [];
-			const [start, end] = lines[timing_index].split('-->');
-			const text = lines
-				.slice(timing_index + 1)
-				.join(' ')
-				.replace(/\s+/g, ' ')
-				.trim();
-			return text ? [{ start: srt_seconds(start), end: srt_seconds(end), text }] : [];
-		});
-}
-
 export function cues_to_passages(cues: readonly CaptionCue[]): CaptionPassage[] {
 	const passages: CaptionPassage[] = [];
-	for (const cue of cues) {
+	for (const cue of deoverlap_caption_cues(cues)) {
 		const current = passages.at(-1);
 		const length = current ? current.end - current.start : 0;
 		const ends_sentence = current ? /[.?!]["”’)]?$/.test(current.text) : false;

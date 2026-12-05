@@ -1,10 +1,10 @@
 // Cleans YouTube auto-generated (ASR) caption cues for developer terms, AI tool names, and host
-// names while preserving exact SRT timestamps and producing an objective word-correction report.
+// names while removing rolling ASR timestamp overlaps and producing a word-correction report.
 import { OPENROUTER_API_KEY } from '$app/env/private';
 import { keywords, replacements } from '$server/transcripts/fixes';
 import { strip_show_note_extras } from '$server/tags/tag_prompt';
 import { as_array, as_number, as_string, read_path } from '#lib/utils/narrow.ts';
-import type { CaptionCue } from './video_captions';
+import { deoverlap_caption_cues, format_srt, type CaptionCue } from './caption_srt';
 
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 export const CAPTION_CLEAN_MODEL = 'anthropic/claude-sonnet-5.5';
@@ -57,32 +57,6 @@ export type CaptionCleanResult = {
 	srt: string;
 	report: CaptionCleanReport;
 };
-
-function pad(value: number, width = 2): string {
-	return String(Math.floor(value)).padStart(width, '0');
-}
-
-/** Formats seconds as an SRT timestamp (`HH:MM:SS,mmm`). */
-export function format_srt_time(seconds: number): string {
-	const safe = Math.max(0, Math.round(seconds * 1000));
-	const milliseconds = safe % 1000;
-	const total_seconds = Math.floor(safe / 1000);
-	const secs = total_seconds % 60;
-	const total_minutes = Math.floor(total_seconds / 60);
-	const mins = total_minutes % 60;
-	const hours = Math.floor(total_minutes / 60);
-	return `${pad(hours)}:${pad(mins)}:${pad(secs)},${pad(milliseconds, 3)}`;
-}
-
-/** Serializes caption cues back into a valid SRT file with original timings intact. */
-export function format_srt(cues: readonly CaptionCue[]): string {
-	return cues
-		.map(
-			(cue, index) =>
-				`${index + 1}\n${format_srt_time(cue.start)} --> ${format_srt_time(cue.end)}\n${cue.text}`
-		)
-		.join('\n\n');
-}
 
 function escape_regex(text: string): string {
 	return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -450,10 +424,11 @@ export async function clean_caption_cues(
 		}
 	}
 
+	const normalized = deoverlap_caption_cues(working);
 	const report = build_caption_clean_report(original_cues, working, {
 		model: options.skip_llm ? 'deterministic-only' : model,
 		rejected_edits,
 		usage
 	});
-	return { cues: working, srt: format_srt(working), report };
+	return { cues: normalized, srt: format_srt(normalized), report };
 }

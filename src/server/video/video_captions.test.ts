@@ -5,36 +5,15 @@ vi.mock('$server/db/client', () => ({ db: {} }));
 vi.mock('$app/env/private', () => ({}));
 
 import captions_list from './fixtures/captions_list.json';
+import { parse_srt } from './caption_srt';
 import {
 	build_caption_upload_multipart,
 	cues_to_passages,
-	parse_srt,
 	pick_caption_track,
 	pick_caption_track_info
 } from './video_captions';
 
 const srt = readFileSync(new URL('./fixtures/captions.srt', import.meta.url), 'utf8');
-
-describe('parse_srt', () => {
-	it('reads each caption with its times in seconds', () => {
-		const cues = parse_srt(srt);
-		expect(cues).toHaveLength(40);
-		expect(cues[0]).toEqual({
-			start: 0.08,
-			end: 3.2,
-			text: "Hey, what's up? This is Scott with Level"
-		});
-		expect(cues[1].start).toBe(1.6);
-	});
-
-	it('skips empty blocks and joins multi-line captions', () => {
-		expect(
-			parse_srt(
-				'1\n00:00:01,000 --> 00:00:02,500\nhello\nthere\n\n2\n00:00:03,000 --> 00:00:04,000\n\n'
-			)
-		).toEqual([{ start: 1, end: 2.5, text: 'hello there' }]);
-	});
-});
 
 describe('cues_to_passages', () => {
 	it('joins caption lines into passages that end at a sentence', () => {
