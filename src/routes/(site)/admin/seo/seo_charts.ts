@@ -99,6 +99,10 @@ export function build_visit_tiles(
 	});
 }
 
+// Smallest vertical range a sparkline scales to, as a share of the series' peak. Keeps a ~5%
+// dip (like 2,414 → 2,286) from spanning top to bottom like a crash while real moves still fill it.
+const MIN_SPARKLINE_SPAN_RATIO = 0.3;
+
 // SVG polyline points for a sparkline filling width × height, with `inset` room for the end dot
 export function sparkline_points(
 	values: readonly number[],
@@ -109,12 +113,15 @@ export function sparkline_points(
 	if (values.length === 0) return [];
 	const min = Math.min(...values);
 	const max = Math.max(...values);
-	const span = max - min;
+	const range = max - min;
+	const peak = Math.max(Math.abs(min), Math.abs(max));
+	const span = Math.max(range, peak * MIN_SPARKLINE_SPAN_RATIO);
+	const low = (min + max - span) / 2;
 	const step = values.length > 1 ? (width - inset * 2) / (values.length - 1) : 0;
 	return values.map((value, index) => ({
 		x: inset + index * step,
 		// Higher values sit higher; a flat line sits in the middle
-		y: span === 0 ? height / 2 : inset + (1 - (value - min) / span) * (height - inset * 2)
+		y: range === 0 ? height / 2 : inset + (1 - (value - low) / span) * (height - inset * 2)
 	}));
 }
 

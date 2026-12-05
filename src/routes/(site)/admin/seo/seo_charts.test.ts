@@ -164,6 +164,17 @@ describe('sparkline_points', () => {
 
 	it('draws a flat line through the middle', () => {
 		expect(sparkline_points([4, 4], 120, 32).map((point) => point.y)).toEqual([16, 16]);
+		expect(sparkline_points([0, 0], 120, 32).map((point) => point.y)).toEqual([16, 16]);
+	});
+
+	it('keeps a small percentage dip from spanning top to bottom like a crash', () => {
+		const points = sparkline_points([2414, 2286], 120, 32, 5);
+		const drop = points[1].y - points[0].y;
+		// Usable height is 22px; a 5.3% dip stays a gentle notch centered in the plot
+		expect(points[0].y).toBeGreaterThan(10);
+		expect(points[1].y).toBeLessThan(22);
+		expect(drop).toBeGreaterThan(2);
+		expect(drop).toBeLessThan(6);
 	});
 });
 
