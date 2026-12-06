@@ -1,5 +1,5 @@
 {
-	"note": "Priority YouTube ASR caption cleanup queue for Syntax SEO terms. Run `node scripts/clean-youtube-captions.ts --status` for progress or `--limit=3 --prod-token` to clean 3 videos (~1,950 quota units).",
+	"note": "Resumable @syntaxfm 2024-2026 ASR caption cleanup queue (Phase 1: top 25 AI/SEO priority videos, followed by all remaining 2024-2026 Syntax standalone videos & podcast YouTube episodes newest-first). Run `node scripts/clean-youtube-captions.ts --status` or `--limit=8 --prod-token` (bump --limit once 100k/day quota is approved).",
 	"videos": [
 		{
 			"id": "QKdKcFjjZhE",
@@ -21,151 +21,5216 @@
 				"Kimmy -> Kimi (2x)",
 				"Miniax -> MiniMax (2x)",
 				"Cloud -> Claude (2x)"
-			]
+			],
+			"timings_fixed": true,
+			"repaired_at": "2026-12-05T22:35:43.171Z",
+			"overlaps_fixed": 716,
+			"caption_state": "clean"
 		},
 		{
 			"id": "1FqiNnOsrgM",
 			"title": "MCP Explained | What, Why and How",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:07:22.904Z",
+			"track_id": "AUieDaYJwygnIPG-A2B-boC-cqk6IkA-CHDe0L6gaMOB",
+			"words": 9241,
+			"cues_changed": 83,
+			"misheard_fixes": 67,
+			"format_fixes": 32,
+			"top_changes": [
+				"Cloud -> Claude (15x)",
+				"cursor -> Cursor (12x)",
+				"cloud desktop -> Claude Desktop (8x)",
+				"cloud -> Claude (5x)",
+				"context 7 -> Context7 (4x)",
+				"desktop -> Desktop (3x)",
+				"duck.go -> DuckDuckGo (3x)",
+				"chat GBT -> ChatGPT (2x)",
+				"ChatGpt -> ChatGPT (2x)",
+				"claude -> Claude (2x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:30.190Z",
+			"overlaps_fixed": 1267
 		},
 		{
 			"id": "cWBVMEHPgQU",
 			"title": "How to Give Your AI Agent Long-Term Memory",
 			"topic": "ai coding agents",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:07:37.064Z",
+			"track_id": "AUieDaapDlWQPPsCIwC2bIFSkxSFjkcfW5B6HLuMAykc",
+			"words": 2967,
+			"cues_changed": 15,
+			"misheard_fixes": 10,
+			"format_fixes": 6,
+			"top_changes": [
+				"Curo -> Kiro (3x)",
+				"spelt -> Svelte (3x)",
+				"JSON L -> JSONL (2x)",
+				"conbon -> Kanban (2x)",
+				"Tinsky -> Tolinski (1x)",
+				"open code -> OpenCode (1x)",
+				"claude -> Claude (1x)",
+				"PNPM -> pnpm (1x)",
+				"agent's MD -> AGENTS.md (1x)",
+				"get -> git (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:32.787Z",
+			"overlaps_fixed": 398
 		},
 		{
 			"id": "YmLp8qe87A0",
 			"title": "LLMs Explained: Tokens, Embeddings, Transformers and More",
 			"topic": "local llm",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:08:01.164Z",
+			"track_id": "AUieDaaNJNWqJyBVeWWM4-GLneS2tQK9L8B--RB7b8Il",
+			"words": 10504,
+			"cues_changed": 55,
+			"misheard_fixes": 49,
+			"format_fixes": 11,
+			"top_changes": [
+				"Eliza -> ELIZA (3x)",
+				"skipgram gram -> skip-gram (3x)",
+				"ChatGBT -> ChatGPT (2x)",
+				"chat GBT -> ChatGPT (2x)",
+				"Perry -> PARRY (2x)",
+				"chatgbt -> ChatGPT (2x)",
+				"chatbt -> ChatGPT (2x)",
+				"cloud -> Claude (2x)",
+				"wordtovec -> Word2Vec (2x)",
+				"Turring -> Turing (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:35.377Z",
+			"overlaps_fixed": 1532
 		},
 		{
 			"id": "a-Lj9moBlqE",
 			"title": "Open Weight AI Models Explained for Everyone",
 			"topic": "local llm",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:08:09.546Z",
+			"track_id": "AUieDaYVsnJaH3mWkLphrQCJOgJeC5AHko1D3jkwk93x",
+			"words": 4363,
+			"cues_changed": 18,
+			"misheard_fixes": 18,
+			"format_fixes": 3,
+			"top_changes": [
+				"Kimmy -> Kimi (3x)",
+				"chatgbt.com -> chatgpt.com (2x)",
+				"cloud.ai -> claude.ai (2x)",
+				"Quinn -> Qwen (2x)",
+				"Chad GBT -> ChatGPT (1x)",
+				"Cloud -> Claude (1x)",
+				"XAI -> xAI (1x)",
+				"Grock -> Grok (1x)",
+				"Zai -> Z.ai (1x)",
+				"Quinn.ai -> Qwen.ai (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:37.667Z",
+			"overlaps_fixed": 635
 		},
 		{
 			"id": "CCaUnet8SB4",
 			"title": "How to Build an MCP Server (Model Context Protocol Explained)",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:14:21.814Z",
+			"track_id": "AUieDabeYQvXGpmG-JQDjWlXkeRKvIw-psFLEF8INM56",
+			"words": 6443,
+			"cues_changed": 31,
+			"misheard_fixes": 25,
+			"format_fixes": 13,
+			"top_changes": [
+				"cursor -> Cursor (4x)",
+				"spelt -> Svelte (3x)",
+				"code -> Code (2x)",
+				"Verscell -> Vercel (2x)",
+				" -> MCP (2x)",
+				"GDAU -> Godot (2x)",
+				"GDO -> Godot (2x)",
+				"like ->  (1x)",
+				"claw -> Claude (1x)",
+				"open AI -> OpenAI (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:39.920Z",
+			"overlaps_fixed": 918
 		},
 		{
 			"id": "xtVvkRTH5ck",
 			"title": "WebMCP is here (and you should care)",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:14:46.875Z",
+			"track_id": "AUieDabZjUibOE_CAOUxpY9gFXZ5prksrwj0rSGeHQmZ",
+			"words": 11867,
+			"cues_changed": 49,
+			"misheard_fixes": 40,
+			"format_fixes": 11,
+			"top_changes": [
+				"WebMP -> WebMCP (5x)",
+				"web MCP -> WebMCP (5x)",
+				"webmc -> WebMCP (3x)",
+				"chat GPT -> ChatGPT (2x)",
+				"Ferino -> Farolino (1x)",
+				"Drazner -> Drasner (1x)",
+				"centry.iosax. io/sintax -> sentry.io/syntax (1x)",
+				"Century -> Sentry (1x)",
+				"centry.io/sax -> sentry.io/syntax (1x)",
+				"cloud -> Claude (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:42.853Z",
+			"overlaps_fixed": 1670
 		},
 		{
 			"id": "sOPhVSeimtI",
 			"title": "THIS is how to expose your apps to AI: WebMCP",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:14:58.045Z",
+			"track_id": "AUieDaYlsCTYlRmAQrvpEjzaLMdQYACYFJmNci0hhsIQ",
+			"words": 3251,
+			"cues_changed": 10,
+			"misheard_fixes": 7,
+			"format_fixes": 4,
+			"top_changes": [
+				"web MCP -> WebMCP (2x)",
+				"playright -> Playwright (2x)",
+				"webmc -> WebMCP (1x)",
+				"ChromeDev tools -> Chrome DevTools (1x)",
+				"conbon -> kanban (1x)",
+				"window.navavigator.mmodelcontext.register -> window.navigator.modelContext.register (1x)",
+				"centry.io/sintax -> sentry.io/syntax (1x)",
+				"centry.io/sax -> sentry.io/syntax (1x)",
+				"chat GPT -> ChatGPT (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:45.344Z",
+			"overlaps_fixed": 455
 		},
 		{
 			"id": "5az_4IwTwAE",
 			"title": "S-Tier MCP Servers for Developers",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-20T22:15:06.865Z",
+			"track_id": "AUieDaa9hXME1HUyiSVgPag5xUZwmEsigyltD-n_sR0_",
+			"words": 5808,
+			"cues_changed": 58,
+			"misheard_fixes": 38,
+			"format_fixes": 21,
+			"top_changes": [
+				"context 7 -> Context7 (9x)",
+				"spelt -> Svelte (8x)",
+				"cursor -> Cursor (5x)",
+				"11 Labs -> ElevenLabs (4x)",
+				"code -> Code (3x)",
+				"Century's -> Sentry's (2x)",
+				"cloud -> Claude (2x)",
+				"cloud code -> Claude Code (2x)",
+				"century -> Sentry (2x)",
+				"Nux -> Nuxt (2x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:48.243Z",
+			"overlaps_fixed": 833
 		},
 		{
 			"id": "iO6TIDdfqSk",
 			"title": "Chrome Dev Tools MCP Server",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:10:59.721Z",
+			"track_id": "AUieDaZwf92zYGv5iBx4geL_E6K1XOJRSr1wzjO_VQyR",
+			"words": 5361,
+			"cues_changed": 35,
+			"misheard_fixes": 32,
+			"format_fixes": 6,
+			"top_changes": [
+				"Century -> Sentry (4x)",
+				"Seir -> Seer (3x)",
+				"puppeteer -> Puppeteer (2x)",
+				"Boss -> Bos (1x)",
+				"Tolinsky -> Tolinski (1x)",
+				"Get -> GitHub (1x)",
+				"Up ->  (1x)",
+				"Get Up -> GitHub (1x)",
+				"syntax.fm/meup fm/meup -> syntax.fm/meetup (1x)",
+				"Playright -> Playwright (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:50.759Z",
+			"overlaps_fixed": 779
 		},
 		{
 			"id": "gFjk6uko-0U",
 			"title": "What Is MCP? Model Context Protocol Explained",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:11:21.145Z",
+			"track_id": "AUieDaaBf-MCpFj1-3sd2jAwYw2A9epm_kSHnsP0OTKy",
+			"words": 6227,
+			"cues_changed": 44,
+			"misheard_fixes": 32,
+			"format_fixes": 22,
+			"top_changes": [
+				"Da Vinci -> DaVinci (4x)",
+				"cursor -> Cursor (3x)",
+				"Playright -> Playwright (3x)",
+				"anthropic -> Anthropic (2x)",
+				"windsurf -> Windsurf (2x)",
+				"West Boss -> Wes Bos (2x)",
+				"Century -> Sentry (2x)",
+				"century -> Sentry (2x)",
+				"Postgress -> Postgres (2x)",
+				"fast -> Fast (2x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:53.045Z",
+			"overlaps_fixed": 837
 		},
 		{
 			"id": "xCO5pbW6h_0",
 			"title": "Browsers are cooked. MCP UI with Kent C. Dodds",
 			"topic": "mcp server",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:11:43.287Z",
+			"track_id": "AUieDaYQhjAsXplLDq5ViOSny7qnNdoKaJj-Cd1zndlU",
+			"words": 9632,
+			"cues_changed": 51,
+			"misheard_fixes": 27,
+			"format_fixes": 30,
+			"top_changes": [
+				"chat GPT -> ChatGPT (8x)",
+				"MCPUI -> MCP UI (6x)",
+				"cursor -> Cursor (4x)",
+				"cloud code -> Claude Code (2x)",
+				"chat GBT -> ChatGPT (2x)",
+				"shad CN -> shadcn (2x)",
+				"Ky -> Kent C (1x)",
+				"Dods -> Dodds (1x)",
+				"Onehe -> One Wheel (1x)",
+				"Egghhead, front-end masters -> Egghead, Frontend Masters (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:55.485Z",
+			"overlaps_fixed": 1346
 		},
 		{
 			"id": "BLRReTwV8Fc",
 			"title": "You need to check out Pi Durable",
 			"topic": "ai coding agents",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:11:49.742Z",
+			"track_id": "AUieDab6AbSSpreTZkPOhkREPRlYirAfcRCDwuELmO3C",
+			"words": 3164,
+			"cues_changed": 25,
+			"misheard_fixes": 12,
+			"format_fixes": 15,
+			"top_changes": [
+				"durable -> Durable (6x)",
+				"PI durable -> Pi Durable (5x)",
+				"Dino -> Deno (3x)",
+				"index DB -> IndexedDB (1x)",
+				" -> a pull (1x)",
+				"clawed code -> Claude Code (1x)",
+				"Arendelle -> Earendil (1x)",
+				"pi durable -> Pi Durable (1x)",
+				"Armen's -> Armin's (1x)",
+				"node -> Node (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:02:58.102Z",
+			"overlaps_fixed": 432
 		},
 		{
 			"id": "aYz9G3__Z4g",
 			"title": "WTF is a Software Factory?",
 			"topic": "agentic coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:12:14.128Z",
+			"track_id": "AUieDabzzjQdgU-jAXPztzTm7mcS54S7AgkgRtzMBbVf",
+			"words": 11791,
+			"cues_changed": 21,
+			"misheard_fixes": 16,
+			"format_fixes": 7,
+			"top_changes": [
+				"cloud code -> Claude Code (2x)",
+				"centry.io/sax -> sentry.io/syntax (2x)",
+				"swamp -> Swamp (2x)",
+				"claude -> Claude (2x)",
+				"lighthouse -> Lighthouse (2x)",
+				"codeex -> Codex (1x)",
+				"Grock -> Grok (1x)",
+				"slot -> slop (1x)",
+				"kaaku -> kaikaku (1x)",
+				"Netswuite -> NetSuite (1x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:03:01.374Z",
+			"overlaps_fixed": 1685
 		},
 		{
 			"id": "AEmHcFH1UgQ",
 			"title": "Claude Code is overkill - Pi is All you Need",
 			"topic": "claude code",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:13:00.231Z",
+			"track_id": "AUieDaaqK8KcurHAngIEfWQZDymiFXKCUyRVLj9FIObC",
+			"words": 11805,
+			"cues_changed": 112,
+			"misheard_fixes": 93,
+			"format_fixes": 28,
+			"top_changes": [
+				"cloud code -> Claude Code (8x)",
+				"codeex -> Codex (6x)",
+				"cloudbot -> Clawdbot (5x)",
+				"pi -> Pi (4x)",
+				"Armen -> Armin (3x)",
+				"Cloudbot -> Clawdbot (3x)",
+				"cloud -> Claude (3x)",
+				"PI -> Pi (3x)",
+				"anthropic -> Anthropic (3x)",
+				"open code -> OpenCode (3x)"
+			],
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"repaired_at": "2026-12-06T00:03:03.564Z",
+			"overlaps_fixed": 1678
 		},
 		{
 			"id": "TZMX5cwo35k",
 			"title": "Cursor User Tries Claude Code",
 			"topic": "cursor vs claude code",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:13:36.994Z",
+			"track_id": "AUieDaZKAbFkI2iCkDyqWDFyhgse4xjKs2xXePqGBw0E",
+			"words": 14755,
+			"cues_changed": 101,
+			"misheard_fixes": 89,
+			"format_fixes": 18,
+			"top_changes": [
+				"Cloud -> Claude (15x)",
+				"cloud code -> Claude Code (10x)",
+				"cursor -> Cursor (9x)",
+				"Playright -> Playwright (8x)",
+				"spelt -> Svelte (7x)",
+				"playright -> Playwright (5x)",
+				"cloud.md -> CLAUDE.md (5x)",
+				"code -> Code (3x)",
+				"cloud.md -> Claude.md (3x)",
+				"llinter -> linter (3x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "5He3_Lin5gE",
 			"title": "why claude, codex and cursor switched primitives (github take note)",
 			"topic": "codex cli",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-23T20:14:01.439Z",
+			"track_id": "AUieDab4cjbM0S_yBKPCcCisEsbnXhTtIrYwURJ8bTve",
+			"words": 12306,
+			"cues_changed": 45,
+			"misheard_fixes": 49,
+			"format_fixes": 10,
+			"top_changes": [
+				"codeex -> Codex (5x)",
+				"Pact -> Preact (3x)",
+				"Ston -> Sexton (2x)",
+				"content visibility -> content-visibility (2x)",
+				"will change -> will-change (2x)",
+				"Amodus -> Amadeus (2x)",
+				"Senica -> Seneca (2x)",
+				"Amadeas Demarzi -> Amadeus De Marzi (1x)",
+				"Open Code -> OpenCode (1x)",
+				"Codeex -> Codex (1x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "0ZUkQF6boNg",
 			"title": "AI Coding Sucks",
 			"topic": "ai coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:24:46.397Z",
+			"track_id": "AUieDaZrgfmw9rjEMHZE8Ig7-D1D5mA6YM_XNyeyyJCK",
+			"words": 3502,
+			"cues_changed": 21,
+			"misheard_fixes": 18,
+			"format_fixes": 9,
+			"top_changes": [
+				"cursor -> Cursor (5x)",
+				"cloud.mmd -> Claude.md (3x)",
+				"cloud -> Claude (2x)",
+				"cloud code -> Claude Code (2x)",
+				"or GBT 5 -> GPT-5 (1x)",
+				"GPT5 -> GPT-5 (1x)",
+				"codeex -> Codex (1x)",
+				"claude -> Claude (1x)",
+				"cloud.md -> CLAUDE.md (1x)",
+				"agents.mmd -> AGENTS.md (1x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "tCGju2JB5Fw",
 			"title": "We Tier Ranked Every AI Coding Assistant",
 			"topic": "best ai for coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:25:02.911Z",
+			"track_id": "AUieDaZUXJ7f_zK4BWjoqsjhokdwg7-AUFe_vI4eMWx9",
+			"words": 6666,
+			"cues_changed": 83,
+			"misheard_fixes": 71,
+			"format_fixes": 17,
+			"top_changes": [
+				"cloud code -> Claude Code (8x)",
+				"open code -> OpenCode (8x)",
+				"Quinn -> Qwen (5x)",
+				"Kira -> Kiro (4x)",
+				"Curo -> Kiro (4x)",
+				"cloud -> Claude (4x)",
+				"Vzero -> v0 (3x)",
+				"Replet -> Replit (3x)",
+				"Windinsurf -> Windsurf (2x)",
+				"Trey -> Trae (2x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "8k1g-E1qGyQ",
 			"title": "Is Kiro Your Next AI Editor?",
 			"topic": "vibe coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:29:52.343Z",
+			"track_id": "AUieDaZlnkQLcqWOzpxWspHt4Zp-JQR6oYlNMo-7Vb9T",
+			"words": 6859,
+			"cues_changed": 48,
+			"misheard_fixes": 48,
+			"format_fixes": 5,
+			"top_changes": [
+				"Curo -> Kiro (15x)",
+				"spelt -> Svelte (4x)",
+				"cloud code -> Claude Code (4x)",
+				"convex -> Convex (3x)",
+				"docks -> docs (3x)",
+				"Kuro -> Kiro (2x)",
+				"curo -> Kiro (2x)",
+				"spelt kit -> SvelteKit (2x)",
+				"spelt check -> svelte-check (2x)",
+				"context 7 -> Context7 (2x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "LSq485DvILM",
 			"title": "How to Fix Vibe Coding",
 			"topic": "vibe coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:30:22.426Z",
+			"track_id": "AUieDaaFKYGPsPMpPIxktAZE4Cj5EjN0ezH4p-vdkJKN",
+			"words": 8109,
+			"cues_changed": 70,
+			"misheard_fixes": 54,
+			"format_fixes": 22,
+			"top_changes": [
+				"spelt -> Svelte (6x)",
+				"storybook -> Storybook (5x)",
+				"Vit -> Vite (4x)",
+				"light panda -> Lightpanda (4x)",
+				"Typescript -> TypeScript (2x)",
+				"agents.mmd -> AGENTS.md (2x)",
+				"styint -> Stylelint (2x)",
+				"light -> Lightpanda (2x)",
+				"panda ->  (2x)",
+				"puppeteer -> Puppeteer (2x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "2b_KlROMfp8",
 			"title": "Is Vibe Coding A Problem?",
 			"topic": "vibe coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:30:30.682Z",
+			"track_id": "AUieDaZpzi2TGnAlFf4BmMAxENHZ7DVuf-Fnj9IPLyO-",
+			"words": 3238,
+			"cues_changed": 9,
+			"misheard_fixes": 8,
+			"format_fixes": 1,
+			"top_changes": [
+				"agenic -> agentic (2x)",
+				"Cent's -> Sentry's (1x)",
+				"VI -> vibe (1x)",
+				"2 -> too (1x)",
+				" -> it (1x)",
+				"of ->  (1x)",
+				"react -> React (1x)",
+				"VI -> Vibe (1x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "8jbQZxMgIVs",
 			"title": "Wes and Scott's 2026 Coding Setup and Tools",
 			"topic": "ai coding",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:30:52.667Z",
+			"track_id": "AUieDaarzkmaTSgJDbBTu1zDOrIfAUtbB6ClibAjUcdW",
+			"words": 10341,
+			"cues_changed": 107,
+			"misheard_fixes": 82,
+			"format_fixes": 46,
+			"top_changes": [
+				"open code -> OpenCode (19x)",
+				"spelt -> Svelte (9x)",
+				"cloud code -> Claude Code (6x)",
+				"cursor -> Cursor (5x)",
+				"open -> OpenCode (3x)",
+				"codeex -> Codex (3x)",
+				"guey -> GUI (3x)",
+				"Open Code -> OpenCode (3x)",
+				"tail scale -> Tailscale (3x)",
+				"Ultralock -> Ultraloq (3x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "KShA22Crumc",
 			"title": "This AI Agent Runs Your Entire Dev Workflow",
 			"topic": "ai coding agents",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:31:43.887Z",
+			"track_id": "AUieDabsJal5WRcyI1BX3sTMlZKBAQy6oTk5Q_LH9KC-",
+			"words": 9195,
+			"cues_changed": 53,
+			"misheard_fixes": 41,
+			"format_fixes": 14,
+			"top_changes": [
+				"tail scale -> Tailscale (6x)",
+				"Claudebot -> Clawdbot (5x)",
+				"anthropic -> Anthropic (3x)",
+				"cloudbot -> Clawdbot (2x)",
+				"scale ->  (2x)",
+				"Mulvad -> Mullvad (2x)",
+				"Olama -> Ollama (2x)",
+				"Chcast -> Chromecast (2x)",
+				"chcast -> Chromecast (2x)",
+				"chcasts -> Chromecasts (2x)"
+			],
+			"caption_state": "needs_timing_repair"
 		},
 		{
 			"id": "S916GQVhRb8",
 			"title": "Remote Coding Agents",
 			"topic": "ai coding agents",
-			"status": "pending"
+			"status": "done",
+			"cleaned_at": "2026-11-24T16:32:07.605Z",
+			"track_id": "AUieDaYHKdPrfGHdjIPM5eDuXsl6JBijiba4qQD5fH3Z",
+			"words": 9259,
+			"cues_changed": 78,
+			"misheard_fixes": 54,
+			"format_fixes": 40,
+			"top_changes": [
+				"cursor -> Cursor (10x)",
+				"open code -> OpenCode (10x)",
+				"tail scale -> Tailscale (6x)",
+				"cloud code -> Claude Code (4x)",
+				"guey -> GUI (4x)",
+				"open -> OpenCode (3x)",
+				"code ->  (3x)",
+				"Open Code -> OpenCode (3x)",
+				"cloud -> Claude (3x)",
+				"MicroEnter -> Micro Center (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "v9gt7u_7nWQ",
+			"title": "Google Cooked with Neon ⟡ Raycast Claps Back ⟡ Docker Rebranded ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "done",
+			"track_id": "AUieDabr1-QTvBBR61HPC0svTb6_hK43EjD-z3SXkdx8",
+			"note": "Already had a standard English caption track on YouTube",
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"overlaps_fixed": 0
+		},
+		{
+			"id": "rVgRWm59ESU",
+			"title": "#1057: Write Once, Deploy Everywhere",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:23:16.480Z",
+			"track_id": "AUieDaZk6t8PpQl6LBisVAMuoFCAvtnTDVou9Idk-xjl",
+			"words": 14188,
+			"cues_changed": 67,
+			"misheard_fixes": 33,
+			"format_fixes": 38,
+			"top_changes": [
+				"GPUi -> GPUI (9x)",
+				"55 -> 5.5 (5x)",
+				"expo -> Expo (4x)",
+				"cloud -> Claude (4x)",
+				"52 -> 5.2 (2x)",
+				"devm -> devvm (2x)",
+				"Tolinsky -> Tolinski (1x)",
+				"JS Nation -> JSNation (1x)",
+				"appkit UI kit -> AppKit UIKit (1x)",
+				"effect -> Effect (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "-i2SgCOjXno",
+			"title": "Gifts for and by Developers: Under $30, Tech, Smarthome, Kitchen Gadgets, Kids, Pets and more!",
+			"topic": "2026 video",
+			"status": "done",
+			"track_id": "AUieDaYJwvZ4aWUMAwfzwTEe-ANjFDKGHjxVy9dQtY_k",
+			"note": "Already had a standard English caption track on YouTube",
+			"caption_state": "clean",
+			"timings_fixed": true,
+			"overlaps_fixed": 0
+		},
+		{
+			"id": "fLi2HivlhAI",
+			"title": "#1056: Convince us that Effect.ts is good",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:23:58.680Z",
+			"track_id": "AUieDaaXu2Cmla3KWBM_HXVVZbnV0dMaR96IY6tHxnrg",
+			"words": 8196,
+			"cues_changed": 97,
+			"misheard_fixes": 38,
+			"format_fixes": 64,
+			"top_changes": [
+				"effect -> Effect (32x)",
+				"Typescript -> TypeScript (8x)",
+				"Versel -> Vercel (3x)",
+				"Fold Kit -> FoldKit (3x)",
+				"alchemy -> Alchemy (3x)",
+				"effect cluster -> Effect Cluster (3x)",
+				"hockey -> hacky (2x)",
+				"mixed bread -> Mixedbread (2x)",
+				"open tracing -> OpenTracing (2x)",
+				"guard rates -> guardrails (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "HYUNbJMe5Hc",
+			"title": "the cure for ai burnout",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:24:02.089Z",
+			"track_id": "AUieDaZ5Eeg5FkoyCuzQ0gR7e0vXg06snuTnhwvY4-yY",
+			"words": 1633,
+			"cues_changed": 6,
+			"misheard_fixes": 5,
+			"format_fixes": 1,
+			"top_changes": [
+				"Pimarini -> Pimoroni (2x)",
+				"I squared C -> I2C (1x)",
+				"Base -> Supabase (1x)",
+				"ASB -> ESP (1x)",
+				"Micro Python.\" -> MicroPython.\" (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "BvFD5dbnmik",
+			"title": "What the hell is going on with GitHub?",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:24:19.672Z",
+			"track_id": "AUieDabbd_KbZtn8dMEEsBgddi7zr5IGM54RQ46wWswB",
+			"words": 6460,
+			"cues_changed": 27,
+			"misheard_fixes": 19,
+			"format_fixes": 10,
+			"top_changes": [
+				"openclaw -> OpenClaw (5x)",
+				"monor repos -> monorepos (3x)",
+				"MPM -> npm (3x)",
+				"co-pilot -> Copilot (2x)",
+				"copilot -> Copilot (2x)",
+				"Dagel -> Daigle (1x)",
+				"centry.io/sintax -> sentry.io/syntax (1x)",
+				"centry.io/sax -> sentry.io/syntax (1x)",
+				"monor repo -> monorepo (1x)",
+				"actions -> Actions (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "feteUGx5020",
+			"title": "#1054: Reddit Closing it’s Doors",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:25:24.430Z",
+			"track_id": "AUieDab2EzgF3QMOnDmjDDMgbdaHz6iuGOsQ7lllvQqG",
+			"words": 18218,
+			"cues_changed": 105,
+			"misheard_fixes": 84,
+			"format_fixes": 34,
+			"top_changes": [
+				"CSS tricks -> CSS-Tricks (6x)",
+				"Ark -> Arc (4x)",
+				"obliterated -> abliterated (4x)",
+				"open code -> OpenCode (3x)",
+				"hex -> Hex (3x)",
+				"Grock -> Grok (3x)",
+				"Nex.js -> Next.js (3x)",
+				"Mac OS -> macOS (3x)",
+				"E-Mudra -> eMudhra (3x)",
+				"Open Code -> OpenCode (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "rMvj3HAlTvg",
+			"title": "stop getting hacked: use devvm",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:30:33.670Z",
+			"track_id": "AUieDab5txw480zzI6jZaFNoVvlN_jq9U5n1cr_A19tU",
+			"words": 4779,
+			"cues_changed": 47,
+			"misheard_fixes": 41,
+			"format_fixes": 8,
+			"top_changes": [
+				"devm -> devvm (16x)",
+				"claude -> Claude (3x)",
+				"DevM -> devvm (3x)",
+				"OOTH -> OAuth (3x)",
+				"node -> Node (2x)",
+				"Cloud -> Claude (2x)",
+				"Postgress -> Postgres (2x)",
+				"DevM -> DevVM (2x)",
+				"hono -> Hono (1x)",
+				"zoxside tlddr -> zoxide tldr (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "kq0U1H5nLC8",
+			"title": "What’s in Our Home Lab",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:31:57.511Z",
+			"track_id": "AUieDaZaCR5_BWH33o9LOkxYoeNtDHbqSXTLUBE-6oBb",
+			"words": 16243,
+			"cues_changed": 149,
+			"misheard_fixes": 96,
+			"format_fixes": 69,
+			"top_changes": [
+				"tail scale -> Tailscale (12x)",
+				"code -> Code (7x)",
+				"open code -> OpenCode (7x)",
+				"OpenSense -> OPNsense (5x)",
+				"tail -> Tailscale (5x)",
+				"scale ->  (5x)",
+				"audio bookshelf -> Audiobookshelf (4x)",
+				"PPOE -> PPPoE (3x)",
+				"cockpit -> Cockpit (3x)",
+				"thingo -> Thingino (3x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "XPnpzSA8RlI",
+			"title": "#1052: Github Universe Keynote Recap",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-25T19:32:32.293Z",
+			"track_id": "AUieDaZhtQ52g6BFIywZ3gfsjvNa3B3bwBX5fNQX4s97",
+			"words": 8102,
+			"cues_changed": 41,
+			"misheard_fixes": 24,
+			"format_fixes": 22,
+			"top_changes": [
+				"USBC -> USB-C (6x)",
+				"syntax -> Syntax (5x)",
+				"West -> Wes (2x)",
+				"TJ -> CJ (2x)",
+				"Tolinsky -> Tolinski (2x)",
+				"o -> OAuth (2x)",
+				"sentry -> Sentry (2x)",
+				"copilot -> Copilot (2x)",
+				"the way ->  (1x)",
+				"USB C -> USB-C (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "MrIzFnU0unk",
+			"title": "#1051: Mourning the Death of Code",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:05:20.783Z",
+			"track_id": "AUieDaYw7EJ1EQIU55Q3ZH7Yx_bnTXvtFLy3a3ddGrqO",
+			"words": 11341,
+			"cues_changed": 61,
+			"misheard_fixes": 38,
+			"format_fixes": 33,
+			"top_changes": [
+				"PI -> Pi (11x)",
+				"web serial -> WebSerial (5x)",
+				"AGUI -> AG-UI (4x)",
+				"cloud code -> Claude Code (3x)",
+				"OM -> omp (3x)",
+				"codeex -> Codex (2x)",
+				"anthropic -> Anthropic (2x)",
+				"AG UI -> AG-UI (2x)",
+				"C-pilot kit -> CopilotKit (2x)",
+				"WebMP -> WebMCP (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "qKyFi6j1XpA",
+			"title": "#1050: Everyone Is Hacking Their TV",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:06:26.874Z",
+			"track_id": "AUieDabvx3u6kMcwKmMruD_iT8TfTINbK8daJhP_ErMS",
+			"words": 15815,
+			"cues_changed": 92,
+			"misheard_fixes": 68,
+			"format_fixes": 32,
+			"top_changes": [
+				"Open Code -> OpenCode (6x)",
+				"Wise -> Wyze (5x)",
+				"wise -> Wyze (4x)",
+				"cloudflare -> Cloudflare (3x)",
+				"speltkit -> SvelteKit (3x)",
+				"cursor -> Cursor (3x)",
+				"kill switch -> Killswitch (3x)",
+				"Deepseek -> DeepSeek (3x)",
+				"Vit -> Vite (2x)",
+				"Tyizen -> Tizen (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "RfJJW9ofJ6I",
+			"title": "One of us is lying to you",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:06:39.150Z",
+			"track_id": "AUieDabG0RtodHMf3M_mwXUhnhFmhl7c_3uZVRlNnpQd",
+			"words": 2738,
+			"cues_changed": 40,
+			"misheard_fixes": 24,
+			"format_fixes": 18,
+			"top_changes": [
+				"Postgress -> Postgres (5x)",
+				"tail scale -> Tailscale (4x)",
+				"my SQL -> MySQL (4x)",
+				"Brock -> Grok (2x)",
+				"Grock -> Grok (2x)",
+				"Versel -> Vercel (2x)",
+				"tail -> Tail (2x)",
+				"skill -> scale (2x)",
+				"Open code -> OpenCode (1x)",
+				"Croc -> Grok (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "Ov_KPnwuu0U",
+			"title": "#1048: Deno Is Dead",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:08:06.200Z",
+			"track_id": "AUieDabY4s3Ue_ZVLqW9KQIN4wzKRWCMkwYmR1BTrep7",
+			"words": 20050,
+			"cues_changed": 182,
+			"misheard_fixes": 120,
+			"format_fixes": 73,
+			"top_changes": [
+				"Dino -> Deno (34x)",
+				"open code -> OpenCode (10x)",
+				"bun -> Bun (8x)",
+				"Open Code -> OpenCode (6x)",
+				"Tanstack -> TanStack (6x)",
+				"Nex.js -> Next.js (6x)",
+				"[ __ ] -> GIMP (6x)",
+				"SAS -> Sass (5x)",
+				"anthropic -> Anthropic (4x)",
+				"spelt -> Svelte (3x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "SL8LD9oxVlY",
+			"title": "#1047: Adobe has a big problem",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:08:28.777Z",
+			"track_id": "AUieDabSYs25J32M2lLs7x-5Hjaw1pNql-0mb4VbAq74",
+			"words": 6418,
+			"cues_changed": 27,
+			"misheard_fixes": 14,
+			"format_fixes": 14,
+			"top_changes": [
+				"Da Vinci -> DaVinci (3x)",
+				"anthropic -> Anthropic (3x)",
+				"Insta 360 -> Insta360 (3x)",
+				"Inesign -> InDesign (1x)",
+				"effects -> Effects (1x)",
+				"inesign -> InDesign (1x)",
+				"parody -> parity (1x)",
+				"GPUi -> GPUI (1x)",
+				"guey -> GUI (1x)",
+				"PI -> Pi (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "HuJB97hUPWk",
+			"title": "#1046: The Pi Updates are insane",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:09:32.465Z",
+			"track_id": "AUieDaZQFB4fn5_CNJZq1Z52HH9vU8FmHXBvv3m7_epb",
+			"words": 18461,
+			"cues_changed": 110,
+			"misheard_fixes": 75,
+			"format_fixes": 51,
+			"top_changes": [
+				"PI -> Pi (8x)",
+				"code mode -> Code Mode (6x)",
+				"Terso -> Turso (6x)",
+				"Postgress -> Postgres (5x)",
+				"spelt -> Svelte (4x)",
+				"Typescript -> TypeScript (4x)",
+				"pi -> Pi (4x)",
+				"chat GPT -> ChatGPT (4x)",
+				"anthropic -> Anthropic (3x)",
+				"superbase -> Supabase (3x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "ZLycoUMltNI",
+			"title": "Jailbreaking a $50 photo frame",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:09:38.950Z",
+			"track_id": "AUieDaZ6M2cjWN8sT14K5JR2NDOe_1VUWUq8X5P7NzVN",
+			"words": 1979,
+			"cues_changed": 2,
+			"misheard_fixes": 0,
+			"format_fixes": 2,
+			"top_changes": ["home assistant -> Home Assistant (1x)", "rock chip -> Rockchip (1x)"],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "jPvZubLUDNc",
+			"title": "#1045: Who can actually max out 5 AI subscriptions?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-11-30T21:10:01.101Z",
+			"track_id": "AUieDaZFTsMJciv4CzvsbIBeWuklGDLWgg_iNYQxxSYA",
+			"words": 9858,
+			"cues_changed": 41,
+			"misheard_fixes": 32,
+			"format_fixes": 15,
+			"top_changes": [
+				"resend -> Resend (4x)",
+				"codeex -> Codex (3x)",
+				"cloud -> Claude (2x)",
+				"react -> React (2x)",
+				"llinters -> linters (2x)",
+				"Codeex -> Codex (2x)",
+				"century -> Sentry (2x)",
+				"Grockbot -> Grok bot (2x)",
+				" -> he's (1x)",
+				"micro duck -> MicroDuck (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "Z412bnUNiDI",
+			"title": "#1044: Ruby on Rails is Dead",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:34:14.830Z",
+			"track_id": "AUieDaZJGdWQ4AEsoBj369lBkV_VipcgeNi_bU9HdYny",
+			"words": 15415,
+			"cues_changed": 60,
+			"misheard_fixes": 39,
+			"format_fixes": 25,
+			"top_changes": [
+				"socket io -> socket.io (5x)",
+				"Sands -> Sans (3x)",
+				"opus -> Opus (2x)",
+				"LAR -> LiDAR (2x)",
+				"I frame -> iframe (2x)",
+				"Open AI -> OpenAI (2x)",
+				"Tolinsky -> Tolinski (1x)",
+				"West -> Wes (1x)",
+				"UN.JS -> UnJS (1x)",
+				"Nux -> Nuxt (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "POylAyrYzTw",
+			"title": "I made a Game Boy game in 2026",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:34:27.175Z",
+			"track_id": "AUieDabI9QVP46cVzzaVN_4NU8ZYIcjwWo4Clv4ewJrf",
+			"words": 4462,
+			"cues_changed": 16,
+			"misheard_fixes": 16,
+			"format_fixes": 0,
+			"top_changes": [
+				"CC -> C (2x)",
+				"Scott Weser -> Scott, Wes, or (1x)",
+				"Hackw -> Hack (1x)",
+				"Sooan -> Sokoban (1x)",
+				"Analog -> Analogue (1x)",
+				"card -> cart (1x)",
+				"PIBO -> PyBoy (1x)",
+				"Pi Boy -> PyBoy (1x)",
+				"sprite -> Aseprite (1x)",
+				"it.io -> itch.io (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "SdJXHYuRr48",
+			"title": "#1043: I’m Using GPUI For Everything",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:34:55.382Z",
+			"track_id": "AUieDabPPzN6BJ5yXlTRnLTJfTgj86ENEcK9KgRqYA2N",
+			"words": 6096,
+			"cues_changed": 75,
+			"misheard_fixes": 23,
+			"format_fixes": 61,
+			"top_changes": [
+				"GPUi -> GPUI (41x)",
+				"GPU -> GPUI (6x)",
+				"Tori -> Tauri (4x)",
+				"remix -> Remix (4x)",
+				"kit -> Kit (4x)",
+				"Typescript -> TypeScript (2x)",
+				"electron -> Electron (2x)",
+				"GPUi kit -> GPUI Kit (2x)",
+				"Tolinsky -> Tolinski (1x)",
+				"West Boss -> Wes Bos (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "rsp5wJSM7K0",
+			"title": "#1042: Is the Jev Hype Overblown?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:35:53.208Z",
+			"track_id": "AUieDaY17JULkfyygPFn0u0NwNo8YjtiVIqcW-S5EP5F",
+			"words": 17136,
+			"cues_changed": 117,
+			"misheard_fixes": 73,
+			"format_fixes": 48,
+			"top_changes": [
+				"GPUi -> GPUI (7x)",
+				"Da Vinci -> DaVinci (5x)",
+				"anthropic -> Anthropic (4x)",
+				"raycast -> Raycast (4x)",
+				"Jeb -> Jev (4x)",
+				"Jeff -> Jev (4x)",
+				"Grock -> Grok (4x)",
+				"Tori -> Tauri (3x)",
+				"Grock 47 -> Grok 4.7 (3x)",
+				"Bramis -> Bramus (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "7ZWB79HRRUw",
+			"title": "Are we cooked? Claude Fable is out of hand.",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:36:09.410Z",
+			"track_id": "AUieDaZ1f9V6fN7R8-ByU5cRX84xTTnbMwjn4d3wiLmf",
+			"words": 5406,
+			"cues_changed": 18,
+			"misheard_fixes": 15,
+			"format_fixes": 3,
+			"top_changes": [
+				"claude -> Claude (2x)",
+				"squirles -> squircles (2x)",
+				"squirle -> squircle (2x)",
+				"radio -> radial (2x)",
+				"Ry's -> Randy's (2x)",
+				"West Boss -> Wes Bos (1x)",
+				"Drunka -> Dronca (1x)",
+				"cloud -> Claude (1x)",
+				"five -> vibe (1x)",
+				"base 64 -> Base64 (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "KQJLw6YNA4I",
+			"title": "#1041: What are normies using AI for?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:36:36.435Z",
+			"track_id": "AUieDabrB8bGd4vCfDrhS03ymNTA-Fmdao7M5Ta57uzM",
+			"words": 9131,
+			"cues_changed": 28,
+			"misheard_fixes": 23,
+			"format_fixes": 7,
+			"top_changes": [
+				"image -> Immich (3x)",
+				"home assistant -> Home Assistant (2x)",
+				"chat GBT -> ChatGPT (1x)",
+				"McMaster car -> McMaster-Carr (1x)",
+				"centry.io/sax -> sentry.io/syntax (1x)",
+				"to centry.io/sax -> sentry.io/syntax (1x)",
+				"home -> Home (1x)",
+				"assistant -> Assistant (1x)",
+				"in -> Ink (1x)",
+				"just like I was like -> stuff in 1Password, but then (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "-czzyDaV9PA",
+			"title": "#1040: Developing for the iPhone Duo",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:37:52.367Z",
+			"track_id": "AUieDaZAm_F0vmMb8orvJNEVcHm0x9Bl6_KWMngHZaM5",
+			"words": 18344,
+			"cues_changed": 115,
+			"misheard_fixes": 79,
+			"format_fixes": 42,
+			"top_changes": [
+				"Herder -> Herdr (14x)",
+				"PI -> Pi (6x)",
+				"herder -> Herdr (6x)",
+				"Stylex -> StyleX (5x)",
+				"clawed -> Claude (4x)",
+				"OOTH -> OAuth (3x)",
+				"Blue Sky -> Bluesky (3x)",
+				"3JS -> Three.js (3x)",
+				"USBC -> USB-C (3x)",
+				"Omari -> Omarchy (3x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "QbYBRjOaGOo",
+			"title": "Jev Explained: Demos and Use Cases",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-01T20:38:05.874Z",
+			"track_id": "AUieDaahB42fOGA0Fq5IkFPTpb-_5tfW51uRaxcMtjs1",
+			"words": 3977,
+			"cues_changed": 18,
+			"misheard_fixes": 17,
+			"format_fixes": 2,
+			"top_changes": [
+				"Jeb -> Jev (4x)",
+				"weight -> wait (2x)",
+				"Types -> called Typesafe (1x)",
+				"ChatGpt -> ChatGPT (1x)",
+				"RHF -> RLHF (1x)",
+				"Kenman -> Kahneman (1x)",
+				"ChatgBT -> ChatGPT (1x)",
+				"nules -> nulls (1x)",
+				"Versell -> Vercel (1x)",
+				"aderes -> adheres (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "vIJdaBr7K4s",
+			"title": "You Can Build Literally Anything (Alchemy)",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:01:05.319Z",
+			"track_id": "AUieDaZgGaEvPjFhL2ML_h59o4hEu_hrl0zQXpfdiedp",
+			"words": 10616,
+			"cues_changed": 105,
+			"misheard_fixes": 37,
+			"format_fixes": 75,
+			"top_changes": [
+				"alchemy -> Alchemy (32x)",
+				"effect -> Effect (16x)",
+				"effect native -> Effect-native (3x)",
+				"effect cluster -> Effect Cluster (3x)",
+				"planet scale -> PlanetScale (3x)",
+				"Archel -> Archil (3x)",
+				"TSRS -> tsgo (3x)",
+				"Nex.js -> Next.js (2x)",
+				"IM -> IAM (2x)",
+				"rivet -> Rivet (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "Temq_1HnCTo",
+			"title": "Did AI break ALL Crypto? ⟡ Is Google Banning Accounts for Using Antigravity? ⌁ Syntax Weekly ⌁",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:02:17.319Z",
+			"track_id": "AUieDabnC1GI_1Zm4wgUufCaqIcIQSwiuYn91z-EsLoj",
+			"words": 13997,
+			"cues_changed": 142,
+			"misheard_fixes": 94,
+			"format_fixes": 65,
+			"top_changes": [
+				"anti-gravity -> Antigravity (15x)",
+				"GPUi -> GPUI (10x)",
+				"uncernel -> unkernel (8x)",
+				"spelt -> Svelte (7x)",
+				"uncernel.dev -> unkernel.dev (3x)",
+				"Paper -> Papper (3x)",
+				"cloud -> Claude (3x)",
+				"Ryman -> Riemann (3x)",
+				"Grock build -> Grok Build (3x)",
+				"effect -> Effect (3x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "YnBR4J_M0PM",
+			"title": "Opus vs GPT vs Gemini",
+			"topic": "2026 video",
+			"status": "done",
+			"track_id": "AUieDaa2EQnmn-AD9GMMz-wN_D4n5GT2ihW1SWAEMgOU",
+			"note": "Already had a standard English caption track on YouTube",
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "4OyN9jjyMgA",
+			"title": "Can we still be proud of what we build?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:02:50.233Z",
+			"track_id": "AUieDaZFx0SZMIlxTKtPLj6QDnb9UsHvU8fk8bXZvW8U",
+			"words": 12646,
+			"cues_changed": 63,
+			"misheard_fixes": 44,
+			"format_fixes": 25,
+			"top_changes": [
+				"cloud -> Claude (4x)",
+				"devm.dev -> devvm.dev (3x)",
+				"Kimmy -> Kimi (3x)",
+				"open code -> OpenCode (3x)",
+				"Da Vinci -> DaVinci (2x)",
+				"MCPS -> MCPs (2x)",
+				"PES -> panes (2x)",
+				"PI -> Pi (2x)",
+				"Open Code -> OpenCode (2x)",
+				"code -> Code (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "bRv-dAM_dLs",
+			"title": "Mac Studio M5U is here, what local models should I put on it?",
+			"topic": "2026 video",
+			"status": "skipped",
+			"words": 5,
+			"cues_changed": 0,
+			"misheard_fixes": 0,
+			"format_fixes": 0,
+			"top_changes": [],
+			"caption_state": "skipped"
+		},
+		{
+			"id": "SDdLlTkmyfM",
+			"title": "#1039: Should You Quit Your Job?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:10:35.960Z",
+			"track_id": "AUieDaYmzx3yJxN_KiIzxxwMOs6X4_DjvTG0P5FPtgPC",
+			"words": 11417,
+			"cues_changed": 36,
+			"misheard_fixes": 26,
+			"format_fixes": 11,
+			"top_changes": [
+				"TRPC -> tRPC (2x)",
+				"chat GPT -> ChatGPT (2x)",
+				"SAS -> SaaS (2x)",
+				"Strappy -> Strapi (2x)",
+				"D'vorak -> Dvorak (2x)",
+				"Highense -> Hisense (2x)",
+				"high sense -> Hisense (2x)",
+				"apps to Samsung -> Apps2Samsung (2x)",
+				"Tyizen -> Tizen (2x)",
+				"blockbased -> block-based (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "WJCvFqYGrxM",
+			"title": "I made the personal assistant of my dreams",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:10:46.493Z",
+			"track_id": "AUieDaYPr5lKqzut6WEEoKBQZFroVbfornx4Na913tYN",
+			"words": 3090,
+			"cues_changed": 8,
+			"misheard_fixes": 6,
+			"format_fixes": 2,
+			"top_changes": [
+				"speltkit -> SvelteKit (2x)",
+				"touchreen -> touchscreen (1x)",
+				"ESP32S3 -> ESP32-S3 (1x)",
+				"highf -> high FPS (1x)",
+				"workers -> Workers (1x)",
+				"Macr runner -> Mac Runner (1x)",
+				" -> and (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "8u_mKdAJ1wM",
+			"title": "#1038: OpenAI Releases GPT 6 Astra",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:11:42.912Z",
+			"track_id": "AUieDaZ1r4uddd1a2SzS2U1z2zuL2hqt10jygr8IF0uz",
+			"words": 17000,
+			"cues_changed": 85,
+			"misheard_fixes": 76,
+			"format_fixes": 14,
+			"top_changes": [
+				"NameCheep -> Namecheap (4x)",
+				"Da Vinci -> DaVinci (4x)",
+				"MBI -> Emby (3x)",
+				"VEST -> Vitest (3x)",
+				"Vest -> Vitest (2x)",
+				"Doll -> Dahl (2x)",
+				"JS ->  (2x)",
+				"Verasign -> Verisign (2x)",
+				"westboss.com -> wesbos.com (2x)",
+				"MB -> Emby (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "12gJ0SD0guY",
+			"title": "#1036: Cursor & OpenAI Break Up",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:12:47.093Z",
+			"track_id": "AUieDaYrBDG6DO9Ki8N2fp7yrstCNsT7aTVg25batgse",
+			"words": 13477,
+			"cues_changed": 165,
+			"misheard_fixes": 102,
+			"format_fixes": 78,
+			"top_changes": [
+				"3JS -> Three.js (13x)",
+				"Omaki -> Omarchy (8x)",
+				"cursor -> Cursor (7x)",
+				"open AI -> OpenAI (5x)",
+				"web GPU -> WebGPU (5x)",
+				"PNPM -> pnpm (5x)",
+				"codeex -> Codex (5x)",
+				"Cloud -> Claude (5x)",
+				"type GPU -> TypeGPU (5x)",
+				"sentry -> Sentry (4x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "Mytj4HHgv-g",
+			"title": "I rebuilt 𝕏 from memory",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:20:10.844Z",
+			"track_id": "AUieDabVx4YDefPlkMdxX6dHrnGw0oKu3U9SLXTo8HAO",
+			"words": 2989,
+			"cues_changed": 6,
+			"misheard_fixes": 5,
+			"format_fixes": 1,
+			"top_changes": [
+				"Grock -> Grok (2x)",
+				"rappers -> wrappers (1x)",
+				"6500 -> 500 (1x)",
+				"Tweet Deck -> TweetDeck (1x)",
+				"Tweet -> TweetDeck (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "NIG9GbVU5po",
+			"title": "#1035: Why everyone is moving to Stylex?",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:20:22.726Z",
+			"track_id": "AUieDabuXJvTs9NsXpXvzh3sFPOK-gPSN71wtqqcqd_T",
+			"words": 4900,
+			"cues_changed": 33,
+			"misheard_fixes": 15,
+			"format_fixes": 20,
+			"top_changes": [
+				"stylex -> StyleX (9x)",
+				"Stylex -> StyleX (7x)",
+				"spelt -> Svelte (5x)",
+				"Styux -> StyleX (1x)",
+				"Stylux -> StyleX (1x)",
+				"style x -> StyleX (1x)",
+				"Spelt -> Svelte (1x)",
+				"Hutchson -> Hutchinson (1x)",
+				"style -> StyleX (1x)",
+				"B -> Bai, who we (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "EGv6INolB2c",
+			"title": "#1034: Omarchy Quattro Release",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-02T20:21:09.750Z",
+			"track_id": "AUieDaZCbIxxscYHzxFbfw22OsclaOi03CWxfZLlVEAJ",
+			"words": 16417,
+			"cues_changed": 115,
+			"misheard_fixes": 103,
+			"format_fixes": 22,
+			"top_changes": [
+				"Omachi -> Omarchy (7x)",
+				"Grockbot -> Grokbot (6x)",
+				"Dino -> Deno (6x)",
+				"Grock -> Grok (5x)",
+				"cursor -> Cursor (4x)",
+				"Cachios -> CachyOS (4x)",
+				"Open Router -> OpenRouter (4x)",
+				"Omari -> Omarchy (3x)",
+				"Cashios -> CachyOS (3x)",
+				"Boss -> Bos (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "nYNys8OVRGA",
+			"title": "Everyone is a 3D Designer Now",
+			"topic": "2026 video",
+			"status": "done",
+			"track_id": "AUieDaYho7O98WEGAJgmTaREAlGOsnxEj8XqcvyDuV_v",
+			"note": "Already had a standard English caption track on YouTube",
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "-ulRSvQIObk",
+			"title": "every developer should know this",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:23:51.860Z",
+			"track_id": "AUieDabPX_6PtyUFPhkLzXVqf_LMzbLr1L_gEWq-H3fF",
+			"words": 2805,
+			"cues_changed": 13,
+			"misheard_fixes": 7,
+			"format_fixes": 7,
+			"top_changes": [
+				"Mac OS -> macOS (2x)",
+				"mpm -> npm (1x)",
+				"syntax -> Syntax (1x)",
+				"Virtual Box -> VirtualBox (1x)",
+				"guey -> GUI (1x)",
+				"Guey -> GUI (1x)",
+				"code spaces -> Codespaces (1x)",
+				"code space -> Codespace (1x)",
+				"Cachio OS -> CachyOS (1x)",
+				"Tels -> Tails (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "Ssm0vJtJr2U",
+			"title": "#1033: 8 New CSS, JS and HTML Features You Should Know",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:24:04.093Z",
+			"track_id": "AUieDaYCV07giNg8FaVvnDBLbhw3GqeVinwzlGGDnEmn",
+			"words": 3376,
+			"cues_changed": 13,
+			"misheard_fixes": 9,
+			"format_fixes": 6,
+			"top_changes": [
+				"SAS -> Sass (3x)",
+				"centry.io/sax -> sentry.io/syntax (2x)",
+				"ATR -> attr() (2x)",
+				"stylus -> Stylus (1x)",
+				"promise.all keyed -> Promise.allKeyed (1x)",
+				"promiseall -> Promise.all (1x)",
+				"promise.all -> Promise (1x)",
+				"all settled -> allSettled (1x)",
+				"dstructure -> destructure (1x)",
+				"navigator media -> navigator.media (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "55BvQCzdI_g",
+			"title": "#1032: Stripe Buys OpenRouter for $7B",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:24:39.167Z",
+			"track_id": "AUieDaYzfz2xAZm_5QDm1xJEWqU4BhA1lK2NnWVl0JVt",
+			"words": 12773,
+			"cues_changed": 86,
+			"misheard_fixes": 60,
+			"format_fixes": 34,
+			"top_changes": [
+				"Open Router -> OpenRouter (10x)",
+				"spelt -> Svelte (8x)",
+				"spelt kit -> SvelteKit (7x)",
+				"Century -> Sentry (4x)",
+				"Shad CN -> shadcn (3x)",
+				"cursor -> Cursor (3x)",
+				"Spelkit -> SvelteKit (2x)",
+				"vit -> vite (2x)",
+				"Tanstack charts -> TanStack Charts (2x)",
+				"Techrunch -> TechCrunch (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "BsuuSD_IiX8",
+			"title": "It’s like Raycast, but for truckers",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:24:47.627Z",
+			"track_id": "AUieDaZpP7pja_5bz7AGKxppd6EIJNUsN04aMn7RyZLj",
+			"words": 867,
+			"cues_changed": 2,
+			"misheard_fixes": 0,
+			"format_fixes": 2,
+			"top_changes": ["open code -> OpenCode (2x)"],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "WKa1Tq4u79A",
+			"title": "#1031: My Coding Skills Are Atrophying",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:25:17.412Z",
+			"track_id": "AUieDaaA0pbmkVXTG9EFnAW_23-ubmmL6AYNtuz8QrHL",
+			"words": 10799,
+			"cues_changed": 61,
+			"misheard_fixes": 38,
+			"format_fixes": 31,
+			"top_changes": [
+				"chat GPT -> ChatGPT (4x)",
+				"zed -> Zed (3x)",
+				"codeex -> Codex (3x)",
+				"Grock -> Grok (3x)",
+				"cloud code -> Claude Code (3x)",
+				"tail scale -> Tailscale (3x)",
+				"terminal -> TRMNL (3x)",
+				"Codeex -> Codex (2x)",
+				"open code -> OpenCode (2x)",
+				"cursor -> Cursor (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "HrNLEG8bvJM",
+			"title": "#1030: AI Assistant Hacks Gym",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:25:58.370Z",
+			"track_id": "AUieDaYY6ukRqbM2b-t_EKa0Gix-L43w7intVGcD5qyh",
+			"words": 15771,
+			"cues_changed": 82,
+			"misheard_fixes": 72,
+			"format_fixes": 21,
+			"top_changes": [
+				"open code -> OpenCode (7x)",
+				"spelt -> Svelte (4x)",
+				"Kimmy -> Kimi (4x)",
+				"speltkit -> SvelteKit (3x)",
+				"codeex -> Codex (3x)",
+				"cloud -> Claude (3x)",
+				"Mitnik -> Mitnick (3x)",
+				"West Boss -> Wes Bos (2x)",
+				"Cell D -> celld (2x)",
+				"cell D -> celld (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "iPUn1Fnfn0k",
+			"title": "Is AI Addictive?",
+			"topic": "2026 video",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:26:05.559Z",
+			"track_id": "AUieDabI4hMl-qoh6rydTlezaxPjJMbhVkFNGkrMHzwh",
+			"words": 4385,
+			"cues_changed": 5,
+			"misheard_fixes": 4,
+			"format_fixes": 1,
+			"top_changes": [
+				"Tolinsky -> Tolinski (2x)",
+				"Open Code -> OpenCode (1x)",
+				"poll -> pull (1x)",
+				"Ericson -> Erikson (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "GsLyhrxaMIo",
+			"title": "#1029: The Workflow of the Future With Zed",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:26:31.575Z",
+			"track_id": "AUieDabK-_0YJaE9eYOEABtkb8dAyjSCHG6G9GNGqWNH",
+			"words": 9768,
+			"cues_changed": 58,
+			"misheard_fixes": 37,
+			"format_fixes": 26,
+			"top_changes": [
+				"zed -> Zed (7x)",
+				"Delta DB -> DeltaDB (5x)",
+				"Adam -> Atom (3x)",
+				"GPUi -> GPUI (3x)",
+				"rust -> Rust (2x)",
+				"Zigg -> Zig (2x)",
+				"poll -> pull (2x)",
+				"Louisie -> Louis (2x)",
+				"vibrophone -> vibraphone (2x)",
+				"Textmate -> TextMate (1x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "KNF4KqqRzrY",
+			"title": "#1028: Cloudflare Wallets",
+			"topic": "2026 show",
+			"status": "done",
+			"cleaned_at": "2026-12-04T19:27:12.139Z",
+			"track_id": "AUieDaZGtHwIE6AnhRecZVbRTTaajdDuREFPKsecCjT5",
+			"words": 15103,
+			"cues_changed": 80,
+			"misheard_fixes": 60,
+			"format_fixes": 25,
+			"top_changes": [
+				"PNPM -> pnpm (3x)",
+				"view -> Vue (3x)",
+				"Grock -> Grok (3x)",
+				"Quen -> Qwen (3x)",
+				"Lucid -> Lucide (3x)",
+				"use memo -> useMemo (2x)",
+				"spelt -> Svelte (2x)",
+				"Shad CN -> shadcn (2x)",
+				"Soul -> Sol (2x)",
+				"Hey Jen -> HeyGen (2x)"
+			],
+			"caption_state": "needs_timing_repair"
+		},
+		{
+			"id": "09UELaUhPEw",
+			"title": "I had no idea there was a BLACK MARKET for AI Tokens",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Bo5Gw23jcBU",
+			"title": "#1027: The Rise of the Design Engineer",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "LhYnvENKjOE",
+			"title": "An escape room, but with code?!",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "A_Mr8ZBOZDI",
+			"title": "#1026: OpenAI Agent Hacks Hugging Face",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "D77GjVt0H6w",
+			"title": "#1025: The Open Web's second chance (w/ Dan Abramov)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hZCBtPDe8-g",
+			"title": "#1024: Open Models Replace Big AI",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "QnZlmHaveWI",
+			"title": "The hardest CSS Battle yet!",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0lAUBeTBtYY",
+			"title": "#1023: Mosh, Caddy & Tailscale: A Remote Dev Deep Dive",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pMwTR2KeuaU",
+			"title": "#1022: Bun re-written in Rust, Zig team big mad",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ouLnfWqjjN4",
+			"title": "Can This Reachy Mini Be My Personal Assistant?",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mudigpnq4yk",
+			"title": "AI Is Stealing From You",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "oDUBsE09n5c",
+			"title": "#1021: We got addicted to an AI model we can't talk about",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6F0JvCt2DmE",
+			"title": "#1020: Do You Read The Code?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6tZ_R4m_Oc4",
+			"title": "#1019: LGTM, Ship It: The AI Code Review Problem",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "t0wbFzq1l5Y",
+			"title": "#1018: Google fires Workspace CLI Creator",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5lHE5CWOwLw",
+			"title": "what if websites were felt?",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "3WBSxQ2cs8E",
+			"title": "#1017: We need to stop calling it “AI”",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rmCmzimg4UY",
+			"title": "#1016: More Bots Than Humans",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-S_YR5HsAS8",
+			"title": "You're gonna hate this tier list.",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "obQvDMjvpjI",
+			"title": "#1015: Browsers and UIs are dead. Everything is chat",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GA1NJaIlH58",
+			"title": "We Want Local AI Agents ⟡ Desktop Apps w/ Deno ⟡ Nub replaces Bun ⟡ Is WFH Fraud? ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8A2MCNKC_hQ",
+			"title": "#1014: Anthropic doesn’t use AI",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "c33Oin0JpXw",
+			"title": "#1013: Cloudflare Acquires VoidZero",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "etgArQSC57I",
+			"title": "#1012: Who Decides What Ships on the Web?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rgOZWGvzDpA",
+			"title": "The AI bubble is bursting",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ffuxDr_QCAI",
+			"title": "#1011: tmux + Terminal Maxxing with Ben Vinegar",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rQg6B_1P2N4",
+			"title": "#1010: No one cares anymore?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9IKlAPibwcw",
+			"title": "Red Hat Hacked! ⟡ NVIDIA Enters the PC Race ⟡ GTA 6 Goes Live ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "zXj19Z3p26M",
+			"title": "#1009: 54% AI-Generated and Climbing — State of AI",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ddTflftp0C4",
+			"title": "We Built a UI Without Seeing It",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tePePb97QNY",
+			"title": "Opus 4.8 is out! ⟡ Goodbye tmux, Hello Herdr ⟡ AI Killing the Small Web ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PrS_IyC9Jss",
+			"title": "#1007: 8 Tech Choices to Lock In Before Agentmaxxing",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "3iT7fVVm4Uc",
+			"title": "I Built a Tool That Makes Supercuts in Seconds",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VswG6g3SZ7M",
+			"title": "Chrome is the new IE6 ⟡ Does AI need it's own language? ⟡ Antigravity CLI ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KWXCkg6qYGA",
+			"title": "#1006: Can AI Make Good Design?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "kUmzkLKZgBU",
+			"title": "#1005: Programatic and Skill based Video Creation with Remotion",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hRMzxv0zGsM",
+			"title": "can you draw a UI with only the code?",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "kYqpxJE4DyE",
+			"title": "#1004: TanHacked",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "s-EMzsomvxs",
+			"title": "Bun Rust rewrite ⟡ Remix 3 finally here ⟡ Local First w/ Jazz ⌁ Syntax Weekly ⌁",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RWH4AIVRgvU",
+			"title": "#1003: Skills Skills Skills",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "4JUx-8KkRPw",
+			"title": "Date pickers suck, we fixed them",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "srh13T0NvGA",
+			"title": "#1002: The Real Pricing of LLMs",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "55KhU-ImnB0",
+			"title": "#1001: Managing Deadlines + Stress",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7ZMhs1R_wh4",
+			"title": "The Web is Getting Interesting Again",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "o6ZjyHUGUtQ",
+			"title": "#1000: Syntax Episode 1,000!",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "XLtuSy1opW4",
+			"title": "This Coding Tool Kills AI Code Slop",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mbGbPVMSnAQ",
+			"title": "#999: Writing Maintainable CSS",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "k7b9cWNGskw",
+			"title": "Has AI melted our brains? Dev Cardio Challenge!",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9O0lQBEPL2U",
+			"title": "#997: Rating and Roasting Your Projects",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "zRwK7lmbFR8",
+			"title": "Prompt BATTLE! Recreate NASA's UI without coding.",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "unqPqGeJMck",
+			"title": "#996: 10 New CSS and HTML APIs",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UCveltYOQIs",
+			"title": "#995: Next.js Vendor Lock-in No More",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ok2BoCei3vI",
+			"title": "The Biggest Upset in Mad CSS | 1% Wins It",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5dEp1ZpYDUg",
+			"title": "#994: AI Sucks At CSS",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SbrLYkh8Ppw",
+			"title": "#993: It’s Been A Hell Of Week",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1r9n-HsBQsE",
+			"title": "37,000 Lines of Slop",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7rOUgT7HK5k",
+			"title": "One Last Battle",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AOBbD7YJLIc",
+			"title": "#992: Migrating Legacy Code Just Got Easier",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "n9z1fqCiTAs",
+			"title": "MadCSS Semi Final Breakdown and Solution",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wtkZUdkUHhc",
+			"title": "#991: Vite’s bet on Cloudflare (VOID Framework)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RNp1yMt9pBA",
+			"title": "16 Pro Web Devs Compete with CSS | Round 4 | Semi Finals",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AMnQxLZBI0A",
+			"title": "AI Coding Still Sucks (without validation)",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "XiPopV0Bn6o",
+			"title": "MadCSS Quarter Final Breakdown and Solution",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "A673RO0xnjs",
+			"title": "#990: Vite Is Taking Over (Vite+)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6fj1WC-JuQc",
+			"title": "#989: State of JS 2025",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YZZbc57DyQI",
+			"title": "The Internet’s Best Web Devs Compete in CSS | Quarter Finals",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pJAKUDy32Ts",
+			"title": "MadCSS Round 1 Breakdown and Solution",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "h39oZb2-7Xo",
+			"title": "#988: Cloudflare’s Next.js Slop Fork",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "QaS5GFJkuzc",
+			"title": "We Hosted a 16-Developer CSS Tournament | Round 1 | Right Bracket",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZTrrVXmAGes",
+			"title": "#986: Does Code Quality Matter Anymore?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "M5IkdUunf8g",
+			"title": "#985: Stop putting secrets in .env",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nuxSFTjXrhI",
+			"title": "The BIGGEST CSS Web Dev Battle Tournament Ever | Round 1 | Left Bracket",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RZ9_9bcIKwk",
+			"title": "#984: How to Make a DOM Library Render Anything w/ Paolo Ricciuti",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "vmslGvxObvM",
+			"title": "#983: Why I Chose Electron Over Native (And I’d Do It Again)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "b69I8NPzAw8",
+			"title": "SpaceTime DB 2.0 is 1000x Faster... (so they say) - and more! | 3 Devs - 3 Things",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7QUBaVQMQnk",
+			"title": "#982: Bots Are Ruining the Internet",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UVIeyRE6zLU",
+			"title": "#981: Browsers Are Finally Catching Up (Interop 2026)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AxN1nnnsVyY",
+			"title": "15 Minutes to Rebuild This Product Card… Winner Takes All",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ihnGot4nUS4",
+			"title": "How do you rack up a $46k Vercel bill?",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "NrBQI9So5lM",
+			"title": "#978: Should A New Coder Use AI?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9pNMvfwQYE4",
+			"title": "search results suck right now, use THIS instead",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "gcpfUP9L6es",
+			"title": "#977: We built a CSS Challenge platform",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0ua-Odhd0Go",
+			"title": "The Impossible Avatar",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "G0sEM9ijkTE",
+			"title": "You Should Be Using Tailscale",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bdw10C0wxiQ",
+			"title": "#975: What’s Missing From the Web Platform?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5lXmEymWcmw",
+			"title": "Why can't we make UIs like the movies?",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KH1YCMWC3t4",
+			"title": "I Gave OpenClaw Full Control of My Computer",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "s1ZrF7PdV1Y",
+			"title": "Gradient borders will be the death of me",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Ak3-B3pVMFM",
+			"title": "#972: These Things Make Your App Feel Like Crap on Mobile",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "uWWOPZOtMJc",
+			"title": "#971: Stackoverflow and Firefox are Dead?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "S98uVU2CAl0",
+			"title": "This nav broke my brain (coding speed run)",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "kPMA9cnpScU",
+			"title": "you should be using dev containers",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "zvSJsHmOCXc",
+			"title": "#970: Why Did Anthropic Buy Bun?",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0cXD1FGvRdA",
+			"title": "#969: This guy is nuts (TypeScript Doom)",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "3NCNlxblEm4",
+			"title": "writing javascript as fast as possible",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "zkheAG-dKi4",
+			"title": "#968: Habits and Changes We Want to Make in 2026",
+			"topic": "2026 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hK5EIHJxwXw",
+			"title": "Why is the web essentially $h!t now??",
+			"topic": "2026 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8YeBQUAjAQM",
+			"title": "#967: What’s Going to Happen in Web Dev During 2026",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "e-_743sQLa8",
+			"title": "feeling behind as a programmer",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "x7ss69cr29E",
+			"title": "We Tried Recreating This Beautiful Card Animation",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-f2ql_aGIbs",
+			"title": "#966: A Look Back at Web Dev in 2025",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jg8gJz82kZg",
+			"title": "#965: Baseline 2025 Features web gained in 2025",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "OhidZpiA8os",
+			"title": "Weird and Obscure Web Dev Trivia",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "vkXxFfGwPao",
+			"title": "Modern Svelte Kit - Complete Svelte Kit Course for Beginners",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lc0Nc2VkfIk",
+			"title": "#964: Markdown as a CMS is a bad idea",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "z8bllh74Lck",
+			"title": "oops, you're a programmer now | everything you should know",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SpPd0Q6dmYI",
+			"title": "#963: Hardware Hacking with Matt Brown",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8f8GixLs65w",
+			"title": "Working on Debug December Days 6 - 12 | AOC Day 5 | Clash of Code | Syntax Bytes w/ CJ",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YjIM4HYSQaM",
+			"title": "The Coolest Websites We Found This Month",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AVXFadE8Q9A",
+			"title": "#962: The Home Server / Synology Show",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ONZzpdIQfy8",
+			"title": "#961: Keeping Up With The Fast and Furious Web",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ICBKcijeaFk",
+			"title": "Working on Debug December | AoC | Clash of Code | Syntax Bytes w/ CJ",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Seu8ulVFe-U",
+			"title": "The Hardest Reverse Clash of Code Yet",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PVbLd6zOVhg",
+			"title": "Advent of Code | Day 3 and Day 4 Explained | JavaScript / TypeScript",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "HXnyQnW6QS8",
+			"title": "#960: Reacting to the Weird + Creative Corners of the Web",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-G-nU0NVouI",
+			"title": "Advent of Code | Day 1 and Day 2 Explained | JavaScript / TypeScript",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZxPaKfRlrOE",
+			"title": "#959: TypeScript on the GPU with TypeGPU creator Iwo Plaza",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9O2QwMaAZMM",
+			"title": "Hacking Pizza Ordering For Fun And Profit",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UHr8H-xhZxs",
+			"title": "#958: 2025 Holiday Gift Guide",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WjuqAGpj6DM",
+			"title": "Can You Build A Swipe UI With Only CSS?",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GQnhkUIPq9Q",
+			"title": "#957: CSS: Advanced and Obscure",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "apoW1TC_m0w",
+			"title": "Who Can Crash the Browser First?!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RB1EucXfCJU",
+			"title": "#956: Should I Keep Using WordPress?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "G5Rf0imkTPE",
+			"title": "Google's new Agentic IDE (another cursor killer?)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "U7ifCxAuuZE",
+			"title": "#955: SvelteKit has solved data loading",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9H34nxxVEgc",
+			"title": "Can We Recreate this Lando Norris text effect?",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AvvXZL3mKhc",
+			"title": "How To Make Amazing Range Inputs With CSS",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "QE-Xp85l59Y",
+			"title": "#954: Fullstack TanStack! The Scoop with Tanner Linsley",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "g6_e5Mj7Hzw",
+			"title": "No AI Coding For 30 Days",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "krMJQF4CJ9c",
+			"title": "#953: Why v0 creator left Vercel to fix GitHub (GOAT Jared Palmer)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "f0LtBjZRmy0",
+			"title": "We Tried CSSBattle’s New Versus Mode",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sblq5THb1no",
+			"title": "#952: VS Code, GitHub & Copilot - UNIVERSE 25 Announcements + Reactions",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "F1RVFlCWPL4",
+			"title": "Apple Source Code LEAKED | App Store Analysis",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_STrAAi8Ujg",
+			"title": "#951: A first look at Remix 3",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "gl62lVNV9lU",
+			"title": "#950: Even SCARIER Web Dev Nightmares (Spooky Stories Pt. 2)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pVBKWLkRqXw",
+			"title": "Stop Using AI For This",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "2aGMWH9ngEI",
+			"title": "#949: Web Dev HORROR Stories + Spooky Trivia! (Spooky Stories Pt. 1)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rBAAvG68pko",
+			"title": "Recreating a Train Ticket with CSS! SynHax Battle",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "HzL65tTeANs",
+			"title": "this website is insane (stack explained)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bRK3PeVFfVE",
+			"title": "#948: Zed is Ready For Primetime",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5tBeAMcCPRs",
+			"title": "Blind Ranking TLDs Because Why Not",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7iF0nUVLcU4",
+			"title": "#946: We Got Roasted for Our Websites — Fair",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VghZQSXpsEM",
+			"title": "Vibe Off: First to Post Wins (No Code Allowed)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "x7bsNmVuY8M",
+			"title": "#944: Is Coinbase Really Writing Half Their Code With AI?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rEMb_rHCHfo",
+			"title": "#943: Modern React with Ricky Hanlon (React Core Dev)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AG_791Y-vs4",
+			"title": "The AI Purple Problem",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sJ1hx1R-qGs",
+			"title": "#942: Mental Health Q&A w/ Dr. Courtney Tolinski",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "fVptvdF3iDA",
+			"title": "#941: Is Responsible AI Possible? with Dr. Sarah Bird of Microsoft",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RODwHgM2YD0",
+			"title": "It Shouldn’t Be This Hard… But It Was (CSS Battle)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "46RJAKhxc6M",
+			"title": "#940: Picking a Fullstack Stack, Is Next.js Too Complex? Services vs Self-Hosted + More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "E3oK3Rr1fsM",
+			"title": "Developers Try To Play Golf | Laracon US 2025",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "quEc5ZI3_Ys",
+			"title": "#939: Creator of Vite: Evan You",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "b8LaBpRhkVg",
+			"title": "#938: Hot Takes + Bike Shedding",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PG_PCGjfFto",
+			"title": "Will This New JS Framework Replace React? | RippleJS First Look",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aWWo4ypLXds",
+			"title": "#937: Is The Omarchy Hype Real?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "oqyiwZiKY94",
+			"title": "We Tried Clash of Code… in Reverse Mode! (JavaScript Challenge)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "4r0tS9xstzM",
+			"title": "#936: Realtime LED Wall With React + Websockets (I Let Strangers Control It)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SmmLeWZ9S5g",
+			"title": "CSS Without Classes! Styled Apps By Default",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YF9TeUDyXKE",
+			"title": "#935: CJ Made A Sega Game in 2025",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nz99a84p3iU",
+			"title": "Why Is This CSS Overlap So Hard?! CSS Battle",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "eTcF5dPSSDQ",
+			"title": "Is there a crisis in Open Source software? - Open Path #3",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_tHSAKVCJQo",
+			"title": "#934: We Built a Real-Time, Local-Data, Competitive Coding Game",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Wuo7OOaSgmI",
+			"title": "Summarize Hacker News with Hono + Cloudflare",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "MA5jR8t5rv8",
+			"title": "#933: Hackweek Overview - What Is It, What Did We Build",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "xtRx-aNrNe8",
+			"title": "This Button Broke Our Brains (CSS Challenge)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "V1ZGrbyiUyQ",
+			"title": "#932: Vibe Coding’s Huge Problem",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PRzEvvvxli8",
+			"title": "#931: Project Init - How to Make Good Choices When Starting a New Coding Project",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "fFBPbtRxOe4",
+			"title": "#930: Text Editor Keybindings, WASM Replacing Docker, LLM apathy and hosting mini apps",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nxWwtvv6EIk",
+			"title": "#929: Cloudflare Blocks AI Crawlers × Debugging Local Data × Raising Kids with Healthy Digital Habits and More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_V9ZMaV1l6Q",
+			"title": "CSS Speed Challenge! Devs Race to Recreate React Logo",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WXoZte-ZavU",
+			"title": "#928: State of Devs 2025 Results",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-lMTt6JHZdE",
+			"title": "#927: AI Browsers, 100X Build Speed, Massive Svelte Update - Web Dev News",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ccLd0dxo_68",
+			"title": "Devs React to Hollywood HACKERS!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hSgpW0j2eOk",
+			"title": "#926: RSS Is NOT Dead",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_OApmLmex14",
+			"title": "8 Reasons To Try Better Auth",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "4EAQsk0Gm1U",
+			"title": "#925: Scott & CJ’s Fave Productivity Apps & Web Apps",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JofAKZ15gRI",
+			"title": "Gotta Catch ’Em All! Recreating a Pokemon Ball with CSS",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1uVR5X7HpI8",
+			"title": "#924: Sync Engines and Local Data",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_1dhMezqxDI",
+			"title": "#923: Getting the Most Out of AI Coding",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZNaLWMcLy8A",
+			"title": "NPM package or 90s Anime Character?!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "kJLOFAvg_3U",
+			"title": "#922: Pre-commit Hooks, requestAnimationFrame, Code Reviews, and More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PpuqvIlMHtk",
+			"title": "#921: AI Coding Roadmap for Newbies (And Skeptics)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "cI4Tfi842rU",
+			"title": "CSS Battles! Recreate an ALIEN EYE with CSS",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "H2oQgiDmBjc",
+			"title": "#919: Better Auth with Better Auth",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "OgXt7TkR0vw",
+			"title": "Framework BATTLE! Who Built the Best Dev Stack?",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "r4aoWevVOxY",
+			"title": "#918: Extreme Native Perf on the Web with Superhuman",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "R21LWuTAOjo",
+			"title": "#917: AI Tools You Should Know",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "etX8_ibVuNk",
+			"title": "Can You Reverse Engineer Code? Clash of Code: Reverse Mode!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jPTXRgc2Qfg",
+			"title": "#916: I got fired, what should I focus on?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "r9b8Q4G6_tc",
+			"title": "#915: $200mo Background Agents, CLI Tooling and “Max Mode”",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ra4klYWkoA0",
+			"title": "We build the world most painful CAPTCHAs (Kitboga scammers)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VTY-lQ3S1gw",
+			"title": "Why is this accountant confused about Open Source? ❧ Open Path #2",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_x5f35JVKt8",
+			"title": "#914: 5 Upcoming + Next Gen JavaScript Features",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5KfthPkqRh0",
+			"title": "#913: NEWS: Remix drops React, Safari 26 CSS + mega fast Vite and TypeSCript",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ymyzA8JqEjk",
+			"title": "We DRAFTED VS Code Extensions Like NFL Players",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1-cjrEMj_us",
+			"title": "9 NEW JavaScript Features in ES2025",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6wvoauy80gc",
+			"title": "#912: Why did Figma buy a CMS?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RecFUQ7eQKU",
+			"title": "#911: Browsers in 2025: Whats up with Arc, Dia, Firefox, Chrome and Opera GX?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7qxmipASXhc",
+			"title": "CSS Battles! Who can recreate this with CSS?",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "fTdqR9ZmHHU",
+			"title": "#910: If Statements in CSS?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pGc6x3Z-xM0",
+			"title": "#909: Handling and Throwing Errors",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "V_KX9LcvRr0",
+			"title": "We Tried to Guess Tech Slogans",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SAYSmESD-h8",
+			"title": "CSS Battle LIVE! in Denver | Switch Edition",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-QRzlQbUHcc",
+			"title": "#908: Storybook Has Evolved w/ Jeppe Reinhold",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "T4Q1NvSePxs",
+			"title": "You Should Try zod v4",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YKRfTA-Vx9M",
+			"title": "#907: Wes’ New Site: Gatsby → React Server Components",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RByYmKeekK0",
+			"title": "The ULTIMATE UI Build Challenge",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ouHSTlykS2U",
+			"title": "#906: Tech Startups and Raising Money with Dan Levine (Vercel, Sentry, Mux…)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sMYOigI5NjM",
+			"title": "#905: You Should Learn Nuxt!",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "BGM_qkOA6KE",
+			"title": "The WORST of rBadUIBattles",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "b9sECYG-qmI",
+			"title": "#904: React vs Svelte × Windsurf Worth $3B × Typescript as Const × Layout Shift Tricks × More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GMmaYUcdMyU",
+			"title": "#903: Fork Yeah! Microsoft open sourcing Copilot",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KFRHrHb4yuI",
+			"title": "Coding Snake in CSS?! Kevin Powell Takes the Challenge",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bj2pL1amHow",
+			"title": "#902: Fullstack Cloudflare with React and Vite (Redwood SDK)",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hosIXZOq3xM",
+			"title": "#901: JS News: New React & Svelte APIs, RSC Updates, Redwood and Storybook",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "F3vaHGLf0Ys",
+			"title": "Recreate PACMAN with CSS?? CSS Battles",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6BjvBxilIE8",
+			"title": "#900: 13 New CSS Features You Can Start Using Today",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "shotcE73Vns",
+			"title": "#899: GSAP: Killer Web Animations With Cassie Evans",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "cfE8FxtJ0bM",
+			"title": "We play CLASH OF CODE! Shortest JavaScript challenge",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "g3DwMGwalrU",
+			"title": "What is the true meaning of the gift of Open Source? ❧ Open Path #1",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "n0wkGjIyqiU",
+			"title": "#898: Every Developer Needs a 3D Printer",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DK93dqmJJYg",
+			"title": "Full Stack App Build | Travel Log w/ Nuxt, Vue, Better Auth, Drizzle, Tailwind, DaisyUI, MapLibre",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nxzVZ7FYdwE",
+			"title": "#897: Making Your App Feel Faster Than It Really Is",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WiP9V60zitw",
+			"title": "Ranking Web Tech! .env files, MCP Servers, AI Assistants",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tEt3OEFd1OY",
+			"title": "#896: Do I Still Need To Know JS/CSS/HTML with AI? × How To Sell An App × Is React Context Bad? × More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "B5I5NDJrOy4",
+			"title": "Our CSS Tooling Stack Explained - Syntax.fm Dev Log",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1QXqWQ0yNfg",
+			"title": "#895: React Server Components: Where are we at?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "V5JN-OOgm_4",
+			"title": "We Recreated Donkey Kong in CSS (Battle Royale Style!)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RhZZ0whiuT8",
+			"title": "Nuxt Crash Course 2025",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "erO12sRUJ2s",
+			"title": "#894: Open Source Matters w/ Chad Whitacre",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AIlgkt7oPMA",
+			"title": "3 Devs Play CLASH OF CODE! JavaScript Challenge",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7NSlQ4BrSS8",
+			"title": "#892: The History of Syntax",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "F1s8MZoGVL8",
+			"title": "Modern CSS Theming | Light Mode / Dark Mode and More!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SrDQyiaf9ls",
+			"title": "#891: Light and Dark Mode",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "enntMV05MSk",
+			"title": "CSS Battles 3! Recreate an Image with CSS",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Tto8vSiCzt4",
+			"title": "FREE DEV STICKERS! | Fixing a bug with Sentry",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mfoklsT7wvk",
+			"title": "#890: Accepting Money on the Internet in 2025",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PaS6FUtgAh8",
+			"title": "#889: Planning A Build",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "531z8X1tOxs",
+			"title": "Reacting to Coding Desk Setups (Part II)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5oKpoqmUj64",
+			"title": "Modern Vue.js Crash Course | with TypeScript + script setup + Composition API",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "khUwj39q5PU",
+			"title": "#888: You Need a Monorepo × Client Only React × TanStack + More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "OkwjXv79Duo",
+			"title": "Rating and ROASTING Coding Desk Setups",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Kr4VxMbF3LY",
+			"title": "Lint Like a Senior Developer w/ eslint + husky + lint staged + github actions",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "cMj8IgWHODg",
+			"title": "#886: AWS and IAC for Dummies with SST",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "brzgga3TDnY",
+			"title": "SST In Action - Effortless AWS",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "m1_k3OlHSJU",
+			"title": "#885: CSS Fonts Fallbacks, Variable and Trimming",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WSeZxemZkLI",
+			"title": "We Recreated Space Invaders in CSS! CSS Battle",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "FI4zIxsr0Uw",
+			"title": "Write The Code You Wish Existed | TypeScript + Nitro API Validation Example",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZlGza4oIleY",
+			"title": "#884: Typescript Just Got 10x Faster",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "c6WdIccvcTw",
+			"title": "A New NATIVE Compiler for Typescript",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KY6Cr6t-cuA",
+			"title": "#883: Web Vitals Explained",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "m6dCt9Kj05A",
+			"title": "Only One of Us Knew These Dev Facts",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VqMEhP-EHC4",
+			"title": "#882: Aaron Francis is putting PHP in Your JS Files",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jiF66cbjapQ",
+			"title": "#881: What Happened to Remix. Worth Using Axios? Client Only Next.js?",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "B32NKRKJ_Cc",
+			"title": "CSS Battle - Re-create an Image with CSS in the Fewest Characters | Experts Compete in CSS Code Golf",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0meKcaebg38",
+			"title": "#880: Creator of Home Assistant: Web Components, Self Hosting and Home Hacking",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "oOd1D83cV48",
+			"title": "How To Create A React App in 2025",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RKxjMIDCwS8",
+			"title": "#879: Fullstack Cloudflare",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YTWprfvYMF4",
+			"title": "Can You Spot The Custom Sites? WIX & Squarespace vs Custom Build",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tq8EluL70hw",
+			"title": "#878: You Are Sleeping On Nuxt, Nitro and Vue w/ Daniel Roe",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Diy4XRSFTiA",
+			"title": "Should You Use Signals with React?",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "I0jtMgXnbo0",
+			"title": "#877: Tailwind 4",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "6p-7-rKrcpw",
+			"title": "Is Tailwind overrated? Web Dev Hot Takes | TypeScript, Docker, and more",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZP3yfGwVjio",
+			"title": "#876: MIDI & Music in the Browser",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "kZnQSrP-Yo4",
+			"title": "#875: JavaScript Signals Explained",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "A-bmrPpP-Ig",
+			"title": "We Time-Traveled Through Old Websites (and It Got Embarrassing)",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RNRhNIk26Ow",
+			"title": "How I used CODE to Create Paper Like Images",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1iAeSCwh92c",
+			"title": "#874: Fast Apps - Easy Perf Wins",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "P_etHPMftyY",
+			"title": "#873: Standard Schema: The Universal JavaScript Data Interface",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mAQ6Cj2-YXc",
+			"title": "Overrated or Underrated Web Tech | Server Components, Next.js, and More",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UgN_LGsD2GE",
+			"title": "#872: Too much AI × Disappointed in Firefox × Planning New Projects × Hard Truths",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "NBDnS9UQg5w",
+			"title": "The MOST Starred JS Projects",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "yOAKXYm7Ffg",
+			"title": "#871: Coding Agents Cursor + Windsurf Tips",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ngBgjDq-Li4",
+			"title": "$30 MILLION domain?? Web Dev Guessing Game",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ptekg6GNzIQ",
+			"title": "#870: Windsurf forked VS Code to compete with Cursor. Talking the future of AI + Coding",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "28Mjeo0Esnw",
+			"title": "#869: Node + TypeScript in 2025",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Tsz5wteVyp4",
+			"title": "The Secret To Inbox Zero and Conquering Your Email",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VSRAvg9wA4g",
+			"title": "#868: The State of JavaScript",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "c0HO_-NDJCk",
+			"title": "MAXIMUM VS Code Productivity — Navigating Codebases Quickly",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Mv6BzoO_H0w",
+			"title": "#867: Zero Sync is the Future of Data Loading",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "eZ0IHGhgIGg",
+			"title": "don't gitignore your lock files!",
+			"topic": "2025 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lkf1Y5qHpwE",
+			"title": "#866: 2025 Web Development Predictions",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nSYiEN4t-kg",
+			"title": "#865: CSS Performance × Rate Limiting × Array Sort Behavior - STUMP'd",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hxUDQEpXv6c",
+			"title": "#864: Durable Objects × Tab State Hacks × Headless CMS Choices + More",
+			"topic": "2025 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KIgPJT806D0",
+			"title": "Monorepos - What, Why, When and How | Full Stack React + Hono Example",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "v2x7fYRE2P4",
+			"title": "#863: 2024: A Year in Review",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "hAxdOUgjctk",
+			"title": "Zero Sync Makes Local First Easy",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jnYjIDKyKHw",
+			"title": "View Transitions Are More Powerful Than You Think",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "t6-znHs8DDM",
+			"title": "#862: Svelte 5 Is Here!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "75AVkg85aOQ",
+			"title": "Next.js + NextAuth - Email Magic Link Login | Local Testing with Mailhog",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1bfK1EswPUY",
+			"title": "Goodbye Array .reduce",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VzUHeLsJOrs",
+			"title": "#861: Local Data: Sqlite, LocalStorage, Session, Cookies and IndexDB",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aFhysuTUoQY",
+			"title": "#860: Module Federation Microfrontends with ByteDance’s Zack Jackson",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JsRdilMlRjA",
+			"title": "#859: Streaming Video in 2025",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8YqcESrS_0I",
+			"title": "#858: How to Go Deeper With Your Learning",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tGlfyC5dwA4",
+			"title": "#857: How to Look and Sound Good at $10, $100 and $1000 With Producer Randy",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Ctb9-Bb2j-Y",
+			"title": "Invokers Explained - The new HTML API that to trigger events without JavaScript",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "PLCnCPzb3nQ",
+			"title": "Debug December | Advent of Typescript | Advent of CSS | Syntax Bytes with CJ | Episode 6",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "NjhIi-9uNmc",
+			"title": "#856: Loading UIs, Rust Webpack, New Cookie Types, Conference Talks + More",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "qhEGU3xt0gc",
+			"title": "#855: Fast Websites: The New Speculation Rules API",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "r6oXsC1gGHc",
+			"title": "#854: Animating the Web With Matt Perry: Exploring Motion",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "HAprhbkZGlM",
+			"title": "Why is typeof null \"object\"? | Netscape Source Code Dive",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "FIYurQvJY2E",
+			"title": "#853: The State of Frontend",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DyHXvcX0BGQ",
+			"title": "JS Intl API Examples - Dependency Free Formatting",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "20rdAb2JpDs",
+			"title": "#852: Cloudflare Tunnels",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "AiFXT_zyR9M",
+			"title": "#851: The Future of VS Code and Copilot",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "F_zh9xxrySo",
+			"title": "Clean Up React Code with useReducer | Code Renovation",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7i1f4PKSlxo",
+			"title": "#850: Manage State in JavaScript Like a Pro!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "uSWMvDPpG0k",
+			"title": "Svelte 5: In Action | Build A Tasks App",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sEB_YuymznQ",
+			"title": "#849: How to Pick a JS Package",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "SGFx71uNbe4",
+			"title": "#848: Web Components Can’t Save Us with Scott Jehl",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UqR2p5mttck",
+			"title": "Syntax Bytes with CJ - CSS Battles | Working on Syntax.fm | Episode 5",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7uh2ChvlbQg",
+			"title": "#847: Syntax Holiday Gift Guide",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "N04Nrl37Ies",
+			"title": "Deno 2 Deep Dive | Exploring the Deno Ecosystem",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "U1TDq3h2OW0",
+			"title": "#846: Talking EVs: Range Anxiety, Charging, and Tech",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Xeaqos_qyTQ",
+			"title": "#845: Are Companies Hiring? State of the Dev Job Market With Taylor Desseyn",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Iy629WlD2kw",
+			"title": "Write Raw SQL with Type Safety | Prisma TypedSQL",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Xlptzh4oo2E",
+			"title": "#844: TypeScript, Branded Types, Streaming vs Polling + More",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lFMXc2f8-Do",
+			"title": "Copilot Workspace First Look & Test",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tw8WngbNsJA",
+			"title": "#843: Copilot Kills Cursor? Reacting to Github Universe Keynote",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8WAntUHM_CY",
+			"title": "#842: There's Python in my JavaScript! with Andrea Giammarchi",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "oOFrLNItiX8",
+			"title": "#841: Spooky Web Dev Horror Stories - PART 2",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TIov_V6NeuQ",
+			"title": "The Latest Drizzle Updates are AWESOME | The road to v1",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "u8EC6IsEkmo",
+			"title": "#840: Spooky Web Dev Horror Stories - PART 1",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_dEmd55gZRw",
+			"title": "#839: Prisma ORM: Local First, Typed SQL Queries and Serverless with Søren Bramer Schmidt",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "meic3RLFZo0",
+			"title": "#838: Productivity Tools for Web Developers",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UAQogFwyna0",
+			"title": "FREE maps for any app - replace Google maps TODAY",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1XyL9cbFooE",
+			"title": "#837: You Should Drop Express and Try Hono",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8DQailPy3q8",
+			"title": "Svelte 5 Basics - Complete Svelte 5 Course for Beginners",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "A7cVW-8tCXY",
+			"title": "#836: Real Talk on Web Accessibility with Marcy Sutton Todd",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GDXsuoisg60",
+			"title": "Build react useFetch from scratch | with check list, tests and examples",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "zo20Mwwrtp0",
+			"title": "How to Pick a JavaScript Framework",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "qpWxsQdCGTQ",
+			"title": "#834: AI Will Improve Your Web Development Workflow",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "4PymccvinIo",
+			"title": "#833: Next Gen Fullstack React with TanStack",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "QDgdUtd6ZRs",
+			"title": "Deploy A Hono API to Render, fly.io, Vercel and Cloudflare Workers",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZgoReT1as58",
+			"title": "#832: Potluck: When to Use a Framework × Goodbye Webpack × Custom Events in React + More!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "k4wyxLR9UYo",
+			"title": "#831: Preventing Spam and Fraud",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sNh9PoM9sUE",
+			"title": "Build a documented / type-safe API with hono, drizzle, zod, OpenAPI and scalar",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Az1ELhRw4sk",
+			"title": "#830: GitHub and Code Reviews with Sarah Vessels",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Ifh6mCMS9CQ",
+			"title": "#829: 14 Web Development Tips I Wish I Knew Sooner",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rnAUcpLprPU",
+			"title": "Next.js / React Tailwind Component Library Options | shadcn/ui, NextUI, HeadlessUI and more",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "UXFY5tqlq3c",
+			"title": "#828: Logging in Verification: Magic Links, 2FA, SMS Codes",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "W-bH6bPLAzI",
+			"title": "A Look Ahead at Web Development in 2025 @JSNation - Interview w/ Wes Bos",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "gldOMR4Ig_0",
+			"title": "HTMX is Pro-JavaScript @JSNation - Interview w/ Carson Gross",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "LGe_uH5e4Rs",
+			"title": "#827: Career Development with Topher Martini",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5ftYN9DRIM4",
+			"title": "Syntax Bytes with CJ - CSS Battles | Working on Tauri App and Syntax.fm",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wOR_Xx38mxk",
+			"title": "#826: You Need These 30 Apps - PART 2",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "BWQNs771mZs",
+			"title": "#825: Syntax Assistant Desktop App",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aitlUO8nAA0",
+			"title": "#824: Taylor Otwell's opinions on PHP, React, Laravel and Lamborghini Memes",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mvUE5QiunOM",
+			"title": "Syntax Bytes with CJ - Clash of Code | Working on Tauri / Rust / Svelte Desktop App",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0V7RePtB33g",
+			"title": "#823: Is Cursor AI the VS Code Killer?",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "dLRKV-bajS4",
+			"title": "Create your own Next.js Starter Template",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tqZjSY-8N1E",
+			"title": "#822: Receipt Printer with JavaScript",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nYNxnLXFbKE",
+			"title": "#821: Is Tauri the Electron Killer?",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RBUU3mOwo-E",
+			"title": "#820: Potluck: 8000 ESLint Errors × HTML Time Tag × 7 Meg React Bundle × CSS Modules",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jNG_tLuj4Vg",
+			"title": "#819: Fun & Profitable Side Projects for Developers",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "McEyirnJqBM",
+			"title": "CJ × Hosting Meetups - Lunch and Learn",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wZe75eNTrUQ",
+			"title": "Syntax Bytes with CJ - CSS Battles | Working on Tauri / Rust / Svelte Desktop App",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "U5VRgE_YXo4",
+			"title": "#817: You Need These 30 Apps - PART 1",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "97i9pOa2EyE",
+			"title": "What is Semantic Versioning? (semver)",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "NwX9uPWs2t0",
+			"title": "#816: Why Your CSS Sucks",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tZBCq8Ijkgw",
+			"title": "#815: Deno 2 with Ryan Dahl",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "71XHP1Wojcg",
+			"title": "Docker Quick Start for Developers | Hands on Examples",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0BHxZQm7ILk",
+			"title": "#814: Fundamentals: HTML",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "85q9FTdVyJs",
+			"title": "How I Set Up VS Code",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JhTMIBLCaNw",
+			"title": "#813: CSS: Scroll Driven Animations",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lNbHrjIuwxc",
+			"title": "#812: CSS 4, 5, and 6! With Google’s Una and Adam",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "EjE2ykmwzbk",
+			"title": "TypeScript Utilities You Should Know",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8oU_TTbG-O8",
+			"title": "#811: NodeJS Evolves",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "sYZW8TK2IV4",
+			"title": "You Should Use Hono in your Next Project",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "rj4KQEdzK_U",
+			"title": "#810: Effortless Light and Dark Mode × Theme Styling",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "D9kW5RW4tAU",
+			"title": "#809: How To Stay Up To Date with Daily.dev’s Francesco Ciulla",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JSsrrXut5VE",
+			"title": "This Font Has Built-in Syntax Highlighting",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "4u0M_AqQPbo",
+			"title": "#808: The Future of JavaScript Frameworks × Building Auth × DB Design Tips, and more!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nR85ayDEVBc",
+			"title": "The Easiest Way to Infinite Scroll with React | Full Example",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Y7fNBj_rhGE",
+			"title": "#807: CSS Components: Tailwind, Panda, Scoped, Modules, Classes, Variables, CSS-in-JS and Sprinkles!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "CjGn0HahbDE",
+			"title": "#806: The King of Drag and Drop: Alex Reardon",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mK0Q_3_yWoc",
+			"title": "Syntax Bytes with CJ - Code Challenges | Working on syntax.fm | CODE Q&A",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lvDkauXwuI0",
+			"title": "#805: We React to State of React Survey",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_0ZFrMWsWZY",
+			"title": "Tree Shaking and Code Splitting Explained | Syntax STUMP'D",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "NDK66t7SrSY",
+			"title": "#804: Should Your Website Work Without JavaScript?",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pMSdxRgB8R0",
+			"title": "#803: The SQLite Takeover with Turso’s Glauber Costa",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7gZGVT5wdX4",
+			"title": "Local First with Replicache - How to Build a Full Stack App with Data Syncing Part 1",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7Vao9J4rAQU",
+			"title": "#802: Tree Shaking × useMemo vs useCallback × JavaScript Event Loop - STUMP'd",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "puCgAfHMeoY",
+			"title": "Full Stack React without Next.js",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "xxN6xTQ22CM",
+			"title": "#801: 6 New JavaScript Proposals",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aE9mIWqC8cs",
+			"title": "#800: Why the jQuery Creator Uses React and Typescript - John Resig",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "XTD3UwCnOUw",
+			"title": "Code Q&A with CJ | Full Stack TypeSafety, APIs, Rendering Strategies and more!",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "qh9UxIX5MIM",
+			"title": "TypeScript in NodeJS has Arrived In Nightlies",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "OsYtOth7cRw",
+			"title": "#799: Hot New and Under-Utilized Browser APIs",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-5rB3MrkEMw",
+			"title": "React vs Vue - Real-time Data and Component Hierarchy",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aU_JPYFmyW0",
+			"title": "#798: Self Hosting: Reverse Proxy Servers",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Hh9xqRWYEJs",
+			"title": "#797: Drizzle: The TypeScript SQL ORM",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WhE2y3J45CM",
+			"title": "React vs Vue - Async State, Effects and Custom Hooks",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "eJFgBXHc69k",
+			"title": "#796: Do We Need JS Frameworks × Are You Over-Engineering? × Webview vs Native",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Qoqh9Mdmk80",
+			"title": "Local First from Scratch - How to make a web app with local data",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "P0jwGsCWmPs",
+			"title": "#795: Hosting Private Fonts on the Edge With Cloudflare",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "i3_Eia6_SoQ",
+			"title": "#794: Prettier JavaScript with Vjeux",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "s_k-cLxcHgo",
+			"title": "Syntax Snack Pack Recap",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aKaSOVzquqA",
+			"title": "#793: The Local First Landscape",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "3g2ONLZMW70",
+			"title": "React vs Vue - Sharing State and Complex State Updates",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "W18o_qlWBtM",
+			"title": "#792: Perfect Sitemaps for SEO",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DfY1_6uBdSE",
+			"title": "#791: LLRT The Serverless Runtime w/ Richard Davison",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "57KvPCGQ818",
+			"title": "React vs Vue  - Template Syntax and State Management",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "dj6tUUTDXAo",
+			"title": "#790: State of JS 2023 Reactions",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "81DY1IsMckE",
+			"title": "Do More With AI - LLMs With Big Token Counts",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KtxoJUZDgIU",
+			"title": "Supabase w Paul Copplestone",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TkJMtssND-U",
+			"title": "You Should Try Vue js",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "EUdsO4Eq6Xo",
+			"title": "7 CSS Features You Have Not Heard Of",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "FcieXP8T4R4",
+			"title": "What is Open Source?",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "fXugpgknScY",
+			"title": "#785: What’s Next for Next.js with Tim Neutkens",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "j0857MhIohk",
+			"title": "Getting started with C# for TypeScript Devs",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "LbhGwLH7U2k",
+			"title": "#784: Logging × Blogging × Testing × Freelancing",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ynuAaDf_bz4",
+			"title": "#783: How We Built a Netflix Style “Save for Offline” Feature Into Syntax",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RBxMgALZR9o",
+			"title": "The Developer’s Guide To Fonts with Stephen Nixon",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Vj9Z4Dso8y4",
+			"title": "The Value of TypeScript × Vue vs Svelte × Leetcode",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0iX4SK-jbhE",
+			"title": "5 NEW Features in TypeScript 5.5",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "U9zSqTISnOE",
+			"title": "#780: Cloud Storage: Bandwidth, Storage and BIG ZIPS",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "tJ3wCtT0hfY",
+			"title": "#779: Why SQLite is Taking Over with Brian Holt & Marco Bambini",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nxbxw2Kw6sA",
+			"title": "SolidStart 1.0 First Look: Comparing to React / Next.js",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wZoJBLjS6Tw",
+			"title": "#778: 11 Habits of Highly Effective Developers",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "udXZw-9LdOM",
+			"title": "React Conf 2024 Recap",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Eg38JbgbttA",
+			"title": "#777: The Modern Dev CMS - Pocketbase",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DjfnxkqANIk",
+			"title": "#776: How 1Password Uses WASM and Rust for Local First Dev With Andrew Burkhart",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "st2JGON63Kg",
+			"title": "#775: Components We Need on Every Project",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wLNnTEQdyvo",
+			"title": "#774: Promise Flow Control, Concurrency, Libraries, TypeScript and Deferreds - Part 3",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0NIctHvfH10",
+			"title": "#773: React Native with Robin Heinze",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "pRLrhv1HgcE",
+			"title": "#772: React Server Components with PHP, Selling Accessibility, WTF is Cloudflare + more",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "7gTwa9ofqcM",
+			"title": "#771: Promises: Error Handling, Aborts, and Helper Methods - Part 2",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "8GngWugEOCc",
+			"title": "#770: Design Systems With Brad Frost (Rereleased)",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "oOoBlD7zHRo",
+			"title": "#769: React Miami Live Show",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "C3-YV2cX2BU",
+			"title": "#768: React 19 is here!",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TrVYBfIsOa0",
+			"title": "#767: Local First and TypeScript’s Missing Library with Johannes Schickling",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wI_nxb4h1As",
+			"title": "#766: React Server Components: Form Actions + Server Actions",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bmOzRI5Job0",
+			"title": "#765: JS Promises Fundamentals - Part 1",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "vLze97zZKsU",
+			"title": "Complex Schema Design with Drizzle ORM | Common Patterns",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GZgwcSTZkD0",
+			"title": "#764: Biome JS with Emanuele Stoppa",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5xWZT0MWz-4",
+			"title": "#763: Web Scraping + Reverse Engineering APIs",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "35Uzg40lVnA",
+			"title": "#762: What to Steal. Finding Inspiration in Web Development",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "taJlPG82Ucw",
+			"title": "Coolify Crash Course | Self Host 101 | Secure Set up",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "p6JBv0tyu4I",
+			"title": "#761: Cloudflare Analytics Engine, Workers + more with Ben Vinegar",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "OFdEHKV4kgM",
+			"title": "Finding Elements in the DOM with JavaScript",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TAMwOf2RHGk",
+			"title": "Getting Started with Exploring Browser APIs Course",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "3rQFNjOGPT4",
+			"title": "Listening for DOM Events with JavaScript",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "VIdM5VSlJVw",
+			"title": "#760: Pro VSCode Setups",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "LuS64TMzT48",
+			"title": "#759: How to Easily Explore Coding Ideas",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TjHp2Ml0Sx4",
+			"title": "#758: Web Awesome with Konnor Rogers + Cory LaViska",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bHavi6-S1Y4",
+			"title": "#757: Potluck: Is Gatsby Dead? Shadow Dom, AI Summaries, Self Hosting + More",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "MwXht_lBcHo",
+			"title": "#756: CSS Is Getting Mixins + Functions",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TO1Ypwr2Pzw",
+			"title": "#755: Chrome Extensions and Ad Blockers VS Google with Oliver Dunk",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZG76DYUlCEs",
+			"title": "Self Host 101 | Office Hours LIVE | Reviewing Your Questions and Comments",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "58iwH5q5BKA",
+			"title": "#754: How to Level Up Your Web Development Career",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "j8oD976nhZk",
+			"title": "#753: Cache Ruins Everything Around Me",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "mLznVlBAtcg",
+			"title": "Self Host 101 - Run Multiple Apps with Caddy | DNS, Static Sites, Reverse Proxies and Let's Encrypt",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "_licnRxAVk0",
+			"title": "#752: React vs Vue vs Angular with Corbin Crutchley",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "9-6deom3ZdY",
+			"title": "#751: UI Components: ShadCN, Tailwind UI, Headless, React Aria, Radix UI",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "bPJ8gDGQH9E",
+			"title": "#750: New CSS and JavaScript You Should Be Using",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "WY9q2PVd2q4",
+			"title": "#749: Coding Shopify with Anne and Trudy of Design Packs",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "wZ9kmBnwX54",
+			"title": "Self Host 101 - Office Hours - Losing SSH Access, VPNs, Load Testing, Reverse Proxies and more!",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DArcOe9B4Xw",
+			"title": "#748: Fitness Will Make You a Better Developer",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "RHjXPN_h1YA",
+			"title": "Docker Crash Course for Developers | Hands on Examples",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JKb_rYvdmpo",
+			"title": "#747: Middleware Explained",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "DzAco4Aq3mw",
+			"title": "#746: Infrastructure for TS Devs: Kubernetes, WASM and Containers with David Flanagan",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Q1Y_g0wMwww",
+			"title": "Self Host 101 - Set up and Secure Your Own Server",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "CawsIaarxAE",
+			"title": "#745: Modern JS Toolchains (Biome, Oxc + More)",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "TeU0RJgL6y4",
+			"title": "Docker For Developers",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "0CXs2IdXneY",
+			"title": "#743: JavaScript Figma Plugins & Working at GitHub With Cameron McEfee",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ZzDQjSqPhcU",
+			"title": "Migrating to Typescript, Semver Explained - Listener Questions",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "k2_QGzJkQXM",
+			"title": "CSS :has - Use JS Less and CSS More - 10 Real World Use Cases",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "o5NrF0Ny9K8",
+			"title": "#741: TypeScript Interview Questions -  STUMP’d",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GVY__H89Ysk",
+			"title": "#740: Local AI Models in JavaScript - Machine Learning Deep Dive With Xenova",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "De6JOU9yaGM",
+			"title": "You Should Use Maps and Sets in JS",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "U1uhILa-wmI",
+			"title": "#739: The LoFi Movement: Building Local First Apps",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "JFYGqxtD82s",
+			"title": "#738: Little Scripts: Coding for your Co-workers",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "dHfZiqVWVhk",
+			"title": "#737: JSR: The New TypeScript Package Registry (NPM Killer)",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "GK7zLYAXdDs",
+			"title": "Set up a Mac for Power Users and Developers",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "S4yAx0r2wkY",
+			"title": "CJ Reynolds is Joining Syntax",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "imwPaQiGvYs",
+			"title": "10 Tech Tapas: Productivity Tips, VS Code Extensions and MORE!",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "q_yAu7rYmiM",
+			"title": "#735: The Taliban Stole My Domain",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "5LOAGWGQwRA",
+			"title": "#734: HTMX Web Apps with Carson Gross",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "1dufGxB1v68",
+			"title": "#733: Egress, scraping, Safari EU changes, is SetInterval worth it?",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "ERiQc8hoDvo",
+			"title": "#732: Stop going to Spam: DMARC, SPF and DKIM Explained",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "aJLBIoIPdhA",
+			"title": "#731: Client side security, XSS attacks & CSP with Stripe’s Alex Sexton",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nCWznQ0HY9c",
+			"title": "#730: Own your own PaaS",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "YPmUIwVh5vk",
+			"title": "#729: CSS Native @scope",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "lYXYmcDjGMA",
+			"title": "#728: AI Superpowers with Kevin Hou and Codeium",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "eqzdnkVkk18",
+			"title": "#727: How to Code: Opinionated TypeScript Stack + Tooling Choices Explained",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "Xl3kPmSLwa0",
+			"title": "Vision Pro as a Web Developer",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "L2QNCTCIRfc",
+			"title": "#726: Is HTMX a Joke?",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "IoC-4GpBaiA",
+			"title": "#725: Safari is the new Chrome - Jen Simmons of Apple",
+			"topic": "2024 show",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "-HnuAyIaxJY",
+			"title": "Is Virtual DOM Bad? Answering Listener Questions",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "KB6zkvYJqoE",
+			"title": "Svelte 5 is a beast, but is it worth switching?",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "c0E_gh1yeRA",
+			"title": "React Server Components, Worth Your Time?",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "jEoRVB3VTSw",
+			"title": "How to Build a Website From Scratch",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "nDnLSYCOg7E",
+			"title": "We've been using headings wrong . . .",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
+		},
+		{
+			"id": "fmdJ1KGSKIA",
+			"title": "Level Update - What Happened To Level Up Tutorials",
+			"topic": "2024 video",
+			"status": "pending",
+			"caption_state": "needs_cleanup"
 		}
-	]
+	],
+	"summary": {
+		"updated_at": "2026-12-06T00:03:03.564Z",
+		"total": 569,
+		"clean": 17,
+		"needs_timing_repair": 55,
+		"needs_cleanup": 496,
+		"skipped": 1
+	}
 }
