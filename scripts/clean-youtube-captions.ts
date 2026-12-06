@@ -34,11 +34,14 @@ const MODEL = 'anthropic/claude-sonnet-5.5';
 const CUES_PER_BATCH = 120;
 const BATCH_CONCURRENCY = 3;
 
+type CaptionState = 'clean' | 'needs_timing_repair' | 'needs_cleanup' | 'skipped';
+
 type QueueEntry = {
 	id: string;
 	title: string;
 	topic: string;
 	status: 'pending' | 'done' | 'skipped';
+	caption_state?: CaptionState;
 	cleaned_at?: string;
 	track_id?: string;
 	timings_fixed?: boolean;
@@ -52,10 +55,49 @@ type QueueEntry = {
 	note?: string;
 };
 
+type QueueSummary = {
+	updated_at: string;
+	total: number;
+	clean: number;
+	needs_timing_repair: number;
+	needs_cleanup: number;
+	skipped: number;
+};
+
 type QueueFile = {
 	note: string;
+	summary?: QueueSummary;
 	videos: QueueEntry[];
 };
+
+function derive_caption_state(entry: QueueEntry): CaptionState {
+	if (entry.caption_state) return entry.caption_state;
+	if (entry.status === 'skipped') return 'skipped';
+	if (entry.status === 'pending') return 'needs_cleanup';
+	return entry.timings_fixed ? 'clean' : 'needs_timing_repair';
+}
+
+function summarize_queue(videos: readonly QueueEntry[]): QueueSummary {
+	let clean = 0;
+	let needs_timing_repair = 0;
+	let needs_cleanup = 0;
+	let skipped = 0;
+	for (const entry of videos) {
+		const state = derive_caption_state(entry);
+		if (state === 'clean') clean++;
+		else if (state === 'needs_timing_repair') needs_timing_repair++;
+		else if (state === 'needs_cleanup') needs_cleanup++;
+		else skipped++;
+	}
+	return {
+		updated_at: new Date().toISOString(),
+		total: videos.length,
+		clean,
+		needs_timing_repair,
+		needs_cleanup,
+		skipped
+	};
+}
 
 function load_env(): Record<string, string> {
 	const env: Record<string, string> = {};
@@ -75,41 +117,54 @@ function read_queue(): QueueFile {
 }
 
 function write_queue(queue: QueueFile): void {
+	for (const entry of queue.videos) {
+		entry.caption_state = derive_caption_state(entry);
+	}
+	queue.summary = summarize_queue(queue.videos);
 	fs.writeFileSync(QUEUE_PATH, `${JSON.stringify(queue, null, '\t')}\n`, 'utf8');
 }
 
 function print_status(queue: QueueFile): void {
+	const clean = queue.videos.filter((v) => derive_caption_state(v) === 'clean');
+	const needs_repair = queue.videos.filter(
+		(v) => derive_caption_state(v) === 'needs_timing_repair'
+	);
+	const needs_cleanup = queue.videos.filter((v) => derive_caption_state(v) === 'needs_cleanup');
+	const skipped = queue.videos.filter((v) => derive_caption_state(v) === 'skipped');
 	const done = queue.videos.filter((v) => v.status === 'done');
-	const pending = queue.videos.filter((v) => v.status === 'pending');
-	const skipped = queue.videos.filter((v) => v.status === 'skipped');
-	const repaired = done.filter((v) => v.timings_fixed);
-	const needs_repair = done.filter((v) => !v.timings_fixed);
 	const total_misheard = done.reduce((sum, v) => sum + (v.misheard_fixes ?? 0), 0);
 	const total_format = done.reduce((sum, v) => sum + (v.format_fixes ?? 0), 0);
 
 	console.log(
-		`YouTube ASR Caption Queue: ${done.length}/${queue.videos.length} done · ${pending.length} pending · ${skipped.length} skipped`
-	);
-	console.log(
-		`Timing overlaps repaired: ${repaired.length}/${done.length} verified clean · ${needs_repair.length} left for --repair`
+		`YouTube Caption State Log (${queue.videos.length} videos): ${clean.length} clean · ${needs_repair.length} needs_timing_repair · ${needs_cleanup.length} needs_cleanup · ${skipped.length} skipped`
 	);
 	console.log(
 		`Total corrections uploaded so far: ${total_misheard} misheard words + ${total_format} format fixes`
 	);
-	if (done.length > 0) {
-		console.log('\nDone:');
-		for (const v of done) {
-			console.log(
-				`  [x] ${v.id} | ${v.title} (${v.misheard_fixes ?? 0} misheard, ${v.format_fixes ?? 0} format)`
-			);
+	if (clean.length > 0) {
+		console.log(`\nClean (${clean.length}):`);
+		for (const v of clean) {
+			const repair_note = v.repaired_at
+				? `repaired ${v.repaired_at.slice(0, 10)}, ${v.overlaps_fixed ?? 0} overlaps fixed`
+				: v.overlaps_fixed === 0
+					? 'verified 0 overlaps'
+					: 'uploaded clean';
+			console.log(`  [clean] ${v.id} | ${v.title} (${repair_note})`);
 		}
 	}
-	if (pending.length > 0) {
-		console.log('\nNext up:');
-		for (const v of pending.slice(0, 10)) {
-			console.log(`  [ ] ${v.id} | [${v.topic}] ${v.title}`);
+	if (needs_repair.length > 0) {
+		console.log(`\nNeeds timing repair (${needs_repair.length}):`);
+		for (const v of needs_repair.slice(0, 15)) {
+			console.log(`  [overlap] ${v.id} | ${v.title}`);
 		}
-		if (pending.length > 10) console.log(`  ... and ${pending.length - 10} more`);
+		if (needs_repair.length > 15) console.log(`  ... and ${needs_repair.length - 15} more`);
+	}
+	if (needs_cleanup.length > 0) {
+		console.log(`\nNext up for cleanup (${needs_cleanup.length}):`);
+		for (const v of needs_cleanup.slice(0, 10)) {
+			console.log(`  [pending] ${v.id} | [${v.topic}] ${v.title}`);
+		}
+		if (needs_cleanup.length > 10) console.log(`  ... and ${needs_cleanup.length - 10} more`);
 	}
 }
 
@@ -322,6 +377,7 @@ async function clean_one_video(
 		console.log(`SKIP ${video_id} (${snippet.title}): already has standard track ${standard.id}`);
 		return {
 			status: 'done',
+			caption_state: 'needs_timing_repair',
 			track_id: standard.id,
 			note: 'Already had a standard English caption track on YouTube'
 		};
@@ -329,7 +385,7 @@ async function clean_one_video(
 	const asr = en_tracks.find((t) => t.snippet.trackKind?.toLowerCase() === 'asr');
 	if (!asr) {
 		console.log(`SKIP ${video_id} (${snippet.title}): no English ASR track`);
-		return { status: 'skipped', note: 'No English ASR track found' };
+		return { status: 'skipped', caption_state: 'skipped', note: 'No English ASR track found' };
 	}
 
 	const dl_res = await yt_fetch(`${YT_API}/captions/${asr.id}?tfmt=srt`, {
@@ -437,6 +493,7 @@ async function clean_one_video(
 	if (dry_run || cues_changed === 0) {
 		return {
 			status: cues_changed === 0 ? 'skipped' : 'pending',
+			caption_state: cues_changed === 0 ? 'skipped' : 'needs_cleanup',
 			words,
 			cues_changed,
 			misheard_fixes,
@@ -477,6 +534,7 @@ async function clean_one_video(
 
 	return {
 		status: 'done',
+		caption_state: 'clean',
 		cleaned_at: new Date().toISOString(),
 		track_id: uploaded.id,
 		timings_fixed: true,
@@ -549,7 +607,7 @@ async function repair_one_video(
 		console.log(
 			`CLEAN ${entry.id} (${entry.title}): ${overlaps}/${cues.length} overlaps — no update needed (0 quota)`
 		);
-		return { timings_fixed: true, overlaps_fixed: 0 };
+		return { caption_state: 'clean', timings_fixed: true, overlaps_fixed: 0 };
 	}
 
 	const fixed = deoverlap_caption_cues(cues);
@@ -607,6 +665,7 @@ async function repair_one_video(
 
 	return {
 		track_id,
+		caption_state: 'clean',
 		timings_fixed: true,
 		repaired_at: new Date().toISOString(),
 		overlaps_fixed: overlaps
@@ -633,11 +692,11 @@ async function main(): Promise<void> {
 
 	if (repair_mode) {
 		const yt_token = dry_run ? null : await get_youtube_token(env, use_prod_token);
-		const targets = video_arg
+		const candidates = video_arg
 			? queue.videos.filter((v) => v.id === video_arg)
-			: queue.videos.filter((v) => v.status === 'done' && !v.timings_fixed).slice(0, limit);
+			: queue.videos.filter((v) => derive_caption_state(v) === 'needs_timing_repair');
 
-		if (targets.length === 0) {
+		if (candidates.length === 0) {
 			console.log(
 				video_arg
 					? `Video ${video_arg} not found in queue.`
@@ -646,9 +705,13 @@ async function main(): Promise<void> {
 			return;
 		}
 
-		for (const entry of targets) {
+		// Limit counts quota-spending updates; already-clean Studio tracks cost 0 quota and don't consume a slot
+		let quota_updates = 0;
+		for (const entry of candidates) {
+			if (!video_arg && quota_updates >= limit) break;
 			try {
 				const update = await repair_one_video(entry, yt_token, dry_run);
+				if (update === null || (update.overlaps_fixed ?? 0) > 0) quota_updates++;
 				if (!dry_run && update) {
 					Object.assign(entry, update);
 					write_queue(queue);
