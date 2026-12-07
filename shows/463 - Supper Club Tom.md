@@ -36,7 +36,7 @@ Our Sponsor for today’s episode is a popular WordPress plugin, [AIOSEO](https:
 * **[18:40](#t=18:40)** Freedom vs decisions in software
 * [Where Good Ideas Come From](https://www.amazon.ca/Where-Good-Ideas-Come-Innovation/dp/1594485380)
 * **[23:10](#t=23:10)** RedwoodJS docs and video strategy
-* [RedwoodJS Docs](https://redwoodjs.com/docs/introduction)
+* [RedwoodJS Docs](https://docs.redwoodjs.com/docs/introduction)
 * [Readme Driven Development](https://tom.preston-werner.com/2010/08/23/readme-driven-development.html)
 * **[29:13](#t=29:13)** The tech behind RedwoodJS
 * [Apollo](https://www.apollographql.com)
