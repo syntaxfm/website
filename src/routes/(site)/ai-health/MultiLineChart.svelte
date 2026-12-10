@@ -43,8 +43,8 @@
 	);
 </script>
 
-<div class="line-chart">
-	<ul class="no-list legend fs-caption">
+<div class="stack" style:--stack-gap="0.75rem">
+	<ul class="no-list legend flex fs-caption">
 		{#each series as item (item.id)}
 			<li>
 				<span class="swatch tone-{item.tone}" class:dashed={Boolean(item.dashed)} aria-hidden="true"
@@ -98,15 +98,10 @@
 </div>
 
 <style>
-	.line-chart {
-		display: grid;
-		gap: 0.75rem;
-	}
-
 	.legend {
-		display: flex;
+		--flex-gap: 0.5rem 1.25rem;
+
 		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
 
 		li {
 			display: inline-flex;
@@ -145,7 +140,6 @@
 	svg {
 		width: 100%;
 		height: auto;
-		display: block;
 		overflow: visible;
 	}
 
@@ -237,7 +231,7 @@
 		}
 
 		&.tone-muted {
-			fill: var(--c-fg-6);
+			fill: var(--c-fg);
 		}
 	}
 </style>

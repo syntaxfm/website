@@ -70,10 +70,10 @@
 	<svelte:element this={"script"} type="application/ld+json">{schema_json}</svelte:element>
 </svelte:head>
 
-<article class="ai-health">
+<article class="ai-health stack">
 	<header class="hero">
-		<div class="hero-copy">
-			<h1 class="h1 fv-700-i">The Vibe Health Check</h1>
+		<div class="stack" style:--stack-gap="1.25rem">
+			<h1 class="fv-700-i">The Vibe Health Check</h1>
 			<p class="readable">
 				How prompting habits, creative flow, output pressure, perceived skills, and sleep move
 				together for developers using AI heavily.
@@ -85,7 +85,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Take the survey <span aria-hidden="true">&rarr;</span>
+					Take the survey
 				</a>
 			</div>
 		</div>
@@ -103,40 +103,40 @@
 	</header>
 
 	<dl class="summary-strip" aria-label="Survey summary">
-		<div>
+		<div class="stack-reverse" style:--stack-gap="0.25rem">
 			<dt class="fs-caption">Responses</dt>
 			<dd class="fs-7 fv-700-i">{format_count(AI_HEALTH_DATA.responseCount)}</dd>
 		</div>
-		<div>
+		<div class="stack-reverse" style:--stack-gap="0.25rem">
 			<dt class="fs-caption">Median concurrent agents</dt>
 			<dd class="fs-7 fv-700-i">{AI_HEALTH_DATA.medianAgents}</dd>
 		</div>
-		<div>
+		<div class="stack-reverse" style:--stack-gap="0.25rem">
 			<dt class="fs-caption">Response window</dt>
 			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.responseWindowLabel}</dd>
 		</div>
-		<div>
+		<div class="stack-reverse" style:--stack-gap="0.25rem">
 			<dt class="fs-caption">Dataset</dt>
 			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.datasetLabel}</dd>
 		</div>
 	</dl>
 
-	<nav class="jump-nav" aria-label="Survey sections">
-		<a class="a" href="#findings">Key findings</a>
-		<a class="a" href="#pace">Pace &amp; flow</a>
-		<a class="a" href="#questions">All 6 questions</a>
-		<a class="a" href="#sleep-agents">Sleep &amp; agents</a>
-		<a class="a" href="#correlations">Correlations</a>
-		<a class="a" href="#research">Research context</a>
-		<a class="a" href="#methodology">Methodology</a>
+	<nav class="jump-nav flex" aria-label="Survey sections">
+		<a class="a fv-600" href="#findings">Key findings</a>
+		<a class="a fv-600" href="#pace">Pace &amp; flow</a>
+		<a class="a fv-600" href="#questions">All 6 questions</a>
+		<a class="a fv-600" href="#sleep-agents">Sleep &amp; agents</a>
+		<a class="a fv-600" href="#correlations">Correlations</a>
+		<a class="a fv-600" href="#research">Research context</a>
+		<a class="a fv-600" href="#methodology">Methodology</a>
 	</nav>
 
-	<section id="findings" class="section">
-		<h2 class="h2 fv-700-i">What stands out</h2>
+	<section id="findings" class="section stack">
+		<h2 class="fv-700-i">What stands out</h2>
 
 		<div class="headline-grid">
 			{#each headline_insights as insight (insight.id)}
-				<article class="insight-card graphic-card">
+				<article class="card graphic-card stack">
 					<strong class="fs-8 fv-700-i metric">{insight.metric}</strong>
 					<h3 class="h4 fv-700">{insight.title}</h3>
 					<p>{insight.detail}</p>
@@ -144,10 +144,10 @@
 			{/each}
 		</div>
 
-		<div class="contrast-grid">
+		<div class="grid" style:gap="1rem">
 			{#each contrast_insights as insight (insight.id)}
-				<article class="contrast-card br-medium">
-					<strong class="fs-5 fv-700-i contrast-metric">{insight.metric}</strong>
+				<article class="card flat graphic-card stack">
+					<strong class="fs-5 fv-700-i badge br-small">{insight.metric}</strong>
 					<h3 class="h4 fv-700">{insight.title}</h3>
 					<p>{insight.detail}</p>
 				</article>
@@ -160,8 +160,8 @@
 		</p>
 	</section>
 
-	<section id="pace" class="section">
-		<h2 class="h2 fv-700-i">Who is setting the pace</h2>
+	<section id="pace" class="section stack">
+		<h2 class="fv-700-i">Who is setting the pace</h2>
 		<DriveQuadrant
 			quadrants={AI_HEALTH_DATA.driveQuadrants.quadrants}
 			classified_count={AI_HEALTH_DATA.driveQuadrants.classifiedCount}
@@ -169,24 +169,26 @@
 		/>
 	</section>
 
-	<section class="section">
-		<h2 class="h2 fv-700-i">Where respondents landed</h2>
+	<section class="section stack">
+		<h2 class="fv-700-i">Where respondents landed</h2>
 		<LikertBars distributions={AI_HEALTH_DATA.distributions} />
 	</section>
 
-	<section id="questions" class="section">
-		<h2 class="h2 fv-700-i">Every answer, question by question</h2>
+	<section id="questions" class="section stack">
+		<h2 class="fv-700-i">Every answer, question by question</h2>
 		<QuestionDistributions distributions={AI_HEALTH_DATA.distributions} />
 	</section>
 
-	<section id="sleep-agents" class="section">
-		<h2 class="h2 fv-700-i">Stopping time, sleep, and agent count</h2>
+	<section id="sleep-agents" class="section stack">
+		<h2 class="fv-700-i">Stopping time, sleep, and agent count</h2>
 		<StoppingSleepSplit split={AI_HEALTH_DATA.stoppingSleep} />
 
-		<div class="chart-panel br-medium">
-			<header class="panel-head">
-				<h3 class="h3 fv-700">Outcomes across agent count</h3>
-				<p>Enjoyment and sleep change climb together. Skills diminishing does not follow.</p>
+		<div class="chart-panel flat graphic-card stack">
+			<header class="stack" style:--stack-gap="0.35rem">
+				<h3 class="fv-700">Outcomes across agent count</h3>
+				<p class="readable">
+					Enjoyment and sleep change climb together. Skills diminishing does not follow.
+				</p>
 			</header>
 			<MultiLineChart
 				categories={AGENT_CATEGORIES}
@@ -206,8 +208,8 @@
 		</div>
 	</section>
 
-	<section id="correlations" class="section">
-		<h2 class="h2 fv-700-i">Relationships and correlations</h2>
+	<section id="correlations" class="section stack">
+		<h2 class="fv-700-i">Relationships and correlations</h2>
 		<CorrelationExplorer
 			correlations={AI_HEALTH_DATA.correlations}
 			pair_counts={AI_HEALTH_DATA.pairCounts}
@@ -215,13 +217,13 @@
 		/>
 	</section>
 
-	<section id="research" class="section">
-		<h2 class="h2 fv-700-i">Broader research context</h2>
+	<section id="research" class="section stack">
+		<h2 class="fv-700-i">Broader research context</h2>
 
-		<div class="chart-panel br-medium">
-			<header class="panel-head">
-				<h3 class="h3 fv-700">Early-career developer employment</h3>
-				<p>
+		<div class="chart-panel flat graphic-card stack">
+			<header class="stack" style:--stack-gap="0.35rem">
+				<h3 class="fv-700">Early-career developer employment</h3>
+				<p class="readable">
 					Software developer headcount, percent change from each age band's own 2022 peak (external
 					data, not Syntax survey).
 				</p>
@@ -241,17 +243,15 @@
 			</p>
 		</div>
 
-		<div class="chart-panel br-medium">
-			<header class="panel-head">
-				<h3 class="h3 fv-700">The 3R principle</h3>
-			</header>
+		<div class="chart-panel flat graphic-card stack">
+			<h3 class="fv-700">The 3R principle</h3>
 			<ThreeRDiagram />
 		</div>
 
 		<div class="evidence-grid">
 			{#each EVIDENCE_CARDS as card (card.source_label)}
-				<article class="evidence-card graphic-card">
-					<strong class="fs-7 fv-700-i">{card.metric}</strong>
+				<article class="card graphic-card stack">
+					<strong class="fs-7 fv-700-i evidence-metric">{card.metric}</strong>
 					<p>{card.claim}</p>
 					<small class="fs-caption">{card.source_label} · {card.citation}</small>
 				</article>
@@ -259,7 +259,7 @@
 		</div>
 	</section>
 
-	<section id="methodology" class="section methodology">
+	<section id="methodology" class="section methodology stack">
 		<h2 class="h3 fv-700-i">Methodology</h2>
 		<p class="readable">
 			Results are descriptive and exploratory. Correlations use tied-rank Spearman ρ on ordinal
@@ -272,9 +272,9 @@
 
 <style>
 	.ai-health {
-		display: grid;
-		gap: 3.5rem;
-		margin-block: 1.5rem 4rem;
+		--stack-gap: 3.5rem;
+
+		margin-block-end: 4rem;
 	}
 
 	.hero {
@@ -287,11 +287,6 @@
 			grid-template-columns: 1fr;
 			gap: 1.75rem;
 		}
-	}
-
-	.hero-copy {
-		display: grid;
-		gap: 1.25rem;
 	}
 
 	.video-frame {
@@ -307,7 +302,6 @@
 	}
 
 	.summary-strip {
-		margin: 0;
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1rem;
@@ -318,31 +312,20 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		div {
-			display: flex;
-			flex-direction: column-reverse;
-			gap: 0.25rem;
-		}
-
 		dd {
-			margin: 0;
 			font-variant-numeric: tabular-nums;
 		}
 	}
 
 	.jump-nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
+		--flex-gap: 0.5rem 1.25rem;
 
-		a {
-			font-variation-settings: var(--fv-600);
-		}
+		flex-wrap: wrap;
 	}
 
 	.section {
-		display: grid;
-		gap: 1.5rem;
+		--stack-gap: 1.5rem;
+
 		scroll-margin-top: 4rem;
 	}
 
@@ -360,14 +343,19 @@
 		}
 	}
 
-	.insight-card {
+	.card {
 		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
 		--graphic-card-shadow: var(--s-graphic);
+		--stack-gap: 0.5rem;
 
 		padding: var(--pad-medium);
-		display: grid;
-		gap: 0.5rem;
-		align-content: start;
+	}
+
+	.flat {
+		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
+		--graphic-card-shadow: none;
 	}
 
 	.metric {
@@ -375,45 +363,22 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.contrast-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-		gap: 1rem;
-	}
-
-	.contrast-card {
-		background: var(--c-bg);
-		border: solid 1px var(--c-fg-2);
-		padding: var(--pad-medium);
-		display: grid;
-		gap: 0.5rem;
-		align-content: start;
-	}
-
-	.contrast-metric {
+	.badge {
 		background: var(--c-primary);
 		color: var(--c-black);
 		padding: 0.1rem 0.5rem;
-		border-radius: var(--br-small);
-		justify-self: start;
+		align-self: flex-start;
 		font-variant-numeric: tabular-nums;
 	}
 
 	.chart-panel {
-		background: var(--c-bg);
-		border: var(--b-light);
+		--stack-gap: 1.25rem;
+
 		padding: var(--pad-large);
-		display: grid;
-		gap: 1.25rem;
 
 		@media (--below-med) {
 			padding: var(--pad-medium);
 		}
-	}
-
-	.panel-head {
-		display: grid;
-		gap: 0.35rem;
 	}
 
 	.evidence-grid {
@@ -426,18 +391,8 @@
 		}
 	}
 
-	.evidence-card {
-		--graphic-card-border: var(--b-light);
-		--graphic-card-shadow: var(--s-graphic);
-
-		padding: var(--pad-medium);
-		display: grid;
-		gap: 0.5rem;
-		align-content: start;
-
-		strong {
-			color: var(--c-chart-2);
-		}
+	.evidence-metric {
+		color: var(--c-chart-2);
 	}
 
 	.methodology {

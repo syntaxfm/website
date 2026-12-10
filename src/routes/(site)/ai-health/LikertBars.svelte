@@ -21,13 +21,17 @@
 	{#each LIKERT_QUESTION_KEYS as key (key)}
 		{@const meta = SURVEY_QUESTIONS[key]}
 		{@const buckets = distributions[key]}
-		<li class="likert-row">
-			<div class="row-head">
+		<li class="stack" style:--stack-gap="0.65rem">
+			<div class="stack" style:--stack-gap="0.25rem">
 				<h3 class="h4 fv-700">{meta.label}</h3>
-				<p>{meta.prompt}</p>
+				<p class="readable">{meta.prompt}</p>
 			</div>
 
-			<div class="bar br-small" role="img" aria-label="{meta.label} response distribution">
+			<div
+				class="bar bg-shade-or-tint-light br-small"
+				role="img"
+				aria-label="{meta.label} response distribution"
+			>
 				{#each LEVELS as level (level)}
 					{@const bucket = buckets.find((item) => item.value === level)}
 					{@const proportion = bucket?.proportion ?? 0}
@@ -39,13 +43,13 @@
 						title="{level} ({meta.scale[level]}): {pct_text} ({format_count(count)})"
 					>
 						{#if proportion >= 0.08}
-							<span class="pct fs-micro fv-700">{pct_text}</span>
+							<span class="pct fs-micro fv-700 br-small">{pct_text}</span>
 						{/if}
 					</div>
 				{/each}
 			</div>
 
-			<div class="scale-legend fs-micro">
+			<div class="scale-legend flex fs-micro">
 				{#each LEVELS as level (level)}
 					{@const bucket = buckets.find((item) => item.value === level)}
 					<span class="legend-item">
@@ -59,23 +63,12 @@
 </ol>
 
 <style>
-	.likert-row {
-		display: grid;
-		gap: 0.65rem;
-	}
-
-	.row-head {
-		display: grid;
-		gap: 0.25rem;
-	}
-
 	.bar {
 		display: flex;
 		width: 100%;
 		min-height: 2.75rem;
 		border: var(--b-xtra-light);
 		overflow: hidden;
-		background: var(--c-fg-05);
 	}
 
 	.seg {
@@ -91,7 +84,6 @@
 
 	.pct {
 		padding: 2px 5px;
-		border-radius: var(--br-small);
 		background: color-mix(in oklab, var(--c-bg) 82%, transparent);
 		color: var(--c-fg);
 		font-variant-numeric: tabular-nums;
@@ -118,9 +110,9 @@
 	}
 
 	.scale-legend {
-		display: flex;
+		--flex-gap: 0.35rem 1rem;
+
 		flex-wrap: wrap;
-		gap: 0.35rem 1rem;
 		font-variant-numeric: tabular-nums;
 	}
 

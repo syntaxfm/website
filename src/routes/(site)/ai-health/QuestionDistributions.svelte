@@ -19,23 +19,23 @@
 		{@const buckets = distributions[spec.key]}
 		{@const max_proportion = Math.max(...buckets.map((item) => item.proportion), 0.01)}
 		{@const highlighted = highlight_share(buckets, spec.highlight_levels)}
-		<article class="question-card br-medium">
+		<article class="question-card graphic-card stack">
 			<header class="card-head">
-				<div>
+				<div class="stack" style:--stack-gap="0.35rem">
 					<h3 class="h4 fv-700">{spec.title}</h3>
 					<p>{spec.question}</p>
 				</div>
-				<strong class="fs-6 fv-700-i headline br-small"
-					>{format_percent(highlighted.proportion)}</strong
-				>
+				<strong class="fs-6 fv-700-i headline br-small">
+					{format_percent(highlighted.proportion)}
+				</strong>
 			</header>
 
 			<div class="bars" role="img" aria-label="{spec.title} distribution by scale level">
 				{#each buckets as bucket, index (bucket.value)}
 					{@const is_highlighted = spec.highlight_levels.includes(bucket.value)}
 					{@const height_pct = (bucket.proportion / max_proportion) * 100}
-					<div class="col">
-						<span class="val fs-micro fv-700">{format_percent(bucket.proportion)}</span>
+					<div class="col text-center">
+						<span class="num fs-micro fv-700">{format_percent(bucket.proportion)}</span>
 						<div class="track">
 							<span
 								class="bar"
@@ -47,7 +47,7 @@
 							></span>
 						</div>
 						<span class="anchor fs-micro">{spec.anchors[index]}</span>
-						<span class="count fs-micro">{format_count(bucket.count)}</span>
+						<span class="num fs-micro">{format_count(bucket.count)}</span>
 					</div>
 				{/each}
 			</div>
@@ -67,12 +67,13 @@
 	}
 
 	.question-card {
-		background: var(--c-bg);
-		border: var(--b-light);
+		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
+		--graphic-card-shadow: none;
+		--stack-gap: 1.25rem;
+
 		padding: var(--pad-medium);
-		display: grid;
-		gap: 1.25rem;
-		align-content: space-between;
+		justify-content: space-between;
 	}
 
 	.card-head {
@@ -80,11 +81,6 @@
 		justify-content: space-between;
 		align-items: flex-start;
 		gap: 1rem;
-
-		> div {
-			display: grid;
-			gap: 0.35rem;
-		}
 	}
 
 	.headline {
@@ -106,11 +102,9 @@
 		display: grid;
 		gap: 0.3rem;
 		justify-items: center;
-		text-align: center;
 	}
 
-	.val,
-	.count {
+	.num {
 		font-variant-numeric: tabular-nums;
 	}
 

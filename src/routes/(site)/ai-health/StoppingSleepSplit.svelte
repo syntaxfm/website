@@ -12,7 +12,7 @@
 </script>
 
 <div class="split-grid">
-	<article class="stage br-medium">
+	<article class="stage graphic-card stack">
 		<header class="split">
 			<h3 class="h4 fv-700">Overran intended stopping time often or daily</h3>
 			<strong class="fs-7 fv-700-i rate">{format_percent(split.overranShare.proportion)}</strong>
@@ -24,34 +24,34 @@
 			aria-label="{filled_units} out of 100 respondents overran their stopping time often or daily"
 		>
 			{#each UNITS as unit (unit)}
-				<span class="dot" class:filled={unit < filled_units}></span>
+				<span class="dot bg-shade-or-tint" class:filled={unit < filled_units}></span>
 			{/each}
 		</div>
 
-		<p class="meta">
-			<span>
+		<div class="meta flex fs-caption">
+			<span class="flex" style:--flex-gap="0.4rem">
 				<span class="swatch filled" aria-hidden="true"></span>
 				Often or daily: {format_count(split.overranShare.count)}
 			</span>
-			<span>
-				<span class="swatch" aria-hidden="true"></span>
+			<span class="flex" style:--flex-gap="0.4rem">
+				<span class="swatch bg-shade-or-tint" aria-hidden="true"></span>
 				Less often: {format_count(split.overranShare.total - split.overranShare.count)}
 			</span>
-		</p>
+		</div>
 	</article>
 
-	<article class="stage br-medium">
+	<article class="stage graphic-card stack">
 		<header class="split">
 			<h3 class="h4 fv-700">Moderate or greater sleep change by stopping habit</h3>
 		</header>
 
-		<div class="compare-bars">
-			<div class="compare-row">
+		<div class="stack" style:--stack-gap="1.25rem">
+			<div class="stack" style:--stack-gap="0.45rem">
 				<div class="split">
 					<span class="fv-700">Overran often or daily</span>
 					<span class="fs-caption rate">n = {format_count(split.overran.count)}</span>
 				</div>
-				<div class="track br-small">
+				<div class="track bg-shade-or-tint-light br-small">
 					<span class="fill high br-small" style:width="{split.overran.sleepChangeRate * 100}%"
 					></span>
 					<strong class="fs-5 fv-700-i rate">{format_percent(split.overran.sleepChangeRate)}</strong
@@ -59,12 +59,12 @@
 				</div>
 			</div>
 
-			<div class="compare-row">
+			<div class="stack" style:--stack-gap="0.45rem">
 				<div class="split">
 					<span class="fv-700">Rarely or never overran</span>
 					<span class="fs-caption rate">n = {format_count(split.rarely.count)}</span>
 				</div>
-				<div class="track br-small">
+				<div class="track bg-shade-or-tint-light br-small">
 					<span class="fill low br-small" style:width="{split.rarely.sleepChangeRate * 100}%"
 					></span>
 					<strong class="fs-5 fv-700-i rate">{format_percent(split.rarely.sleepChangeRate)}</strong>
@@ -72,7 +72,7 @@
 			</div>
 		</div>
 
-		<p>
+		<p class="readable">
 			Mid-scale stopping answers sit in neither group, so the two rates are not complements.
 			Descriptive cohort difference, not a causal effect.
 		</p>
@@ -91,12 +91,13 @@
 	}
 
 	.stage {
-		background: var(--c-bg);
-		border: var(--b-light);
+		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
+		--graphic-card-shadow: none;
+		--stack-gap: 1.25rem;
+
 		padding: var(--pad-medium);
-		display: grid;
-		gap: 1.25rem;
-		align-content: space-between;
+		justify-content: space-between;
 	}
 
 	.unit-grid {
@@ -112,7 +113,6 @@
 	.dot {
 		aspect-ratio: 1;
 		border-radius: 2px;
-		background: var(--c-fg-1);
 
 		&.filled {
 			background: var(--c-chart-2);
@@ -120,15 +120,14 @@
 	}
 
 	.meta {
-		display: flex;
+		--flex-gap: 0.5rem 1.25rem;
+
 		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
+		align-items: center;
 		font-variant-numeric: tabular-nums;
 
 		> span {
-			display: inline-flex;
 			align-items: center;
-			gap: 0.4rem;
 		}
 	}
 
@@ -136,7 +135,6 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 2px;
-		background: var(--c-fg-1);
 		display: inline-block;
 
 		&.filled {
@@ -144,22 +142,11 @@
 		}
 	}
 
-	.compare-bars {
-		display: grid;
-		gap: 1.25rem;
-	}
-
-	.compare-row {
-		display: grid;
-		gap: 0.45rem;
-	}
-
 	.track {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		height: 2.5rem;
-		background: var(--c-fg-05);
 		padding-inline-end: 0.75rem;
 	}
 

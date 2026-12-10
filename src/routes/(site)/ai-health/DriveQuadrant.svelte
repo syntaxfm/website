@@ -36,27 +36,28 @@
 </script>
 
 <figure
-	class="quadrant"
+	class="stack"
+	style:--stack-gap="1rem"
 	aria-label="Enjoyment and cost by whether prompting is driven by the respondent or by outside pressure"
 >
 	<div class="frame">
-		<span class="axis-y">High outside pressure &uarr;</span>
+		<span class="axis-y fs-micro">High outside pressure &uarr;</span>
 		<div class="grid-2x2">
 			{#each ordered as cell (cell.id)}
 				{@const is_peak = cell.meanEnjoyment === peak_enjoyment}
 				{@const is_above_mid = (cell.meanEnjoyment ?? 0) > 3}
-				<article class="cell" class:peak={is_peak}>
+				<article class="cell graphic-card stack" class:peak={is_peak}>
 					<header class="split">
 						<h3 class="h4 fv-700">{cell.label}</h3>
-						<span class="fs-micro sample">n = {format_count(cell.count)}</span>
+						<span class="fs-micro num">n = {format_count(cell.count)}</span>
 					</header>
 
-					<p class="score">
-						<strong class="fs-7 fv-700-i">{cell.meanEnjoyment?.toFixed(2) ?? '-'}</strong>
+					<div class="score flex">
+						<strong class="fs-7 fv-700-i num">{cell.meanEnjoyment?.toFixed(2) ?? '-'}</strong>
 						<span class="fs-micro">mean enjoyment (1–5)</span>
-					</p>
+					</div>
 
-					<div class="meter br-small" aria-hidden="true">
+					<div class="meter bg-shade-or-tint br-small" aria-hidden="true">
 						<span
 							class="fill"
 							class:positive={is_above_mid}
@@ -64,18 +65,18 @@
 						></span>
 					</div>
 
-					<dl class="stats">
+					<dl class="stats stack">
 						<div class="split">
 							<dt>More enjoyment</dt>
-							<dd class="fv-700">{format_percent(cell.increasedEnjoymentRate)}</dd>
+							<dd class="fv-700 num">{format_percent(cell.increasedEnjoymentRate)}</dd>
 						</div>
 						<div class="split">
 							<dt>Sleep change</dt>
-							<dd class="fv-700">{format_percent(cell.sleepChangeRate)}</dd>
+							<dd class="fv-700 num">{format_percent(cell.sleepChangeRate)}</dd>
 						</div>
 						<div class="split">
 							<dt>Skills diminishing</dt>
-							<dd class="fv-700">{format_percent(cell.skillDiminishingRate)}</dd>
+							<dd class="fv-700 num">{format_percent(cell.skillDiminishingRate)}</dd>
 						</div>
 					</dl>
 				</article>
@@ -90,12 +91,6 @@
 </figure>
 
 <style>
-	.quadrant {
-		margin: 0;
-		display: grid;
-		gap: 1rem;
-	}
-
 	.frame {
 		display: grid;
 		grid-template-columns: auto 1fr;
@@ -110,7 +105,6 @@
 	.axis-y {
 		writing-mode: vertical-rl;
 		transform: rotate(180deg);
-		font-size: var(--fs-1);
 		text-align: center;
 
 		@media (--below-med) {
@@ -141,33 +135,29 @@
 	}
 
 	.cell {
-		background: var(--c-bg);
-		border: var(--b-light);
-		border-radius: var(--br-medium);
+		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
+		--graphic-card-shadow: none;
+		--stack-gap: 0.75rem;
+
 		padding: var(--pad-medium);
-		display: grid;
-		gap: 0.75rem;
 
 		&.peak {
-			border-color: var(--c-primary);
-			box-shadow: var(--s-graphic);
+			--graphic-card-border: solid 2px var(--c-primary);
+			--graphic-card-shadow: var(--s-graphic);
 		}
 	}
 
-	.sample {
-		font-variant-numeric: tabular-nums;
+	.score {
+		align-items: baseline;
 	}
 
-	.score {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
+	.num {
 		font-variant-numeric: tabular-nums;
 	}
 
 	.meter {
 		height: 10px;
-		background: var(--c-fg-1);
 		overflow: hidden;
 	}
 
@@ -182,15 +172,9 @@
 	}
 
 	.stats {
-		margin: 0;
-		display: grid;
-		gap: 0.35rem;
+		--stack-gap: 0.35rem;
+
 		border-top: solid 1px var(--c-fg-1);
 		padding-top: 0.65rem;
-
-		dd {
-			margin: 0;
-			font-variant-numeric: tabular-nums;
-		}
 	}
 </style>

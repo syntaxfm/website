@@ -1,4 +1,4 @@
-<figure class="three-r">
+<figure class="stack" style:--stack-gap="0.75rem">
 	<svg
 		viewBox="0 0 880 250"
 		role="img"
@@ -70,16 +70,9 @@
 </figure>
 
 <style>
-	.three-r {
-		margin: 0;
-		display: grid;
-		gap: 0.75rem;
-	}
-
 	svg {
 		width: 100%;
 		height: auto;
-		display: block;
 	}
 
 	.box {

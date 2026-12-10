@@ -47,11 +47,11 @@
 	}
 </script>
 
-<div class="explorer">
-	<div class="top-row">
-		<article class="panel br-medium">
+<div class="stack" style:--stack-gap="1.5rem">
+	<div class="two-col">
+		<article class="panel graphic-card stack">
 			<h3 class="h4 fv-700">Strongest associations</h3>
-			<ol class="no-list assoc-list">
+			<ol class="no-list stack" style:--stack-gap="0.65rem">
 				{#each associations as item (`${item.first}-${item.second}`)}
 					{@const is_active =
 						(selected_x === item.first && selected_y === item.second) ||
@@ -59,12 +59,12 @@
 					<li>
 						<button
 							type="button"
-							class="assoc-btn br-small"
+							class="assoc-btn bg-shade-or-tint-light br-small"
 							class:active={is_active}
 							onclick={() => select_pair(item.first, item.second)}
 						>
 							<span class="rho fs-caption fv-700 br-small">ρ {item.coefficient.toFixed(2)}</span>
-							<span class="copy">
+							<span class="stack" style:--stack-gap="0.25rem">
 								<strong class="fv-700">
 									{SURVEY_QUESTIONS[item.first].label} &times; {SURVEY_QUESTIONS[item.second].label}
 								</strong>
@@ -74,92 +74,96 @@
 					</li>
 				{/each}
 			</ol>
-			<p>Spearman rank correlation. Association does not establish cause.</p>
+			<p class="readable">Spearman rank correlation. Association does not establish cause.</p>
 		</article>
 
-		<article class="panel br-medium">
+		<article class="panel graphic-card stack">
 			<h3 class="h4 fv-700">Average response profile (1–5)</h3>
-			<dl class="profile-list">
+			<dl class="stack" style:--stack-gap="0.85rem">
 				{#each SURVEY_QUESTION_KEYS as key (key)}
 					{@const meta = SURVEY_QUESTIONS[key]}
 					{@const avg = averages[key]}
 					{@const pct = ((avg - 1) / 4) * 100}
-					<div class="profile-row">
+					<div class="profile-row stack" style:--stack-gap="0.35rem">
 						<dt class="split">
 							<strong class="fv-700">{meta.label}</strong>
 							<span class="fs-micro">{meta.scale[1]} &rarr; {meta.scale[5]}</span>
 						</dt>
 						<dd>
-							<div class="profile-track br-small" aria-hidden="true">
+							<div class="profile-track bg-shade-or-tint br-small" aria-hidden="true">
 								<span class="profile-fill br-small" style:width="{pct}%"></span>
 								<span class="profile-dot" style:left="{pct}%"></span>
 							</div>
-							<strong class="fv-700 avg">{avg.toFixed(2)}</strong>
+							<strong class="fv-700 num">{avg.toFixed(2)}</strong>
 						</dd>
 					</div>
 				{/each}
 			</dl>
-			<p>Descriptive means only; the underlying questions remain ordinal.</p>
+			<p class="readable">Descriptive means only; the underlying questions remain ordinal.</p>
 		</article>
 	</div>
 
-	<div class="matrix-row">
-		<article class="panel br-medium">
+	<div class="two-col">
+		<article class="panel graphic-card stack">
 			<h3 class="h4 fv-700">Spearman correlation map</h3>
-			<div class="table-container">
-				<table class="heatmap" aria-label="Spearman correlation matrix for survey variables">
-					<thead>
-						<tr>
-							<th></th>
-							{#each SURVEY_QUESTION_KEYS as col (col)}
-								<th class="fs-micro">{SURVEY_QUESTIONS[col].short_label}</th>
-							{/each}
-						</tr>
-					</thead>
-					<tbody>
-						{#each SURVEY_QUESTION_KEYS as row (row)}
-							<tr>
-								<th class="fs-micro row-lbl">{SURVEY_QUESTIONS[row].short_label}</th>
-								{#each SURVEY_QUESTION_KEYS as col (col)}
-									{@const cell = correlations[row][col]}
-									{@const rho = cell.coefficient}
-									{@const is_diag = row === col}
-									{@const is_selected =
-										(selected_x === row && selected_y === col) ||
-										(selected_x === col && selected_y === row)}
-									<td>
-										{#if is_diag}
-											<span class="diag fs-micro br-small">1.00</span>
-										{:else}
-											<button
-												type="button"
-												class="heat-cell fs-micro br-small"
-												class:pos={(rho ?? 0) >= 0}
-												class:neg={(rho ?? 0) < 0}
-												class:selected={is_selected}
-												style:--strength={heat_strength(rho)}
-												onclick={() => select_pair(row, col)}
-												aria-pressed={is_selected}
-											>
-												{rho !== null ? rho.toFixed(2) : '-'}
-											</button>
-										{/if}
-									</td>
-								{/each}
-							</tr>
+			<div class="heatmap-scroll">
+				<div
+					class="heatmap"
+					role="grid"
+					aria-label="Spearman correlation matrix for survey variables"
+				>
+					<div class="heatmap-row" role="row">
+						<span role="columnheader"></span>
+						{#each SURVEY_QUESTION_KEYS as col (col)}
+							<span class="fs-micro fv-600 text-center" role="columnheader">
+								{SURVEY_QUESTIONS[col].short_label}
+							</span>
 						{/each}
-					</tbody>
-				</table>
+					</div>
+					{#each SURVEY_QUESTION_KEYS as row (row)}
+						<div class="heatmap-row" role="row">
+							<span class="fs-micro fv-600 text-right row-lbl" role="rowheader">
+								{SURVEY_QUESTIONS[row].short_label}
+							</span>
+							{#each SURVEY_QUESTION_KEYS as col (col)}
+								{@const cell = correlations[row][col]}
+								{@const rho = cell.coefficient}
+								{@const is_diag = row === col}
+								{@const is_selected =
+									(selected_x === row && selected_y === col) ||
+									(selected_x === col && selected_y === row)}
+								<div role="gridcell">
+									{#if is_diag}
+										<span class="diag fs-micro bg-shade-or-tint-light br-small num">1.00</span>
+									{:else}
+										<button
+											type="button"
+											class="heat-cell fs-micro br-small num"
+											class:pos={(rho ?? 0) >= 0}
+											class:neg={(rho ?? 0) < 0}
+											class:selected={is_selected}
+											style:--strength={heat_strength(rho)}
+											onclick={() => select_pair(row, col)}
+											aria-pressed={is_selected}
+										>
+											{rho !== null ? rho.toFixed(2) : '-'}
+										</button>
+									{/if}
+								</div>
+							{/each}
+						</div>
+					{/each}
+				</div>
 			</div>
 		</article>
 
-		<article class="panel br-medium">
+		<article class="panel graphic-card stack">
 			<header class="split">
 				<h3 class="h4 fv-700">
 					{SURVEY_QUESTIONS[selected_x].short_label} &times; {SURVEY_QUESTIONS[selected_y]
 						.short_label}
 				</h3>
-				<strong class="fs-4 fv-700-i rho-pill br-small">
+				<strong class="fs-4 fv-700-i rho-pill br-small num">
 					ρ {active_rho !== null ? active_rho.toFixed(2) : '-'}
 				</strong>
 			</header>
@@ -207,19 +211,13 @@
 				</text>
 			</svg>
 
-			<p>Circle size shows response count per combination.</p>
+			<p class="readable">Circle size shows response count per combination.</p>
 		</article>
 	</div>
 </div>
 
 <style>
-	.explorer {
-		display: grid;
-		gap: 1.5rem;
-	}
-
-	.top-row,
-	.matrix-row {
+	.two-col {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.5rem;
@@ -230,17 +228,12 @@
 	}
 
 	.panel {
-		background: var(--c-bg);
-		border: var(--b-light);
-		padding: var(--pad-medium);
-		display: grid;
-		gap: 1rem;
-		align-content: start;
-	}
+		--graphic-card-border: var(--b-light);
+		--graphic-card-radius: var(--br-medium);
+		--graphic-card-shadow: none;
+		--stack-gap: 1rem;
 
-	.assoc-list {
-		display: grid;
-		gap: 0.65rem;
+		padding: var(--pad-medium);
 	}
 
 	.assoc-btn {
@@ -250,7 +243,6 @@
 		gap: 0.75rem;
 		align-items: start;
 		text-align: left;
-		background: var(--c-fg-05);
 		color: var(--c-fg);
 		border: solid 2px transparent;
 		padding: 0.65rem 0.75rem;
@@ -273,27 +265,12 @@
 		white-space: nowrap;
 	}
 
-	.copy {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	.profile-list {
-		margin: 0;
-		display: grid;
-		gap: 0.85rem;
-	}
-
 	.profile-row {
-		display: grid;
-		gap: 0.35rem;
-
 		dt {
 			flex-wrap: wrap;
 		}
 
 		dd {
-			margin: 0;
 			display: grid;
 			grid-template-columns: 1fr auto;
 			align-items: center;
@@ -304,7 +281,6 @@
 	.profile-track {
 		position: relative;
 		height: 10px;
-		background: var(--c-fg-1);
 	}
 
 	.profile-fill {
@@ -324,39 +300,36 @@
 		transform: translate(-50%, -50%);
 	}
 
-	.avg {
+	.num {
 		font-variant-numeric: tabular-nums;
 	}
 
+	.heatmap-scroll {
+		overflow-x: auto;
+	}
+
 	.heatmap {
-		width: 100%;
-		border-collapse: separate;
-		border-spacing: 4px;
+		display: grid;
+		gap: 4px;
+		min-width: 390px;
+	}
 
-		th {
-			font-variation-settings: var(--fv-600);
-			padding: 4px;
-			text-align: center;
-		}
+	.heatmap-row {
+		display: grid;
+		grid-template-columns: 74px repeat(6, minmax(0, 1fr));
+		gap: 4px;
+		align-items: center;
+	}
 
-		.row-lbl {
-			text-align: right;
-			padding-inline-end: 8px;
-		}
-
-		td {
-			padding: 0;
-			text-align: center;
-		}
+	.row-lbl {
+		padding-inline-end: 6px;
 	}
 
 	.diag {
 		display: grid;
 		place-items: center;
 		height: 2.4rem;
-		background: var(--c-fg-05);
 		color: var(--c-fg-5);
-		font-variant-numeric: tabular-nums;
 	}
 
 	.heat-cell {
@@ -368,7 +341,6 @@
 		padding: 0 4px;
 		border: solid 2px transparent;
 		color: var(--c-fg);
-		font-variant-numeric: tabular-nums;
 
 		&.pos {
 			background: color-mix(in oklab, var(--c-chart-1) calc(var(--strength) * 75%), var(--c-bg));
@@ -392,13 +364,11 @@
 		background: var(--c-primary);
 		color: var(--c-black);
 		padding: 0.15rem 0.55rem;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.bubble-svg {
 		width: 100%;
 		height: auto;
-		display: block;
 	}
 
 	.cell-bg {
