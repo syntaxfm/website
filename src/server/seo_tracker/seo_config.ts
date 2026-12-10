@@ -75,6 +75,11 @@ export const TRACKED_SEARCH_GROUPS = [
 			'syntax podcast', // 320, 43
 			'coding podcast' // 140, 4
 		]
+	},
+	{
+		label: 'Security and cryptography',
+		// Added 2026-12-10 for CJ's encryption explainer (Fxb0Xq4wSyw); demand fills on next snapshot
+		searches: ['encryption explained', 'ai breaking encryption', 'post quantum cryptography']
 	}
 ] as const satisfies readonly { label: string; searches: readonly string[] }[];
 
