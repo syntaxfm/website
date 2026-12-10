@@ -13,7 +13,7 @@ export const CURRENT_YEAR = new Date().getFullYear();
 export const PRODUCTION_HOST = 'syntax.fm';
 
 export const SITE_DESCRIPTION =
-	'Syntax is the web development podcast with Wes Bos, Scott Tolinski and CJ Reynolds: JavaScript, CSS, TypeScript, frameworks, AI and servers, twice a week.';
+	'Syntax is the web dev and AI engineering podcast with Wes Bos, Scott Tolinski, and CJ Reynolds: JavaScript, TypeScript, CSS, coding agents, and tooling.';
 
 // The podcast's RSS feed, hosted by Megaphone
 export const PODCAST_FEED_URL = 'https://feed.syntax.fm';

@@ -21,7 +21,7 @@ function render_page(markdown: string) {
 		},
 		meta: {
 			title,
-			description: `${title}: for syntax.fm, the home of the Syntax web development podcast.`
+			description: `${title}: for syntax.fm, the home of the Syntax web development and AI engineering podcast.`
 		}
 	};
 }

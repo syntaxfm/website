@@ -55,7 +55,7 @@ export function topic_description(
 	const latest = latest_title
 		? ` Latest: ${latest_title}${/[.!?]$/.test(latest_title) ? '' : '.'}`
 		: '';
-	return `${what} about ${name} from Syntax, the web development podcast with Wes Bos and Scott Tolinski.${latest}`;
+	return `${what} about ${name} from Syntax, the web development and AI engineering podcast with Wes Bos, Scott Tolinski, and CJ Reynolds.${latest}`;
 }
 
 export function guest_description(
@@ -63,7 +63,8 @@ export function guest_description(
 	episode_titles: readonly string[]
 ): string {
 	const who = guest.of ? `${guest.name} (${guest.of})` : guest.name;
-	if (episode_titles.length === 0) return `${who} on Syntax, the web development podcast.`;
+	if (episode_titles.length === 0)
+		return `${who} on Syntax, the web development and AI engineering podcast.`;
 	const count = count_label(episode_titles.length, 'episode', 'episodes');
-	return `${who} on Syntax, the web development podcast: ${count}, including "${episode_titles[0]}".`;
+	return `${who} on Syntax, the web development and AI engineering podcast: ${count}, including "${episode_titles[0]}".`;
 }

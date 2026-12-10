@@ -28,7 +28,7 @@ describe('pick_key_moments', () => {
 describe('topic_description', () => {
 	it('counts episodes and videos and names the latest', () => {
 		expect(topic_description('CSS', { episodes: 78, videos: 1 }, 'Grid')).toBe(
-			'78 episodes and 1 video about CSS from Syntax, the web development podcast with Wes Bos and Scott Tolinski. Latest: Grid.'
+			'78 episodes and 1 video about CSS from Syntax, the web development and AI engineering podcast with Wes Bos, Scott Tolinski, and CJ Reynolds. Latest: Grid.'
 		);
 	});
 });
@@ -36,10 +36,10 @@ describe('topic_description', () => {
 describe('guest_description', () => {
 	it('names the guest, where they work and an episode', () => {
 		expect(guest_description({ name: 'Ada', of: 'Supabase' }, ['Postgres', 'Auth'])).toBe(
-			'Ada (Supabase) on Syntax, the web development podcast: 2 episodes, including "Postgres".'
+			'Ada (Supabase) on Syntax, the web development and AI engineering podcast: 2 episodes, including "Postgres".'
 		);
 		expect(guest_description({ name: 'Ada', of: '' }, [])).toBe(
-			'Ada on Syntax, the web development podcast.'
+			'Ada on Syntax, the web development and AI engineering podcast.'
 		);
 	});
 });

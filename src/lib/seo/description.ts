@@ -56,6 +56,6 @@ export function episode_summary(episode: {
 	return (
 		episode.ai_description?.trim() ||
 		notes_summary(episode.show_notes) ||
-		`${episode.title}: episode ${episode.number} of Syntax, the web development podcast with Wes Bos and Scott Tolinski.`
+		`${episode.title}: episode ${episode.number} of Syntax, the web development and AI engineering podcast with Wes Bos, Scott Tolinski, and CJ Reynolds.`
 	);
 }

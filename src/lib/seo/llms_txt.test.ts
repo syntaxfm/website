@@ -34,7 +34,11 @@ describe('llms_txt', () => {
 		expect(text).toContain('- [#949: Potluck](https://syntax.fm/show/949/potluck)\n');
 	});
 
-	it('links topic pages', () => {
-		expect(llms_txt(input)).toContain('- [CSS](https://syntax.fm/tags/css): 120 items');
+	it('links topic pages and the AI health survey', () => {
+		const text = llms_txt(input);
+		expect(text).toContain('- [CSS](https://syntax.fm/tags/css): 120 items');
+		expect(text).toContain(
+			'- [AI Coding & Mental Health Survey](https://syntax.fm/ai-health): interactive analysis of 3,593 developer survey responses'
+		);
 	});
 });

@@ -5,7 +5,7 @@
 	import { PODCAST_FEED_URL, SITE_DESCRIPTION } from '$const';
 	import { clip_description } from '#lib/seo/description.ts';
 
-	const DEFAULT_TITLE = 'Syntax - Web Development Podcast';
+	const DEFAULT_TITLE = 'Syntax - Web Development, Coding & AI Engineering Podcast';
 
 	let error_title = $derived(page.status === 404 ? 'Page not found' : 'Something went wrong');
 

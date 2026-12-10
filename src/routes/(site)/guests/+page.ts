@@ -4,6 +4,6 @@ export const load: PageLoad = () => ({
 	meta: {
 		title: 'Guests',
 		description:
-			'Every guest on Syntax, the web development podcast: the people behind the frameworks and tools you use, and the episodes they were on.'
+			'Every guest on Syntax, the web development and AI engineering podcast: the people behind the frameworks and tools you use, and their episodes.'
 	}
 });

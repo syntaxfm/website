@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		meta: {
 			title: `Syntax Episodes and Videos${page > 1 ? ` - Page ${page}` : ''}`,
 			description:
-				'Every Syntax podcast episode and video, newest first: JavaScript, TypeScript, CSS, frameworks, AI tools and more with Wes Bos, Scott Tolinski and CJ Reynolds.',
+				'Every Syntax podcast episode and video, newest first: JavaScript, TypeScript, CSS, frameworks, AI engineering, coding agents, and more with Wes Bos, Scott Tolinski, and CJ Reynolds.',
 			canonical: `${url.origin}${url.pathname}${page > 1 ? `?page=${page}` : ''}`,
 			noindex: is_filtered_view(url.searchParams)
 		}

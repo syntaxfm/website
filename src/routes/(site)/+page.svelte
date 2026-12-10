@@ -24,7 +24,7 @@
 	>
 </svelte:head>
 
-<h1 class="visually-hidden">Syntax: the web development podcast</h1>
+<h1 class="visually-hidden">Syntax: Web Development, Coding &amp; AI Engineering Podcast</h1>
 
 <HomeHero video={data.hero_video} show={data.hero_show} debug={data.debug_live_stream} />
 
