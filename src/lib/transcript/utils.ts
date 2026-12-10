@@ -189,6 +189,10 @@ export const GUEST = 'Guest';
 // were Wes and Scott's.
 const DEFAULT_HOSTS = ['Wes Bos', 'Scott Tolinski'];
 
+function is_cj_name(name: string): boolean {
+	return /^cj(?:\s+reynolds)?$/i.test(name.trim());
+}
+
 // Who can be speaking on an episode, for detectSpeakerNames
 export function people_on_show(host_names: string[], guest_names: string[]): string[] {
 	return [...(host_names.length > 0 ? host_names : DEFAULT_HOSTS), ...guest_names];
@@ -206,6 +210,8 @@ export function detectSpeakerNames(
 	// Wes often says "I'm (a developer) from Canada"
 	// The announcer, "Growler", is always first, therefor Speaker 0
 	// Any other speakers are guests and can be Labeled from the show notes
+	const cj_name = people_on_show.find(is_cj_name);
+	const cj_label = cj_name ?? 'CJ';
 	const sayings: [string | RegExp, string][] = [
 		// Scott
 		['purple cheese before meeting', 'Scott Tolinski'],
@@ -223,6 +229,9 @@ export function detectSpeakerNames(
 		['eats food', 'Wes Bos'],
 		[/^(I'm\s+)?(a\s+)?(developer\s+)?from\s+Canada$/i, 'Wes Bos'],
 		['Mr. Scott Tolinski', 'Wes Bos'],
+		// CJ
+		['My name is CJ', cj_label],
+		['CJ Reynolds', cj_label],
 		// Growler
 		['Open wide dev', 'Announcer'],
 		['to use human language', 'Announcer'],
@@ -265,14 +274,27 @@ export function detectSpeakerNames(
 		taken_names.add(name);
 	}
 	// With one person on the show left unnamed and one voice left unrecognized, that voice is them.
+	// On host-only episodes with CJ (no guests), diarization sometimes splits a stray voice cluster
+	// (e.g. a 1-line reconnect); once the other hosts (Wes/Scott) are named, label the rest as CJ.
 	// Anything less certain stays "Guest" rather than risk naming the wrong person.
+	const unique_people = [...new Set(people_on_show)];
 	const named = new Set(speakers.values());
-	const unnamed_people = [...new Set(people_on_show)].filter((name) => !named.has(name));
+	const unnamed_people = unique_people.filter((name) => !named.has(name));
 	const unrecognized = [...speakerNumbers].filter((speaker) => !speakers.get(speaker));
 	const lone_person =
 		unnamed_people.length === 1 && unrecognized.length === 1 ? unnamed_people[0] : null;
+	const other_people = unique_people.filter(
+		(name) => name !== 'Wes Bos' && name !== 'Scott Tolinski'
+	);
+	const fallback_cj =
+		cj_name &&
+		other_people.length === 1 &&
+		other_people[0] === cj_name &&
+		unnamed_people.every((name) => name === cj_name)
+			? cj_name
+			: null;
 	for (const speaker of unrecognized) {
-		speakers.set(speaker, lone_person ?? GUEST);
+		speakers.set(speaker, lone_person ?? fallback_cj ?? GUEST);
 	}
 
 	return speakers;

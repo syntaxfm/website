@@ -158,6 +158,57 @@ describe('detectSpeakerNames', () => {
 		expect(people_on_show(['CJ', 'Wes Bos'], [])).toEqual(['CJ', 'Wes Bos']);
 	});
 
+	it('labels non-Wes/Scott voices as CJ when CJ is the other host even with extra speaker clusters', () => {
+		const scott_and_cj = detectSpeakerNames(
+			[
+				HOSTS[1],
+				{ speakerId: 0, transcript: 'Doing good.' },
+				{ speakerId: 2, transcript: 'Am I back?' }
+			],
+			['Scott Tolinski', 'CJ']
+		);
+		expect(scott_and_cj.get(1)).toBe('Scott Tolinski');
+		expect(scott_and_cj.get(0)).toBe('CJ');
+		expect(scott_and_cj.get(2)).toBe('CJ');
+
+		const three_hosts = detectSpeakerNames(
+			[
+				...HOSTS,
+				{ speakerId: 2, transcript: 'Let us talk about Rust.' },
+				{ speakerId: 3, transcript: 'Yep.' }
+			],
+			['Wes Bos', 'Scott Tolinski', 'CJ']
+		);
+		expect(three_hosts.get(2)).toBe('CJ');
+		expect(three_hosts.get(3)).toBe('CJ');
+	});
+
+	it('names CJ from his own intro so a guest on the same episode is named too', () => {
+		const names = detectSpeakerNames(
+			[
+				HOSTS[1],
+				{ speakerId: 0, transcript: 'Hey everyone, my name is CJ.' },
+				{ speakerId: 2, transcript: 'Thanks for having me.' }
+			],
+			['Scott Tolinski', 'CJ', 'Kyle Daigle']
+		);
+		expect(names.get(1)).toBe('Scott Tolinski');
+		expect(names.get(0)).toBe('CJ');
+		expect(names.get(2)).toBe('Kyle Daigle');
+	});
+
+	it('does not mislabel an unrecognized Wes or Scott as CJ', () => {
+		const names = detectSpeakerNames(
+			[
+				{ speakerId: 0, transcript: 'Welcome back.' },
+				{ speakerId: 1, transcript: 'Hey.' }
+			],
+			['Scott Tolinski', 'CJ']
+		);
+		expect(names.get(0)).toBe('Guest');
+		expect(names.get(1)).toBe('Guest');
+	});
+
 	it('says "Guest" when it can’t tell which voice is the guest', () => {
 		const two_voices = detectSpeakerNames(
 			[...HOSTS, { speakerId: 2, transcript: 'Hi.' }, { speakerId: 3, transcript: 'Hello.' }],
