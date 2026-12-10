@@ -8,9 +8,12 @@
 	import StatTiles from './StatTiles.svelte';
 
 	// Who came from search and from AI assistants (Plausible), under the rankings meant to bring
-	// them: search on the left with the broken links people hit, AI on the right
+	// them: search on the left, AI on the right, broken links collapsed underneath
+
+	const PREVIEW_ROWS = 5;
 
 	let { visits }: { visits: SiteVisits } = $props();
+	let open_lists = $state<Record<string, boolean>>({});
 
 	let range = $derived(
 		visits.recent_range.map((day) => format(parseISO(day), 'MMM d')).join(' – ')
@@ -26,12 +29,17 @@
 	);
 </script>
 
-{#snippet visit_list(title: string, rows: BarRow[] | null)}
+{#snippet visit_list(key: string, title: string, rows: BarRow[] | null)}
 	{#if rows}
 		<section class="visits-list">
 			<h3>{title}</h3>
 			{#if rows.length > 0}
-				<BarList {rows} />
+				<BarList rows={open_lists[key] ? rows : rows.slice(0, PREVIEW_ROWS)} />
+				{#if rows.length > PREVIEW_ROWS && !open_lists[key]}
+					<button type="button" onclick={() => (open_lists[key] = true)}>
+						Show all {rows.length}
+					</button>
+				{/if}
 			{:else}
 				<p class="admin-cell-muted">None</p>
 			{/if}
@@ -49,39 +57,49 @@
 		<div class="stack">
 			<StatTiles tiles={[tiles[0]]} trend_unit="weeks" />
 			{@render visit_list(
+				'search_pages',
 				'Landing pages',
 				visits.search_pages && page_visit_rows(visits.search_pages)
 			)}
-			{#if visits.missing_pages}
-				<section class="visits-list">
-					<h3>Broken links people hit</h3>
-					<AdminTable is_empty={visits.missing_pages.length === 0}>
-						{#snippet head()}
-							<th>Address</th>
-							<th class="admin-cell-number">Hits</th>
-							<th>Came from</th>
-						{/snippet}
-						{#each visits.missing_pages as missing (missing.page)}
-							<tr>
-								<td class="admin-cell-title">{missing.page}</td>
-								<td class="admin-cell-number" data-label="Hits">{format_count(missing.hits)}</td>
-								<td>{missing.from.join(', ')}</td>
-							</tr>
-						{/each}
-						{#snippet empty()}
-							<tr><td colspan="3" class="admin-cell-muted">None</td></tr>
-						{/snippet}
-					</AdminTable>
-				</section>
-			{/if}
 		</div>
 
 		<div class="stack">
 			<StatTiles tiles={[tiles[1]]} trend_unit="weeks" />
-			{@render visit_list('Assistants', visits.ai_sources && source_visit_rows(visits.ai_sources))}
-			{@render visit_list('Landing pages', visits.ai_pages && page_visit_rows(visits.ai_pages))}
+			{@render visit_list(
+				'ai_sources',
+				'Assistants',
+				visits.ai_sources && source_visit_rows(visits.ai_sources)
+			)}
+			{@render visit_list(
+				'ai_pages',
+				'Landing pages',
+				visits.ai_pages && page_visit_rows(visits.ai_pages)
+			)}
 		</div>
 	</div>
+
+	{#if visits.missing_pages}
+		<details>
+			<summary>Broken links people hit ({visits.missing_pages.length})</summary>
+			<AdminTable is_empty={visits.missing_pages.length === 0}>
+				{#snippet head()}
+					<th>Address</th>
+					<th class="admin-cell-number">Hits</th>
+					<th>Came from</th>
+				{/snippet}
+				{#each visits.missing_pages as missing (missing.page)}
+					<tr>
+						<td class="admin-cell-title">{missing.page}</td>
+						<td class="admin-cell-number" data-label="Hits">{format_count(missing.hits)}</td>
+						<td>{missing.from.join(', ')}</td>
+					</tr>
+				{/each}
+				{#snippet empty()}
+					<tr><td colspan="3" class="admin-cell-muted">None</td></tr>
+				{/snippet}
+			</AdminTable>
+		</details>
+	{/if}
 
 	{#if visits.errors.length > 0}
 		<p class="admin-feedback" data-tone="negative">
@@ -107,5 +125,16 @@
 
 	.visits-list h3 {
 		font-size: var(--fs-3);
+	}
+
+	.visits-list > button {
+		justify-self: start;
+		padding-inline: var(--pad-small);
+		font-size: var(--fs-2);
+		color: var(--c-fg-6);
+
+		&:hover {
+			color: var(--c-primary);
+		}
 	}
 </style>
