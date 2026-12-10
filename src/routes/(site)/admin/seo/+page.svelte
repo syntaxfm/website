@@ -168,6 +168,40 @@
 
 		<StatTiles tiles={stat_tiles} />
 
+		<details>
+			<summary>How this data is collected</summary>
+			<dl class="admin-source-facts">
+				<dt>Google</dt>
+				<dd>
+					Live US page-1 checks (1–10), plus DataForSEO’s top-100 ranking index, monthly US search
+					volume, and difficulty.
+				</dd>
+				<dt>YouTube rankings</dt>
+				<dd>
+					Live logged-out search via Firecrawl Alexandria, up to ~40 videos deep (North America;
+					country isn’t locked). Counts videos only, not channel or playlist cards, and wobbles a
+					few spots run to run, so trust multi-week trends.
+				</dd>
+				<dt>YouTube search terms</dt>
+				<dd>
+					First-party YouTube Analytics for the last 28 days (free): top 25 channel terms, plus top
+					10 terms for the 10 most search-driven videos among your 25 most-watched.
+				</dd>
+				<dt>Spotify</dt>
+				<dd>
+					Live logged-out US search pages scraped via Firecrawl (top 10 shows, top 30 episodes),
+					with one automatic retry for slow pages.
+				</dd>
+				<dt>Site visits</dt>
+				<dd>First-party Plausible analytics for syntax.fm.</dd>
+				<dt>Demand &amp; visibility</dt>
+				<dd>
+					Searches/mo and difficulty are US Google numbers used as a proxy across platforms. Niche
+					visibility weights tracked searches by that monthly volume.
+				</dd>
+			</dl>
+		</details>
+
 		{#if errors.length > 0}
 			<p class="admin-feedback" data-tone="negative">
 				{errors.length}
@@ -565,9 +599,6 @@
 
 	.seo-note {
 		grid-column: 1 / -1;
-	}
-
-	.seo-note {
 		font-size: var(--fs-2);
 	}
 </style>
