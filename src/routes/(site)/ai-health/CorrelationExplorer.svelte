@@ -49,9 +49,9 @@
 
 <div class="explorer">
 	<div class="top-row">
-		<article class="panel">
+		<article class="panel br-medium">
 			<h3 class="h4 fv-700">Strongest associations</h3>
-			<ol class="assoc-list">
+			<ol class="no-list assoc-list">
 				{#each associations as item (`${item.first}-${item.second}`)}
 					{@const is_active =
 						(selected_x === item.first && selected_y === item.second) ||
@@ -59,25 +59,25 @@
 					<li>
 						<button
 							type="button"
-							class="assoc-btn"
+							class="assoc-btn br-small"
 							class:active={is_active}
 							onclick={() => select_pair(item.first, item.second)}
 						>
-							<span class="rho fv-700">ρ {item.coefficient.toFixed(2)}</span>
+							<span class="rho fs-caption fv-700 br-small">ρ {item.coefficient.toFixed(2)}</span>
 							<span class="copy">
 								<strong class="fv-700">
 									{SURVEY_QUESTIONS[item.first].label} &times; {SURVEY_QUESTIONS[item.second].label}
 								</strong>
-								<span class="fs-2 desc">{item.text}</span>
+								<span>{item.text}</span>
 							</span>
 						</button>
 					</li>
 				{/each}
 			</ol>
-			<p class="fs-1 note">Spearman rank correlation. Association does not establish cause.</p>
+			<p>Spearman rank correlation. Association does not establish cause.</p>
 		</article>
 
-		<article class="panel">
+		<article class="panel br-medium">
 			<h3 class="h4 fv-700">Average response profile (1–5)</h3>
 			<dl class="profile-list">
 				{#each SURVEY_QUESTION_KEYS as key (key)}
@@ -85,41 +85,41 @@
 					{@const avg = averages[key]}
 					{@const pct = ((avg - 1) / 4) * 100}
 					<div class="profile-row">
-						<dt class="fs-2">
+						<dt class="split">
 							<strong class="fv-700">{meta.label}</strong>
-							<span class="fs-1 ends">{meta.scale[1]} &rarr; {meta.scale[5]}</span>
+							<span class="fs-micro">{meta.scale[1]} &rarr; {meta.scale[5]}</span>
 						</dt>
 						<dd>
-							<div class="profile-track" aria-hidden="true">
-								<span class="profile-fill" style:width="{pct}%"></span>
+							<div class="profile-track br-small" aria-hidden="true">
+								<span class="profile-fill br-small" style:width="{pct}%"></span>
 								<span class="profile-dot" style:left="{pct}%"></span>
 							</div>
-							<strong class="fs-3 fv-700 avg">{avg.toFixed(2)}</strong>
+							<strong class="fv-700 avg">{avg.toFixed(2)}</strong>
 						</dd>
 					</div>
 				{/each}
 			</dl>
-			<p class="fs-1 note">Descriptive means only; the underlying questions remain ordinal.</p>
+			<p>Descriptive means only; the underlying questions remain ordinal.</p>
 		</article>
 	</div>
 
 	<div class="matrix-row">
-		<article class="panel">
+		<article class="panel br-medium">
 			<h3 class="h4 fv-700">Spearman correlation map</h3>
-			<div class="table-wrap">
+			<div class="table-container">
 				<table class="heatmap" aria-label="Spearman correlation matrix for survey variables">
 					<thead>
 						<tr>
 							<th></th>
 							{#each SURVEY_QUESTION_KEYS as col (col)}
-								<th class="fs-1">{SURVEY_QUESTIONS[col].short_label}</th>
+								<th class="fs-micro">{SURVEY_QUESTIONS[col].short_label}</th>
 							{/each}
 						</tr>
 					</thead>
 					<tbody>
 						{#each SURVEY_QUESTION_KEYS as row (row)}
 							<tr>
-								<th class="fs-1 row-lbl">{SURVEY_QUESTIONS[row].short_label}</th>
+								<th class="fs-micro row-lbl">{SURVEY_QUESTIONS[row].short_label}</th>
 								{#each SURVEY_QUESTION_KEYS as col (col)}
 									{@const cell = correlations[row][col]}
 									{@const rho = cell.coefficient}
@@ -129,11 +129,11 @@
 										(selected_x === col && selected_y === row)}
 									<td>
 										{#if is_diag}
-											<span class="diag fs-1">1.00</span>
+											<span class="diag fs-micro br-small">1.00</span>
 										{:else}
 											<button
 												type="button"
-												class="heat-cell fs-1"
+												class="heat-cell fs-micro br-small"
 												class:pos={(rho ?? 0) >= 0}
 												class:neg={(rho ?? 0) < 0}
 												class:selected={is_selected}
@@ -153,13 +153,13 @@
 			</div>
 		</article>
 
-		<article class="panel">
-			<header class="pair-head">
+		<article class="panel br-medium">
+			<header class="split">
 				<h3 class="h4 fv-700">
 					{SURVEY_QUESTIONS[selected_x].short_label} &times; {SURVEY_QUESTIONS[selected_y]
 						.short_label}
 				</h3>
-				<strong class="fs-4 fv-700-i rho-pill">
+				<strong class="fs-4 fv-700-i rho-pill br-small">
 					ρ {active_rho !== null ? active_rho.toFixed(2) : '-'}
 				</strong>
 			</header>
@@ -207,7 +207,7 @@
 				</text>
 			</svg>
 
-			<p class="fs-1 note">Circle size shows response count per combination.</p>
+			<p>Circle size shows response count per combination.</p>
 		</article>
 	</div>
 </div>
@@ -232,7 +232,6 @@
 	.panel {
 		background: var(--c-bg);
 		border: var(--b-light);
-		border-radius: var(--br-medium);
 		padding: var(--pad-medium);
 		display: grid;
 		gap: 1rem;
@@ -240,15 +239,8 @@
 	}
 
 	.assoc-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
 		display: grid;
 		gap: 0.65rem;
-
-		li {
-			list-style: none;
-		}
 	}
 
 	.assoc-btn {
@@ -261,9 +253,7 @@
 		background: var(--c-fg-05);
 		color: var(--c-fg);
 		border: solid 2px transparent;
-		border-radius: var(--br-small);
 		padding: 0.65rem 0.75rem;
-		line-height: 1.4;
 
 		&:hover {
 			background: var(--c-fg-1);
@@ -278,20 +268,14 @@
 	.rho {
 		background: var(--c-primary);
 		color: var(--c-black);
-		font-size: var(--fs-2);
 		padding: 0.15rem 0.45rem;
-		border-radius: var(--br-small);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
 
 	.copy {
 		display: grid;
-		gap: 0.2rem;
-	}
-
-	.desc {
-		color: var(--c-fg-7);
+		gap: 0.25rem;
 	}
 
 	.profile-list {
@@ -305,10 +289,6 @@
 		gap: 0.35rem;
 
 		dt {
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
-			gap: 0.5rem;
 			flex-wrap: wrap;
 		}
 
@@ -321,22 +301,16 @@
 		}
 	}
 
-	.ends {
-		color: var(--c-fg-6);
-	}
-
 	.profile-track {
 		position: relative;
 		height: 10px;
 		background: var(--c-fg-1);
-		border-radius: var(--br-small);
 	}
 
 	.profile-fill {
 		position: absolute;
 		inset: 0 auto 0 0;
 		background: var(--c-chart-1);
-		border-radius: var(--br-small);
 	}
 
 	.profile-dot {
@@ -354,17 +328,12 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.table-wrap {
-		overflow-x: auto;
-	}
-
 	.heatmap {
 		width: 100%;
 		border-collapse: separate;
 		border-spacing: 4px;
 
 		th {
-			color: var(--c-fg-7);
 			font-variation-settings: var(--fv-600);
 			padding: 4px;
 			text-align: center;
@@ -385,7 +354,6 @@
 		display: grid;
 		place-items: center;
 		height: 2.4rem;
-		border-radius: var(--br-small);
 		background: var(--c-fg-05);
 		color: var(--c-fg-5);
 		font-variant-numeric: tabular-nums;
@@ -398,7 +366,6 @@
 		height: 2.4rem;
 		justify-content: center;
 		padding: 0 4px;
-		border-radius: var(--br-small);
 		border: solid 2px transparent;
 		color: var(--c-fg);
 		font-variant-numeric: tabular-nums;
@@ -421,18 +388,10 @@
 		}
 	}
 
-	.pair-head {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.75rem;
-	}
-
 	.rho-pill {
 		background: var(--c-primary);
 		color: var(--c-black);
 		padding: 0.15rem 0.55rem;
-		border-radius: var(--br-small);
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -461,12 +420,7 @@
 
 	.bubble-axis,
 	.bubble-title {
-		fill: var(--c-fg-7);
+		fill: var(--c-fg);
 		font-size: var(--fs-1);
-	}
-
-	.note {
-		margin: 0;
-		color: var(--c-fg-6);
 	}
 </style>

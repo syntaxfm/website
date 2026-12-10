@@ -19,13 +19,15 @@
 		{@const buckets = distributions[spec.key]}
 		{@const max_proportion = Math.max(...buckets.map((item) => item.proportion), 0.01)}
 		{@const highlighted = highlight_share(buckets, spec.highlight_levels)}
-		<article class="question-card">
+		<article class="question-card br-medium">
 			<header class="card-head">
 				<div>
 					<h3 class="h4 fv-700">{spec.title}</h3>
-					<p class="fs-2 prompt">{spec.question}</p>
+					<p>{spec.question}</p>
 				</div>
-				<strong class="fs-6 fv-700-i headline">{format_percent(highlighted.proportion)}</strong>
+				<strong class="fs-6 fv-700-i headline br-small"
+					>{format_percent(highlighted.proportion)}</strong
+				>
 			</header>
 
 			<div class="bars" role="img" aria-label="{spec.title} distribution by scale level">
@@ -33,7 +35,7 @@
 					{@const is_highlighted = spec.highlight_levels.includes(bucket.value)}
 					{@const height_pct = (bucket.proportion / max_proportion) * 100}
 					<div class="col">
-						<span class="val fs-1 fv-700">{format_percent(bucket.proportion)}</span>
+						<span class="val fs-micro fv-700">{format_percent(bucket.proportion)}</span>
 						<div class="track">
 							<span
 								class="bar"
@@ -44,8 +46,8 @@
 								)})"
 							></span>
 						</div>
-						<span class="anchor fs-1">{spec.anchors[index]}</span>
-						<span class="count fs-1">{format_count(bucket.count)}</span>
+						<span class="anchor fs-micro">{spec.anchors[index]}</span>
+						<span class="count fs-micro">{format_count(bucket.count)}</span>
 					</div>
 				{/each}
 			</div>
@@ -67,7 +69,6 @@
 	.question-card {
 		background: var(--c-bg);
 		border: var(--b-light);
-		border-radius: var(--br-medium);
 		padding: var(--pad-medium);
 		display: grid;
 		gap: 1.25rem;
@@ -79,19 +80,17 @@
 		justify-content: space-between;
 		align-items: flex-start;
 		gap: 1rem;
-	}
 
-	.prompt {
-		margin: 0.35rem 0 0;
-		color: var(--c-fg-6);
-		line-height: 1.5;
+		> div {
+			display: grid;
+			gap: 0.35rem;
+		}
 	}
 
 	.headline {
 		background: var(--c-primary);
 		color: var(--c-black);
 		padding: 0.15rem 0.55rem;
-		border-radius: var(--br-small);
 		font-variant-numeric: tabular-nums;
 		flex-shrink: 0;
 	}
@@ -115,12 +114,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.count {
-		color: var(--c-fg-5);
-	}
-
 	.anchor {
-		color: var(--c-fg-7);
 		line-height: 1.25;
 	}
 

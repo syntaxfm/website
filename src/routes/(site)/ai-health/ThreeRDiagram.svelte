@@ -63,7 +63,7 @@
 		<text class="annot dim" x="540" y="206">passive</text>
 		<text class="annot active" x="540" y="24">active, critical</text>
 	</svg>
-	<figcaption class="fs-2">
+	<figcaption class="readable">
 		A result becomes a response only after someone takes responsibility for it. Adapted from
 		Manzotti, <em>npj Artificial Intelligence</em>, 2026.
 	</figcaption>
@@ -138,9 +138,5 @@
 			fill: var(--c-chart-1);
 			font-variation-settings: var(--fv-700);
 		}
-	}
-
-	figcaption {
-		color: var(--c-fg-6);
 	}
 </style>

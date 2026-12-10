@@ -74,11 +74,11 @@
 	<header class="hero">
 		<div class="hero-copy">
 			<h1 class="h1 fv-700-i">The Vibe Health Check</h1>
-			<p class="fs-4 intro">
+			<p class="readable">
 				How prompting habits, creative flow, output pressure, perceived skills, and sleep move
 				together for developers using AI heavily.
 			</p>
-			<div class="hero-actions">
+			<div class="flex">
 				<a
 					class="button button-graphic"
 					href={SURVEY_FORM_URL}
@@ -104,31 +104,31 @@
 
 	<dl class="summary-strip" aria-label="Survey summary">
 		<div>
-			<dt class="fs-1">Responses</dt>
+			<dt class="fs-caption">Responses</dt>
 			<dd class="fs-7 fv-700-i">{format_count(AI_HEALTH_DATA.responseCount)}</dd>
 		</div>
 		<div>
-			<dt class="fs-1">Median concurrent agents</dt>
+			<dt class="fs-caption">Median concurrent agents</dt>
 			<dd class="fs-7 fv-700-i">{AI_HEALTH_DATA.medianAgents}</dd>
 		</div>
 		<div>
-			<dt class="fs-1">Response window</dt>
+			<dt class="fs-caption">Response window</dt>
 			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.responseWindowLabel}</dd>
 		</div>
 		<div>
-			<dt class="fs-1">Dataset</dt>
+			<dt class="fs-caption">Dataset</dt>
 			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.datasetLabel}</dd>
 		</div>
 	</dl>
 
-	<nav class="jump-nav fs-2" aria-label="Survey sections">
-		<a href="#findings">Key findings</a>
-		<a href="#pace">Pace &amp; flow</a>
-		<a href="#questions">All 6 questions</a>
-		<a href="#sleep-agents">Sleep &amp; agents</a>
-		<a href="#correlations">Correlations</a>
-		<a href="#research">Research context</a>
-		<a href="#methodology">Methodology</a>
+	<nav class="jump-nav" aria-label="Survey sections">
+		<a class="a" href="#findings">Key findings</a>
+		<a class="a" href="#pace">Pace &amp; flow</a>
+		<a class="a" href="#questions">All 6 questions</a>
+		<a class="a" href="#sleep-agents">Sleep &amp; agents</a>
+		<a class="a" href="#correlations">Correlations</a>
+		<a class="a" href="#research">Research context</a>
+		<a class="a" href="#methodology">Methodology</a>
 	</nav>
 
 	<section id="findings" class="section">
@@ -139,22 +139,22 @@
 				<article class="insight-card graphic-card">
 					<strong class="fs-8 fv-700-i metric">{insight.metric}</strong>
 					<h3 class="h4 fv-700">{insight.title}</h3>
-					<p class="fs-2">{insight.detail}</p>
+					<p>{insight.detail}</p>
 				</article>
 			{/each}
 		</div>
 
 		<div class="contrast-grid">
 			{#each contrast_insights as insight (insight.id)}
-				<article class="contrast-card">
+				<article class="contrast-card br-medium">
 					<strong class="fs-5 fv-700-i contrast-metric">{insight.metric}</strong>
 					<h3 class="h4 fv-700">{insight.title}</h3>
-					<p class="fs-2">{insight.detail}</p>
+					<p>{insight.detail}</p>
 				</article>
 			{/each}
 		</div>
 
-		<p class="fs-2 note">
+		<p class="readable">
 			Comparisons use clear low (1–2) and high (4–5) cohorts and are hidden when either cohort has
 			fewer than 30 responses.
 		</p>
@@ -183,12 +183,10 @@
 		<h2 class="h2 fv-700-i">Stopping time, sleep, and agent count</h2>
 		<StoppingSleepSplit split={AI_HEALTH_DATA.stoppingSleep} />
 
-		<div class="chart-panel">
+		<div class="chart-panel br-medium">
 			<header class="panel-head">
 				<h3 class="h3 fv-700">Outcomes across agent count</h3>
-				<p class="fs-2 sub">
-					Enjoyment and sleep change climb together. Skills diminishing does not follow.
-				</p>
+				<p>Enjoyment and sleep change climb together. Skills diminishing does not follow.</p>
 			</header>
 			<MultiLineChart
 				categories={AGENT_CATEGORIES}
@@ -199,7 +197,7 @@
 				axis_title="Agents run at once"
 				aria_label="Enjoyment increase, moderate or greater sleep change, and diminishing skills across 1 to 5+ concurrent agents"
 			/>
-			<p class="fs-2 note">
+			<p class="readable">
 				Percent within each agent-count group (n = {agent_group_counts}). The right tail is thinner
 				at 4 agents ({format_count(AI_HEALTH_DATA.agentOutcomes[3].count)}) and 5+ agents ({format_count(
 					AI_HEALTH_DATA.agentOutcomes[4].count
@@ -220,10 +218,10 @@
 	<section id="research" class="section">
 		<h2 class="h2 fv-700-i">Broader research context</h2>
 
-		<div class="chart-panel">
+		<div class="chart-panel br-medium">
 			<header class="panel-head">
 				<h3 class="h3 fv-700">Early-career developer employment</h3>
-				<p class="fs-2 sub">
+				<p>
 					Software developer headcount, percent change from each age band's own 2022 peak (external
 					data, not Syntax survey).
 				</p>
@@ -237,13 +235,13 @@
 				zero_line={true}
 				aria_label="Software developer employment change from 2022 peak for ages 22 to 25, 26 to 30, and 41 to 49"
 			/>
-			<p class="fs-2 note">
+			<p class="readable">
 				Every older band grew over the same period; only 22–25 fell. Zero is each band's own 2022
 				peak, showing trajectory rather than total headcount. Source: {EARLY_CAREER_SOURCE}.
 			</p>
 		</div>
 
-		<div class="chart-panel">
+		<div class="chart-panel br-medium">
 			<header class="panel-head">
 				<h3 class="h3 fv-700">The 3R principle</h3>
 			</header>
@@ -254,8 +252,8 @@
 			{#each EVIDENCE_CARDS as card (card.source_label)}
 				<article class="evidence-card graphic-card">
 					<strong class="fs-7 fv-700-i">{card.metric}</strong>
-					<p class="fs-3 claim">{card.claim}</p>
-					<p class="fs-1 note">{card.source_label} · {card.citation}</p>
+					<p>{card.claim}</p>
+					<small class="fs-caption">{card.source_label} · {card.citation}</small>
 				</article>
 			{/each}
 		</div>
@@ -263,7 +261,7 @@
 
 	<section id="methodology" class="section methodology">
 		<h2 class="h3 fv-700-i">Methodology</h2>
-		<p class="fs-2">
+		<p class="readable">
 			Results are descriptive and exploratory. Correlations use tied-rank Spearman ρ on ordinal
 			responses. Cohort differences are percentage-point comparisons, not causal effects. Only
 			aggregate results are published; individual responses, timestamps, and written comments are
@@ -296,18 +294,6 @@
 		gap: 1.25rem;
 	}
 
-	.intro {
-		margin: 0;
-		color: var(--c-fg-8);
-		line-height: 1.6;
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-	}
-
 	.video-frame {
 		overflow: hidden;
 		aspect-ratio: 16 / 9;
@@ -338,10 +324,6 @@
 			gap: 0.25rem;
 		}
 
-		dt {
-			color: var(--c-fg-6);
-		}
-
 		dd {
 			margin: 0;
 			font-variant-numeric: tabular-nums;
@@ -354,10 +336,6 @@
 		gap: 0.5rem 1.25rem;
 
 		a {
-			text-decoration: underline;
-			text-decoration-color: var(--c-primary);
-			text-decoration-thickness: 2px;
-			text-underline-offset: 4px;
 			font-variation-settings: var(--fv-600);
 		}
 	}
@@ -390,12 +368,6 @@
 		display: grid;
 		gap: 0.5rem;
 		align-content: start;
-
-		p {
-			margin: 0;
-			color: var(--c-fg-7);
-			line-height: 1.5;
-		}
 	}
 
 	.metric {
@@ -412,17 +384,10 @@
 	.contrast-card {
 		background: var(--c-bg);
 		border: solid 1px var(--c-fg-2);
-		border-radius: var(--br-medium);
 		padding: var(--pad-medium);
 		display: grid;
-		gap: 0.4rem;
+		gap: 0.5rem;
 		align-content: start;
-
-		p {
-			margin: 0;
-			color: var(--c-fg-7);
-			line-height: 1.5;
-		}
 	}
 
 	.contrast-metric {
@@ -437,7 +402,6 @@
 	.chart-panel {
 		background: var(--c-bg);
 		border: var(--b-light);
-		border-radius: var(--br-medium);
 		padding: var(--pad-large);
 		display: grid;
 		gap: 1.25rem;
@@ -450,13 +414,6 @@
 	.panel-head {
 		display: grid;
 		gap: 0.35rem;
-	}
-
-	.sub,
-	.note {
-		margin: 0;
-		color: var(--c-fg-6);
-		line-height: 1.55;
 	}
 
 	.evidence-grid {
@@ -481,20 +438,10 @@
 		strong {
 			color: var(--c-chart-2);
 		}
-
-		.claim {
-			margin: 0;
-		}
 	}
 
 	.methodology {
 		border-top: var(--b-light);
 		padding-top: 1.5rem;
-
-		p {
-			margin: 0;
-			max-width: 75ch;
-			color: var(--c-fg-7);
-		}
 	}
 </style>

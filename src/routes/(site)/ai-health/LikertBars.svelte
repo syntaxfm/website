@@ -17,17 +17,17 @@
 	const LEVELS: readonly SurveyScaleValue[] = [1, 2, 3, 4, 5];
 </script>
 
-<ol class="likert-list">
+<ol class="no-list stack">
 	{#each LIKERT_QUESTION_KEYS as key (key)}
 		{@const meta = SURVEY_QUESTIONS[key]}
 		{@const buckets = distributions[key]}
 		<li class="likert-row">
 			<div class="row-head">
 				<h3 class="h4 fv-700">{meta.label}</h3>
-				<p class="fs-2 prompt">{meta.prompt}</p>
+				<p>{meta.prompt}</p>
 			</div>
 
-			<div class="bar" role="img" aria-label="{meta.label} response distribution">
+			<div class="bar br-small" role="img" aria-label="{meta.label} response distribution">
 				{#each LEVELS as level (level)}
 					{@const bucket = buckets.find((item) => item.value === level)}
 					{@const proportion = bucket?.proportion ?? 0}
@@ -39,13 +39,13 @@
 						title="{level} ({meta.scale[level]}): {pct_text} ({format_count(count)})"
 					>
 						{#if proportion >= 0.08}
-							<span class="pct fs-1 fv-700">{pct_text}</span>
+							<span class="pct fs-micro fv-700">{pct_text}</span>
 						{/if}
 					</div>
 				{/each}
 			</div>
 
-			<div class="scale-legend fs-1">
+			<div class="scale-legend fs-micro">
 				{#each LEVELS as level (level)}
 					{@const bucket = buckets.find((item) => item.value === level)}
 					<span class="legend-item">
@@ -59,16 +59,7 @@
 </ol>
 
 <style>
-	.likert-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 2rem;
-	}
-
 	.likert-row {
-		list-style: none;
 		display: grid;
 		gap: 0.65rem;
 	}
@@ -78,17 +69,11 @@
 		gap: 0.25rem;
 	}
 
-	.prompt {
-		margin: 0;
-		color: var(--c-fg-7);
-	}
-
 	.bar {
 		display: flex;
 		width: 100%;
 		min-height: 2.75rem;
 		border: var(--b-xtra-light);
-		border-radius: var(--br-small);
 		overflow: hidden;
 		background: var(--c-fg-05);
 	}
@@ -136,7 +121,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem 1rem;
-		color: var(--c-fg-7);
 		font-variant-numeric: tabular-nums;
 	}
 

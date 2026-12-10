@@ -12,10 +12,10 @@
 </script>
 
 <div class="split-grid">
-	<article class="stage">
-		<header class="stage-head">
+	<article class="stage br-medium">
+		<header class="split">
 			<h3 class="h4 fv-700">Overran intended stopping time often or daily</h3>
-			<strong class="fs-7 fv-700-i">{format_percent(split.overranShare.proportion)}</strong>
+			<strong class="fs-7 fv-700-i rate">{format_percent(split.overranShare.proportion)}</strong>
 		</header>
 
 		<div
@@ -28,7 +28,7 @@
 			{/each}
 		</div>
 
-		<p class="fs-2 meta">
+		<p class="meta">
 			<span>
 				<span class="swatch filled" aria-hidden="true"></span>
 				Often or daily: {format_count(split.overranShare.count)}
@@ -40,37 +40,39 @@
 		</p>
 	</article>
 
-	<article class="stage">
-		<header class="stage-head">
+	<article class="stage br-medium">
+		<header class="split">
 			<h3 class="h4 fv-700">Moderate or greater sleep change by stopping habit</h3>
 		</header>
 
 		<div class="compare-bars">
 			<div class="compare-row">
-				<div class="compare-labels">
+				<div class="split">
 					<span class="fv-700">Overran often or daily</span>
-					<span class="fs-2 muted">n = {format_count(split.overran.count)}</span>
+					<span class="fs-caption rate">n = {format_count(split.overran.count)}</span>
 				</div>
-				<div class="track">
-					<span class="fill high" style:width="{split.overran.sleepChangeRate * 100}%"></span>
+				<div class="track br-small">
+					<span class="fill high br-small" style:width="{split.overran.sleepChangeRate * 100}%"
+					></span>
 					<strong class="fs-5 fv-700-i rate">{format_percent(split.overran.sleepChangeRate)}</strong
 					>
 				</div>
 			</div>
 
 			<div class="compare-row">
-				<div class="compare-labels">
+				<div class="split">
 					<span class="fv-700">Rarely or never overran</span>
-					<span class="fs-2 muted">n = {format_count(split.rarely.count)}</span>
+					<span class="fs-caption rate">n = {format_count(split.rarely.count)}</span>
 				</div>
-				<div class="track">
-					<span class="fill low" style:width="{split.rarely.sleepChangeRate * 100}%"></span>
+				<div class="track br-small">
+					<span class="fill low br-small" style:width="{split.rarely.sleepChangeRate * 100}%"
+					></span>
 					<strong class="fs-5 fv-700-i rate">{format_percent(split.rarely.sleepChangeRate)}</strong>
 				</div>
 			</div>
 		</div>
 
-		<p class="fs-2 muted">
+		<p>
 			Mid-scale stopping answers sit in neither group, so the two rates are not complements.
 			Descriptive cohort difference, not a causal effect.
 		</p>
@@ -91,19 +93,10 @@
 	.stage {
 		background: var(--c-bg);
 		border: var(--b-light);
-		border-radius: var(--br-medium);
 		padding: var(--pad-medium);
 		display: grid;
 		gap: 1.25rem;
 		align-content: space-between;
-	}
-
-	.stage-head {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 1rem;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.unit-grid {
@@ -127,11 +120,10 @@
 	}
 
 	.meta {
-		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;
-		color: var(--c-fg-7);
+		font-variant-numeric: tabular-nums;
 
 		> span {
 			display: inline-flex;
@@ -162,26 +154,17 @@
 		gap: 0.45rem;
 	}
 
-	.compare-labels {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.5rem;
-	}
-
 	.track {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		height: 2.5rem;
 		background: var(--c-fg-05);
-		border-radius: var(--br-small);
 		padding-inline-end: 0.75rem;
 	}
 
 	.fill {
 		height: 100%;
-		border-radius: var(--br-small);
 
 		&.high {
 			background: var(--c-chart-2);
@@ -193,12 +176,6 @@
 	}
 
 	.rate {
-		font-variant-numeric: tabular-nums;
-	}
-
-	.muted {
-		margin: 0;
-		color: var(--c-fg-6);
 		font-variant-numeric: tabular-nums;
 	}
 </style>

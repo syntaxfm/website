@@ -46,17 +46,17 @@
 				{@const is_peak = cell.meanEnjoyment === peak_enjoyment}
 				{@const is_above_mid = (cell.meanEnjoyment ?? 0) > 3}
 				<article class="cell" class:peak={is_peak}>
-					<header class="cell-head">
+					<header class="split">
 						<h3 class="h4 fv-700">{cell.label}</h3>
-						<span class="fs-1 sample">n = {format_count(cell.count)}</span>
+						<span class="fs-micro sample">n = {format_count(cell.count)}</span>
 					</header>
 
 					<p class="score">
 						<strong class="fs-7 fv-700-i">{cell.meanEnjoyment?.toFixed(2) ?? '-'}</strong>
-						<span class="fs-1">mean enjoyment (1–5)</span>
+						<span class="fs-micro">mean enjoyment (1–5)</span>
 					</p>
 
-					<div class="meter" aria-hidden="true">
+					<div class="meter br-small" aria-hidden="true">
 						<span
 							class="fill"
 							class:positive={is_above_mid}
@@ -64,16 +64,16 @@
 						></span>
 					</div>
 
-					<dl class="stats fs-2">
-						<div>
+					<dl class="stats">
+						<div class="split">
 							<dt>More enjoyment</dt>
 							<dd class="fv-700">{format_percent(cell.increasedEnjoymentRate)}</dd>
 						</div>
-						<div>
+						<div class="split">
 							<dt>Sleep change</dt>
 							<dd class="fv-700">{format_percent(cell.sleepChangeRate)}</dd>
 						</div>
-						<div>
+						<div class="split">
 							<dt>Skills diminishing</dt>
 							<dd class="fv-700">{format_percent(cell.skillDiminishingRate)}</dd>
 						</div>
@@ -81,9 +81,9 @@
 				</article>
 			{/each}
 		</div>
-		<span class="axis-x">Own pull past stopping point &rarr;</span>
+		<span class="axis-x fs-micro">Own pull past stopping point &rarr;</span>
 	</div>
-	<figcaption class="fs-2">
+	<figcaption class="readable">
 		{format_count(classified_count)} of {format_count(total_count)} respondents answered clearly high
 		(4–5) or low (1–2) on both questions; mid-scale answers are excluded.
 	</figcaption>
@@ -111,7 +111,6 @@
 		writing-mode: vertical-rl;
 		transform: rotate(180deg);
 		font-size: var(--fs-1);
-		color: var(--c-fg-6);
 		text-align: center;
 
 		@media (--below-med) {
@@ -123,8 +122,6 @@
 
 	.axis-x {
 		grid-column: 2;
-		font-size: var(--fs-1);
-		color: var(--c-fg-6);
 		text-align: right;
 
 		@media (--below-med) {
@@ -157,34 +154,20 @@
 		}
 	}
 
-	.cell-head {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.5rem;
-	}
-
 	.sample {
-		color: var(--c-fg-6);
 		font-variant-numeric: tabular-nums;
 	}
 
 	.score {
-		margin: 0;
 		display: flex;
 		align-items: baseline;
 		gap: 0.5rem;
 		font-variant-numeric: tabular-nums;
-
-		span {
-			color: var(--c-fg-6);
-		}
 	}
 
 	.meter {
 		height: 10px;
 		background: var(--c-fg-1);
-		border-radius: var(--br-small);
 		overflow: hidden;
 	}
 
@@ -205,24 +188,9 @@
 		border-top: solid 1px var(--c-fg-1);
 		padding-top: 0.65rem;
 
-		div {
-			display: flex;
-			justify-content: space-between;
-			gap: 0.5rem;
-		}
-
-		dt {
-			color: var(--c-fg-7);
-		}
-
 		dd {
 			margin: 0;
 			font-variant-numeric: tabular-nums;
 		}
-	}
-
-	figcaption {
-		color: var(--c-fg-6);
-		line-height: 1.5;
 	}
 </style>

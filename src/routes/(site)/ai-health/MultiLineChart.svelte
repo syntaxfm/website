@@ -44,7 +44,7 @@
 </script>
 
 <div class="line-chart">
-	<ul class="legend fs-2">
+	<ul class="no-list legend fs-caption">
 		{#each series as item (item.id)}
 			<li>
 				<span class="swatch tone-{item.tone}" class:dashed={Boolean(item.dashed)} aria-hidden="true"
@@ -104,15 +104,11 @@
 	}
 
 	.legend {
-		list-style: none;
-		padding: 0;
-		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;
 
 		li {
-			list-style: none;
 			display: inline-flex;
 			align-items: center;
 			gap: 0.45rem;
@@ -164,7 +160,7 @@
 	}
 
 	.tick-y {
-		fill: var(--c-fg-6);
+		fill: var(--c-fg);
 		font-size: var(--fs-1);
 		text-anchor: end;
 		font-variant-numeric: tabular-nums;
@@ -172,7 +168,7 @@
 
 	.tick-x,
 	.axis-label {
-		fill: var(--c-fg-6);
+		fill: var(--c-fg);
 		font-size: var(--fs-1);
 		text-anchor: middle;
 	}
