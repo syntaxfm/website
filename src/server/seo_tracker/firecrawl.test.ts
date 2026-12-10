@@ -91,4 +91,38 @@ describe('batch_scrape_markdown', () => {
 			'batch scrape failed'
 		);
 	});
+
+	it('reads real per-URL errors from the batch errors endpoint when a page is missing', async () => {
+		const fetch_fn = vi
+			.fn<typeof fetch>()
+			.mockResolvedValueOnce(Response.json({ success: true, id: 'batch-2' }))
+			.mockResolvedValueOnce(
+				Response.json({
+					success: true,
+					status: 'completed',
+					creditsUsed: 1,
+					data: [{ markdown: '# A', metadata: { url: urls[0], statusCode: 200 } }]
+				})
+			)
+			.mockResolvedValueOnce(
+				Response.json({
+					errors: [{ url: urls[1], error: 'Navigation timeout of 30000 ms exceeded' }],
+					robotsBlocked: []
+				})
+			);
+
+		const result = await batch_scrape_markdown(urls, 'key', fetch_fn, 10_000);
+
+		const [, start] = fetch_fn.mock.calls[0];
+		expect(JSON.parse(String(start?.body))).toMatchObject({ waitFor: 10_000 });
+		expect(String(fetch_fn.mock.calls[2]?.[0])).toBe(
+			'https://api.firecrawl.dev/v2/batch/scrape/batch-2/errors'
+		);
+		expect(result.pages).toEqual(
+			new Map([
+				[urls[0], { ok: true, markdown: '# A' }],
+				[urls[1], { ok: false, error: 'Navigation timeout of 30000 ms exceeded' }]
+			])
+		);
+	});
 });

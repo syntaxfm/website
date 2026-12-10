@@ -77,42 +77,135 @@ describe('parse_spotify_search', () => {
 			'layout may have changed'
 		);
 	});
+
+	it('flags an unhydrated Spotify search shell separately from a layout change', () => {
+		const shell = `[Podcasts & Shows](${spotify_search_url('vibe coding')})\nSign up Log in`;
+		expect(() => parse_spotify_search('vibe coding', shell)).toThrow('loaded without results');
+	});
 });
 
 describe('check_spotify_searches', () => {
-	// A finished Firecrawl batch: the "coding podcast" page read, "tech podcast" answering 403, and
-	// "ai podcast" missing
-	const fetch_fn = (async (input: string | URL | Request, init?: RequestInit) => {
-		if (init?.method === 'POST') return Response.json({ success: true, id: 'batch-1' });
-		expect(String(input)).toBe('https://api.firecrawl.dev/v2/batch/scrape/batch-1');
-		return Response.json({
-			success: true,
-			status: 'completed',
-			creditsUsed: 2,
-			data: [
-				{
-					markdown: page,
-					metadata: {
-						sourceURL: spotify_search_url('coding podcast'),
-						statusCode: 200
-					}
-				},
-				{
-					markdown: 'Forbidden',
-					metadata: { sourceURL: spotify_search_url('tech podcast'), statusCode: 403 }
-				}
-			]
-		});
-	}) as typeof fetch;
+	it('retries failed and empty-shell pages once with a longer wait, keeping original order', async () => {
+		const shell = `[Podcasts & Shows](${spotify_search_url('vibe coding')})\nSign up Log in`;
+		const started_batches: { urls: string[]; waitFor: number }[] = [];
+		let batch_number = 0;
 
-	it('reads every search in one batch, and lists the ones that failed', async () => {
+		const fetch_fn = (async (input: string | URL | Request, init?: RequestInit) => {
+			const url = String(input);
+			if (init?.method === 'POST') {
+				batch_number++;
+				started_batches.push(JSON.parse(String(init.body)));
+				return Response.json({ success: true, id: `batch-${batch_number}` });
+			}
+			if (url.endsWith('/errors')) {
+				return Response.json({ errors: [], robotsBlocked: [] });
+			}
+			if (url.endsWith('/batch-1')) {
+				return Response.json({
+					success: true,
+					status: 'completed',
+					creditsUsed: 2,
+					data: [
+						{
+							markdown: page,
+							metadata: { sourceURL: spotify_search_url('coding podcast'), statusCode: 200 }
+						},
+						{
+							markdown: shell,
+							metadata: { sourceURL: spotify_search_url('vibe coding'), statusCode: 200 }
+						}
+					]
+				});
+			}
+			return Response.json({
+				success: true,
+				status: 'completed',
+				creditsUsed: 2,
+				data: [
+					{
+						markdown: page,
+						metadata: { sourceURL: spotify_search_url('vibe coding'), statusCode: 200 }
+					},
+					{
+						markdown: page,
+						metadata: { sourceURL: spotify_search_url('ai podcast'), statusCode: 200 }
+					}
+				]
+			});
+		}) as typeof fetch;
+
+		const result = await check_spotify_searches(
+			['vibe coding', 'coding podcast', 'ai podcast'],
+			'key',
+			fetch_fn
+		);
+
+		expect(started_batches).toHaveLength(2);
+		expect(started_batches[1].urls).toEqual([
+			spotify_search_url('vibe coding'),
+			spotify_search_url('ai podcast')
+		]);
+		expect(started_batches[1].waitFor).toBe(10_000);
+		expect(result.checks.map((check) => check.search)).toEqual([
+			'vibe coding',
+			'coding podcast',
+			'ai podcast'
+		]);
+		expect(result.errors).toEqual([]);
+		expect(result.credits_cost).toBe(4);
+	});
+
+	it('lists searches that still fail after the retry batch', async () => {
+		let batch_number = 0;
+		const fetch_fn = (async (input: string | URL | Request, init?: RequestInit) => {
+			const url = String(input);
+			if (init?.method === 'POST') {
+				batch_number++;
+				return Response.json({ success: true, id: `batch-${batch_number}` });
+			}
+			if (url.endsWith('/errors')) {
+				return Response.json({
+					errors: [{ url: spotify_search_url('ai podcast'), error: 'Scrape timed out' }],
+					robotsBlocked: []
+				});
+			}
+			if (url.endsWith('/batch-1')) {
+				return Response.json({
+					success: true,
+					status: 'completed',
+					creditsUsed: 2,
+					data: [
+						{
+							markdown: page,
+							metadata: { sourceURL: spotify_search_url('coding podcast'), statusCode: 200 }
+						},
+						{
+							markdown: 'Forbidden',
+							metadata: { sourceURL: spotify_search_url('tech podcast'), statusCode: 403 }
+						}
+					]
+				});
+			}
+			return Response.json({
+				success: true,
+				status: 'completed',
+				creditsUsed: 1,
+				data: [
+					{
+						markdown: 'Forbidden',
+						metadata: { sourceURL: spotify_search_url('tech podcast'), statusCode: 403 }
+					}
+				]
+			});
+		}) as typeof fetch;
+
 		const result = await check_spotify_searches(
 			['coding podcast', 'tech podcast', 'ai podcast'],
 			'key',
 			fetch_fn
 		);
 		expect(result.checks.map((check) => check.search)).toEqual(['coding podcast']);
-		expect(result.credits_cost).toBe(2);
+		expect(result.credits_cost).toBe(3);
 		expect(result.errors).toEqual([
 			{
 				capability: 'firecrawl open.spotify.com/search',
@@ -124,7 +217,7 @@ describe('check_spotify_searches', () => {
 				capability: 'firecrawl open.spotify.com/search',
 				subject: 'ai podcast',
 				code: 'scrape_failed',
-				message: 'Firecrawl returned no page'
+				message: 'Scrape timed out'
 			}
 		]);
 	});

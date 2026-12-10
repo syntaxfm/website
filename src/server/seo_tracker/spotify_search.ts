@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/sveltekit';
-import { batch_scrape_markdown } from './firecrawl';
+import { batch_scrape_markdown, type ScrapedPage } from './firecrawl';
 import { SYNTAX_SPOTIFY_SHOW_ID } from './seo_config';
 import { SEARCH_RESULT_DETAIL_LENGTH, TOP_LIST_LENGTH } from './seo_parse';
 import type {
@@ -14,6 +14,8 @@ import type {
 
 const CAPABILITY = 'firecrawl open.spotify.com/search';
 const DESCRIPTION_SNIPPET_LENGTH = 200;
+// Slow or dropped pages get one smaller retry batch with extra time for Spotify's SPA to hydrate
+const RETRY_RENDER_WAIT_MS = 10_000;
 
 // Lines of Firecrawl's markdown for the search page. Text in links keeps markdown escapes ("\#501").
 const LINK_TEXT = String.raw`((?:\\.|[^\]\\])+)`;
@@ -127,8 +129,12 @@ export function parse_spotify_search(search: string, markdown: string): SpotifyS
 	const shows = read_shows(sections.shows);
 	const episodes = read_episodes(sections.episodes);
 	if (shows.length === 0 && episodes.length === 0) {
+		const is_search_shell =
+			markdown.includes('open.spotify.com/search/') && markdown.includes('/podcastAndEpisodes');
 		throw new Error(
-			"Spotify's search page had no shows or episodes, so its layout may have changed"
+			is_search_shell
+				? `Spotify's search page loaded without results (${markdown.length} chars; slow render or throttled)`
+				: `Spotify's search page had no shows or episodes (${markdown.length} chars), so its layout may have changed`
 		);
 	}
 	const syntax_show = shows.find((show) => show.is_syntax);
@@ -154,9 +160,33 @@ function call_error(search: string, code: string, failure: unknown): SeoCallErro
 	};
 }
 
+type SearchFailure = { code: 'scrape_failed' | 'unreadable_response'; error: unknown };
+
+function read_batch_results(
+	searches: readonly string[],
+	pages: ReadonlyMap<string, ScrapedPage>
+): { checks: Map<string, SpotifySearchCheck>; failures: Map<string, SearchFailure> } {
+	const checks = new Map<string, SpotifySearchCheck>();
+	const failures = new Map<string, SearchFailure>();
+	for (const search of searches) {
+		const page = pages.get(spotify_search_url(search));
+		try {
+			if (!page?.ok) throw new Error(page?.error ?? 'Firecrawl returned no page');
+			checks.set(search, parse_spotify_search(search, page.markdown));
+		} catch (error) {
+			failures.set(search, {
+				code: page?.ok ? 'unreadable_response' : 'scrape_failed',
+				error
+			});
+		}
+	}
+	return { checks, failures };
+}
+
 /**
- * Every search's Spotify check, in order, from one Firecrawl batch. A failure is listed in errors
- * and sent to Sentry, never thrown, so it doesn't lose the rest of the snapshot.
+ * Every search's Spotify check, in order, from one Firecrawl batch (with one smaller retry batch
+ * for any page that dropped or rendered empty). A failure is listed in errors and sent to Sentry,
+ * never thrown, so it doesn't lose the rest of the snapshot.
  */
 export async function check_spotify_searches(
 	searches: readonly string[],
@@ -176,20 +206,47 @@ export async function check_spotify_searches(
 		};
 	}
 
+	let credits_cost = batch.credits_cost;
+	const { checks: checks_by_search, failures } = read_batch_results(searches, batch.pages);
+
+	const retry_searches = searches.filter((search) => failures.has(search));
+	if (retry_searches.length > 0) {
+		try {
+			const retry_batch = await batch_scrape_markdown(
+				retry_searches.map(spotify_search_url),
+				api_key,
+				fetch_fn,
+				RETRY_RENDER_WAIT_MS
+			);
+			credits_cost += retry_batch.credits_cost;
+			const retried = read_batch_results(retry_searches, retry_batch.pages);
+			for (const [search, check] of retried.checks) {
+				checks_by_search.set(search, check);
+				failures.delete(search);
+			}
+			for (const [search, failure] of retried.failures) {
+				failures.set(search, failure);
+			}
+		} catch (retry_error) {
+			console.error('Spotify retry batch failed', retry_error);
+			Sentry.captureException(retry_error);
+		}
+	}
+
 	const checks: SpotifySearchCheck[] = [];
 	const errors: SeoCallError[] = [];
 	for (const search of searches) {
-		const page = batch.pages.get(spotify_search_url(search));
-		try {
-			if (!page?.ok) throw new Error(page?.error ?? 'Firecrawl returned no page');
-			checks.push(parse_spotify_search(search, page.markdown));
-		} catch (search_error) {
-			console.error(`Spotify search "${search}" failed`, search_error);
-			Sentry.captureException(search_error);
-			errors.push(
-				call_error(search, page?.ok ? 'unreadable_response' : 'scrape_failed', search_error)
-			);
+		const check = checks_by_search.get(search);
+		if (check) {
+			checks.push(check);
+			continue;
+		}
+		const failure = failures.get(search);
+		if (failure) {
+			console.error(`Spotify search "${search}" failed`, failure.error);
+			Sentry.captureException(failure.error);
+			errors.push(call_error(search, failure.code, failure.error));
 		}
 	}
-	return { checks, errors, credits_cost: batch.credits_cost };
+	return { checks, errors, credits_cost };
 }
