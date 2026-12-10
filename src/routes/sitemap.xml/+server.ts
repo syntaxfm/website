@@ -23,6 +23,7 @@ const STATIC_PATHS = [
 	'/videos',
 	'/guests',
 	'/about',
+	'/ai-health',
 	'/potluck',
 	'/sickpicks',
 	'/snackpack',

@@ -1,0 +1,544 @@
+{
+	"metadata": {
+		"sourceFile": "AI Coding & Mental Health-aug28.csv",
+		"datasetLabel": "Aug 28 refresh",
+		"responseWindowLabel": "Jul 31–Aug 28, 2026",
+		"generatedAt": "2026-08-28T17:22:32.405Z"
+	},
+	"responseCount": 3593,
+	"distributions": {
+		"q1": [
+			{ "value": 1, "count": 408, "proportion": 0.11355413303645978 },
+			{ "value": 2, "count": 626, "proportion": 0.17422766490397995 },
+			{ "value": 3, "count": 692, "proportion": 0.19259671583634846 },
+			{ "value": 4, "count": 940, "proportion": 0.26161981630949066 },
+			{ "value": 5, "count": 927, "proportion": 0.25800166991372114 }
+		],
+		"q2": [
+			{ "value": 1, "count": 924, "proportion": 0.2571667130531589 },
+			{ "value": 2, "count": 1136, "proportion": 0.3161703311995547 },
+			{ "value": 3, "count": 659, "proportion": 0.1834121903701642 },
+			{ "value": 4, "count": 562, "proportion": 0.15641525187865293 },
+			{ "value": 5, "count": 312, "proportion": 0.08683551349846924 }
+		],
+		"q3": [
+			{ "value": 1, "count": 195, "proportion": 0.054272195936543276 },
+			{ "value": 2, "count": 350, "proportion": 0.09741163373225717 },
+			{ "value": 3, "count": 513, "proportion": 0.14277762315613693 },
+			{ "value": 4, "count": 1190, "proportion": 0.3311995546896744 },
+			{ "value": 5, "count": 1345, "proportion": 0.37433899248538827 }
+		],
+		"q4": [
+			{ "value": 1, "count": 120, "proportion": 0.03339827442248817 },
+			{ "value": 2, "count": 325, "proportion": 0.0904536598942388 },
+			{ "value": 3, "count": 869, "proportion": 0.2418591706095185 },
+			{ "value": 4, "count": 1366, "proportion": 0.38018369050932366 },
+			{ "value": 5, "count": 913, "proportion": 0.25410520456443086 }
+		],
+		"q5": [
+			{ "value": 1, "count": 1253, "proportion": 0.34873364876148066 },
+			{ "value": 2, "count": 632, "proportion": 0.17589757862510436 },
+			{ "value": 3, "count": 622, "proportion": 0.17311438908989701 },
+			{ "value": 4, "count": 707, "proportion": 0.19677150013915948 },
+			{ "value": 5, "count": 379, "proportion": 0.10548288338435848 }
+		],
+		"agents": [
+			{ "value": 1, "count": 1109, "proportion": 0.3086557194544948 },
+			{ "value": 2, "count": 1144, "proportion": 0.31839688282772055 },
+			{ "value": 3, "count": 771, "proportion": 0.2145839131644865 },
+			{ "value": 4, "count": 255, "proportion": 0.07097133314778736 },
+			{ "value": 5, "count": 314, "proportion": 0.08739215140551071 }
+		]
+	},
+	"correlations": {
+		"q1": {
+			"q1": { "x": "q1", "y": "q1", "coefficient": 1, "sampleSize": 3593 },
+			"q2": { "x": "q1", "y": "q2", "coefficient": 0.1417407119439339, "sampleSize": 3593 },
+			"q3": { "x": "q1", "y": "q3", "coefficient": 0.28747525385127176, "sampleSize": 3593 },
+			"q4": { "x": "q1", "y": "q4", "coefficient": 0.048764346508030604, "sampleSize": 3593 },
+			"q5": { "x": "q1", "y": "q5", "coefficient": 0.4135162943881988, "sampleSize": 3593 },
+			"agents": { "x": "q1", "y": "agents", "coefficient": 0.4229674553553958, "sampleSize": 3593 }
+		},
+		"q2": {
+			"q1": { "x": "q2", "y": "q1", "coefficient": 0.1417407119439339, "sampleSize": 3593 },
+			"q2": { "x": "q2", "y": "q2", "coefficient": 1, "sampleSize": 3593 },
+			"q3": { "x": "q2", "y": "q3", "coefficient": -0.15198682523044238, "sampleSize": 3593 },
+			"q4": { "x": "q2", "y": "q4", "coefficient": -0.3702218723914256, "sampleSize": 3593 },
+			"q5": { "x": "q2", "y": "q5", "coefficient": 0.018317270728502325, "sampleSize": 3593 },
+			"agents": { "x": "q2", "y": "agents", "coefficient": 0.15382164995224906, "sampleSize": 3593 }
+		},
+		"q3": {
+			"q1": { "x": "q3", "y": "q1", "coefficient": 0.28747525385127176, "sampleSize": 3593 },
+			"q2": { "x": "q3", "y": "q2", "coefficient": -0.15198682523044238, "sampleSize": 3593 },
+			"q3": { "x": "q3", "y": "q3", "coefficient": 1, "sampleSize": 3593 },
+			"q4": { "x": "q3", "y": "q4", "coefficient": 0.1678718191797307, "sampleSize": 3593 },
+			"q5": { "x": "q3", "y": "q5", "coefficient": 0.2896887370647915, "sampleSize": 3593 },
+			"agents": { "x": "q3", "y": "agents", "coefficient": 0.20594121382950972, "sampleSize": 3593 }
+		},
+		"q4": {
+			"q1": { "x": "q4", "y": "q1", "coefficient": 0.048764346508030604, "sampleSize": 3593 },
+			"q2": { "x": "q4", "y": "q2", "coefficient": -0.3702218723914256, "sampleSize": 3593 },
+			"q3": { "x": "q4", "y": "q3", "coefficient": 0.1678718191797307, "sampleSize": 3593 },
+			"q4": { "x": "q4", "y": "q4", "coefficient": 1, "sampleSize": 3593 },
+			"q5": { "x": "q4", "y": "q5", "coefficient": 0.06783768415438543, "sampleSize": 3593 },
+			"agents": {
+				"x": "q4",
+				"y": "agents",
+				"coefficient": -0.002457006803140261,
+				"sampleSize": 3593
+			}
+		},
+		"q5": {
+			"q1": { "x": "q5", "y": "q1", "coefficient": 0.4135162943881988, "sampleSize": 3593 },
+			"q2": { "x": "q5", "y": "q2", "coefficient": 0.018317270728502325, "sampleSize": 3593 },
+			"q3": { "x": "q5", "y": "q3", "coefficient": 0.2896887370647915, "sampleSize": 3593 },
+			"q4": { "x": "q5", "y": "q4", "coefficient": 0.06783768415438543, "sampleSize": 3593 },
+			"q5": { "x": "q5", "y": "q5", "coefficient": 1, "sampleSize": 3593 },
+			"agents": { "x": "q5", "y": "agents", "coefficient": 0.27489513913762714, "sampleSize": 3593 }
+		},
+		"agents": {
+			"q1": { "x": "agents", "y": "q1", "coefficient": 0.4229674553553958, "sampleSize": 3593 },
+			"q2": { "x": "agents", "y": "q2", "coefficient": 0.15382164995224906, "sampleSize": 3593 },
+			"q3": { "x": "agents", "y": "q3", "coefficient": 0.20594121382950972, "sampleSize": 3593 },
+			"q4": { "x": "agents", "y": "q4", "coefficient": -0.002457006803140261, "sampleSize": 3593 },
+			"q5": { "x": "agents", "y": "q5", "coefficient": 0.27489513913762714, "sampleSize": 3593 },
+			"agents": { "x": "agents", "y": "agents", "coefficient": 1, "sampleSize": 3593 }
+		}
+	},
+	"pairCounts": {
+		"q1:q1": [
+			[408, 0, 0, 0, 0],
+			[0, 626, 0, 0, 0],
+			[0, 0, 692, 0, 0],
+			[0, 0, 0, 940, 0],
+			[0, 0, 0, 0, 927]
+		],
+		"q1:q2": [
+			[134, 129, 64, 56, 25],
+			[188, 182, 137, 90, 29],
+			[213, 226, 99, 110, 44],
+			[214, 330, 175, 146, 75],
+			[175, 269, 184, 160, 139]
+		],
+		"q1:q3": [
+			[74, 54, 75, 114, 91],
+			[47, 93, 127, 223, 136],
+			[28, 76, 101, 261, 226],
+			[20, 73, 121, 336, 390],
+			[26, 54, 89, 256, 502]
+		],
+		"q1:q4": [
+			[20, 32, 104, 154, 98],
+			[20, 75, 166, 230, 135],
+			[13, 54, 162, 289, 174],
+			[28, 85, 228, 382, 217],
+			[39, 79, 209, 311, 289]
+		],
+		"q1:q5": [
+			[280, 50, 36, 26, 16],
+			[339, 126, 71, 75, 15],
+			[244, 155, 143, 108, 42],
+			[242, 181, 194, 242, 81],
+			[148, 120, 178, 256, 225]
+		],
+		"q1:agents": [
+			[250, 99, 33, 11, 15],
+			[313, 204, 74, 21, 14],
+			[232, 265, 140, 25, 30],
+			[204, 334, 250, 82, 70],
+			[110, 242, 274, 116, 185]
+		],
+		"q2:q1": [
+			[134, 188, 213, 214, 175],
+			[129, 182, 226, 330, 269],
+			[64, 137, 99, 175, 184],
+			[56, 90, 110, 146, 160],
+			[25, 29, 44, 75, 139]
+		],
+		"q2:q2": [
+			[924, 0, 0, 0, 0],
+			[0, 1136, 0, 0, 0],
+			[0, 0, 659, 0, 0],
+			[0, 0, 0, 562, 0],
+			[0, 0, 0, 0, 312]
+		],
+		"q2:q3": [
+			[37, 55, 127, 288, 417],
+			[32, 68, 156, 459, 421],
+			[43, 97, 77, 219, 223],
+			[50, 83, 99, 156, 174],
+			[33, 47, 54, 68, 110]
+		],
+		"q2:q4": [
+			[14, 31, 108, 346, 425],
+			[9, 81, 256, 507, 283],
+			[21, 67, 229, 249, 93],
+			[25, 87, 193, 185, 72],
+			[51, 59, 83, 79, 40]
+		],
+		"q2:q5": [
+			[318, 168, 165, 162, 111],
+			[400, 212, 204, 220, 100],
+			[241, 103, 113, 134, 68],
+			[191, 104, 93, 124, 50],
+			[103, 45, 47, 67, 50]
+		],
+		"q2:agents": [
+			[357, 303, 163, 40, 61],
+			[338, 388, 250, 74, 86],
+			[215, 190, 145, 57, 52],
+			[153, 164, 136, 52, 57],
+			[46, 99, 77, 32, 58]
+		],
+		"q3:q1": [
+			[74, 47, 28, 20, 26],
+			[54, 93, 76, 73, 54],
+			[75, 127, 101, 121, 89],
+			[114, 223, 261, 336, 256],
+			[91, 136, 226, 390, 502]
+		],
+		"q3:q2": [
+			[37, 32, 43, 50, 33],
+			[55, 68, 97, 83, 47],
+			[127, 156, 77, 99, 54],
+			[288, 459, 219, 156, 68],
+			[417, 421, 223, 174, 110]
+		],
+		"q3:q3": [
+			[195, 0, 0, 0, 0],
+			[0, 350, 0, 0, 0],
+			[0, 0, 513, 0, 0],
+			[0, 0, 0, 1190, 0],
+			[0, 0, 0, 0, 1345]
+		],
+		"q3:q4": [
+			[23, 25, 66, 43, 38],
+			[19, 47, 127, 98, 59],
+			[22, 60, 110, 213, 108],
+			[22, 103, 285, 495, 285],
+			[34, 90, 281, 517, 423]
+		],
+		"q3:q5": [
+			[125, 31, 18, 15, 6],
+			[189, 67, 40, 42, 12],
+			[225, 94, 78, 82, 34],
+			[403, 244, 214, 244, 85],
+			[311, 196, 272, 324, 242]
+		],
+		"q3:agents": [
+			[110, 53, 11, 8, 13],
+			[150, 92, 61, 27, 20],
+			[196, 162, 96, 19, 40],
+			[361, 413, 266, 72, 78],
+			[292, 424, 337, 129, 163]
+		],
+		"q4:q1": [
+			[20, 20, 13, 28, 39],
+			[32, 75, 54, 85, 79],
+			[104, 166, 162, 228, 209],
+			[154, 230, 289, 382, 311],
+			[98, 135, 174, 217, 289]
+		],
+		"q4:q2": [
+			[14, 9, 21, 25, 51],
+			[31, 81, 67, 87, 59],
+			[108, 256, 229, 193, 83],
+			[346, 507, 249, 185, 79],
+			[425, 283, 93, 72, 40]
+		],
+		"q4:q3": [
+			[23, 19, 22, 22, 34],
+			[25, 47, 60, 103, 90],
+			[66, 127, 110, 285, 281],
+			[43, 98, 213, 495, 517],
+			[38, 59, 108, 285, 423]
+		],
+		"q4:q4": [
+			[120, 0, 0, 0, 0],
+			[0, 325, 0, 0, 0],
+			[0, 0, 869, 0, 0],
+			[0, 0, 0, 1366, 0],
+			[0, 0, 0, 0, 913]
+		],
+		"q4:q5": [
+			[42, 19, 23, 17, 19],
+			[127, 55, 41, 75, 27],
+			[333, 145, 139, 172, 80],
+			[483, 264, 236, 268, 115],
+			[268, 149, 183, 175, 138]
+		],
+		"q4:agents": [
+			[40, 17, 34, 9, 20],
+			[99, 110, 64, 18, 34],
+			[273, 265, 183, 70, 78],
+			[426, 463, 295, 91, 91],
+			[271, 289, 195, 67, 91]
+		],
+		"q5:q1": [
+			[280, 339, 244, 242, 148],
+			[50, 126, 155, 181, 120],
+			[36, 71, 143, 194, 178],
+			[26, 75, 108, 242, 256],
+			[16, 15, 42, 81, 225]
+		],
+		"q5:q2": [
+			[318, 400, 241, 191, 103],
+			[168, 212, 103, 104, 45],
+			[165, 204, 113, 93, 47],
+			[162, 220, 134, 124, 67],
+			[111, 100, 68, 50, 50]
+		],
+		"q5:q3": [
+			[125, 189, 225, 403, 311],
+			[31, 67, 94, 244, 196],
+			[18, 40, 78, 214, 272],
+			[15, 42, 82, 244, 324],
+			[6, 12, 34, 85, 242]
+		],
+		"q5:q4": [
+			[42, 127, 333, 483, 268],
+			[19, 55, 145, 264, 149],
+			[23, 41, 139, 236, 183],
+			[17, 75, 172, 268, 175],
+			[19, 27, 80, 115, 138]
+		],
+		"q5:q5": [
+			[1253, 0, 0, 0, 0],
+			[0, 632, 0, 0, 0],
+			[0, 0, 622, 0, 0],
+			[0, 0, 0, 707, 0],
+			[0, 0, 0, 0, 379]
+		],
+		"q5:agents": [
+			[555, 391, 193, 55, 59],
+			[200, 219, 124, 41, 48],
+			[156, 199, 167, 44, 56],
+			[142, 233, 183, 71, 78],
+			[56, 102, 104, 44, 73]
+		],
+		"agents:q1": [
+			[250, 313, 232, 204, 110],
+			[99, 204, 265, 334, 242],
+			[33, 74, 140, 250, 274],
+			[11, 21, 25, 82, 116],
+			[15, 14, 30, 70, 185]
+		],
+		"agents:q2": [
+			[357, 338, 215, 153, 46],
+			[303, 388, 190, 164, 99],
+			[163, 250, 145, 136, 77],
+			[40, 74, 57, 52, 32],
+			[61, 86, 52, 57, 58]
+		],
+		"agents:q3": [
+			[110, 150, 196, 361, 292],
+			[53, 92, 162, 413, 424],
+			[11, 61, 96, 266, 337],
+			[8, 27, 19, 72, 129],
+			[13, 20, 40, 78, 163]
+		],
+		"agents:q4": [
+			[40, 99, 273, 426, 271],
+			[17, 110, 265, 463, 289],
+			[34, 64, 183, 295, 195],
+			[9, 18, 70, 91, 67],
+			[20, 34, 78, 91, 91]
+		],
+		"agents:q5": [
+			[555, 200, 156, 142, 56],
+			[391, 219, 199, 233, 102],
+			[193, 124, 167, 183, 104],
+			[55, 41, 44, 71, 44],
+			[59, 48, 56, 78, 73]
+		],
+		"agents:agents": [
+			[1109, 0, 0, 0, 0],
+			[0, 1144, 0, 0, 0],
+			[0, 0, 771, 0, 0],
+			[0, 0, 0, 255, 0],
+			[0, 0, 0, 0, 314]
+		]
+	},
+	"averages": {
+		"q1": 3.3762872251600333,
+		"q2": 2.4995825215697187,
+		"q3": 3.873921514055107,
+		"q4": 3.73114389089897,
+		"q5": 2.5343723907598106,
+		"agents": 2.3100473142220985
+	},
+	"medianAgents": 2,
+	"insights": [
+		{
+			"id": "production-pressure",
+			"metric": "71%",
+			"title": "Production pressure is widespread",
+			"detail": "2,535 of 3,593 respondents feel pressure to produce more often or daily."
+		},
+		{
+			"id": "skill-diminishment",
+			"metric": "63%",
+			"title": "Most perceive some skill diminishment",
+			"detail": "2,279 of 3,593 respondents placed their skills on the diminishing side of the scale."
+		},
+		{
+			"id": "reduced-enjoyment",
+			"metric": "57%",
+			"title": "Reduced enjoyment outweighs increased enjoyment",
+			"detail": "2,060 of 3,593 respondents report less or somewhat less coding enjoyment than before heavy AI use."
+		},
+		{
+			"id": "sleep-change",
+			"metric": "48%",
+			"title": "Sleep changes are meaningful for a sizable minority",
+			"detail": "1,708 of 3,593 respondents report midpoint-or-greater sleep change."
+		},
+		{
+			"id": "pull-versus-push",
+			"metric": "+34 pts",
+			"title": "Own pull and outside pressure split enjoyment",
+			"detail": "46% of respondents pulled past their stopping point without outside pressure (n=173) versus 12% of respondents under outside pressure who rarely overrun (n=564) report more enjoyment than before heavy AI use."
+		},
+		{
+			"id": "stopping-beats-agent-count",
+			"metric": "+36 pts",
+			"title": "Stopping difficulty separates sleep even at the same agent count",
+			"detail": "57% of 1–2 agent users who overrun often or daily (n=890) versus 21% of 1–2 agent users who rarely overrun (n=866) report midpoint-or-greater sleep change."
+		},
+		{
+			"id": "intensity-couples-benefit-and-cost",
+			"metric": "+14 pts / +25 pts",
+			"title": "Heavier agent use raises enjoyment and cost together",
+			"detail": "Among 4–5 agent users (n=569), 35% report more enjoyment than before and 64% report midpoint-or-greater sleep change, versus 21% and 39% of 1–2 agent users (n=2,253)."
+		},
+		{
+			"id": "skill-worry-detached-from-use",
+			"metric": "+5 pts",
+			"title": "Skill worry does not track how hard people use AI",
+			"detail": "64% of respondents who overrun often or daily (n=1,867) versus 60% of respondents who rarely overrun (n=1,034) place their skills on the diminishing side."
+		},
+		{
+			"id": "stopping-sleep",
+			"metric": "+40 pts",
+			"title": "Difficulty stopping sharply separates sleep outcomes",
+			"detail": "63% of high stopping-difficulty respondents (n=1,867) versus 23% of low stopping-difficulty respondents (n=1,034) report midpoint-or-greater sleep change."
+		},
+		{
+			"id": "skill-enjoyment",
+			"metric": "+38 pts",
+			"title": "Perceived skill direction divides enjoyment",
+			"detail": "68% of skill-diminishment respondents (n=2,279) versus 30% of skill-sharpening respondents (n=445) report reduced enjoyment."
+		},
+		{
+			"id": "agents-stopping",
+			"metric": "+40 pts",
+			"title": "More concurrent agents coincide with harder stopping",
+			"detail": "80% of 4–5 agent users (n=569) versus 40% of 1–2 agent users (n=2,253) continue past their intended stopping point often or daily."
+		}
+	],
+	"driveQuadrants": {
+		"quadrants": [
+			{
+				"id": "push",
+				"label": "Outside pressure only",
+				"isPullHigh": false,
+				"isPressureHigh": true,
+				"count": 564,
+				"proportion": 0.22659702691844114,
+				"meanEnjoyment": 2.0531914893617023,
+				"meanAgents": 1.75354609929078,
+				"increasedEnjoymentRate": 0.11879432624113476,
+				"sleepChangeRate": 0.2925531914893617,
+				"skillDiminishingRate": 0.6879432624113475
+			},
+			{
+				"id": "both",
+				"label": "Both",
+				"isPullHigh": true,
+				"isPressureHigh": true,
+				"count": 1484,
+				"proportion": 0.5962233828846927,
+				"meanEnjoyment": 2.5431266846361185,
+				"meanAgents": 2.7890835579514826,
+				"increasedEnjoymentRate": 0.23921832884097036,
+				"sleepChangeRate": 0.6597035040431267,
+				"skillDiminishingRate": 0.6677897574123989
+			},
+			{
+				"id": "neither",
+				"label": "Neither",
+				"isPullHigh": false,
+				"isPressureHigh": false,
+				"count": 268,
+				"proportion": 0.10767376456408197,
+				"meanEnjoyment": 2.8208955223880596,
+				"meanAgents": 1.585820895522388,
+				"increasedEnjoymentRate": 0.3283582089552239,
+				"sleepChangeRate": 0.11940298507462686,
+				"skillDiminishingRate": 0.3917910447761194
+			},
+			{
+				"id": "pull",
+				"label": "Own pull only",
+				"isPullHigh": true,
+				"isPressureHigh": false,
+				"count": 173,
+				"proportion": 0.06950582563278425,
+				"meanEnjoyment": 3.300578034682081,
+				"meanAgents": 2.53757225433526,
+				"increasedEnjoymentRate": 0.4624277456647399,
+				"sleepChangeRate": 0.4393063583815029,
+				"skillDiminishingRate": 0.4797687861271676
+			}
+		],
+		"classifiedCount": 2489,
+		"totalCount": 3593
+	},
+	"stoppingSleep": {
+		"overranShare": { "count": 1867, "total": 3593, "proportion": 0.5196214862232118 },
+		"overran": { "count": 1867, "sleepChangeRate": 0.629887520085699 },
+		"rarely": { "count": 1034, "sleepChangeRate": 0.2311411992263056 }
+	},
+	"agentOutcomes": [
+		{
+			"agents": 1,
+			"count": 1109,
+			"increasedEnjoymentRate": 0.17944093778178538,
+			"sleepChangeRate": 0.31920649233543735,
+			"overranRate": 0.28313796212804326,
+			"skillDiminishingRate": 0.6284941388638413
+		},
+		{
+			"agents": 2,
+			"count": 1144,
+			"increasedEnjoymentRate": 0.2298951048951049,
+			"sleepChangeRate": 0.46678321678321677,
+			"overranRate": 0.5034965034965035,
+			"skillDiminishingRate": 0.6573426573426573
+		},
+		{
+			"agents": 3,
+			"count": 771,
+			"increasedEnjoymentRate": 0.27626459143968873,
+			"sleepChangeRate": 0.5888456549935149,
+			"overranRate": 0.6796368352788587,
+			"skillDiminishingRate": 0.6355382619974059
+		},
+		{
+			"agents": 4,
+			"count": 255,
+			"increasedEnjoymentRate": 0.32941176470588235,
+			"sleepChangeRate": 0.6235294117647059,
+			"overranRate": 0.7764705882352941,
+			"skillDiminishingRate": 0.6196078431372549
+		},
+		{
+			"agents": 5,
+			"count": 314,
+			"increasedEnjoymentRate": 0.3662420382165605,
+			"sleepChangeRate": 0.6592356687898089,
+			"overranRate": 0.8121019108280255,
+			"skillDiminishingRate": 0.5796178343949044
+		}
+	]
+}
