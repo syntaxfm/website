@@ -17,12 +17,12 @@
 	const LEVELS: readonly SurveyScaleValue[] = [1, 2, 3, 4, 5];
 </script>
 
-<ol class="no-list stack">
+<div class="stack" style:--stack-gap="2.25rem">
 	{#each LIKERT_QUESTION_KEYS as key (key)}
 		{@const meta = SURVEY_QUESTIONS[key]}
 		{@const buckets = distributions[key]}
-		<li class="stack" style:--stack-gap="0.65rem">
-			<div class="stack" style:--stack-gap="0.25rem">
+		<div class="stack" style:--stack-gap="0.75rem">
+			<div class="stack" style:--stack-gap="0.35rem">
 				<h3 class="h4 fv-700">{meta.label}</h3>
 				<p class="readable">{meta.prompt}</p>
 			</div>
@@ -58,9 +58,9 @@
 					</span>
 				{/each}
 			</div>
-		</li>
+		</div>
 	{/each}
-</ol>
+</div>
 
 <style>
 	.bar {

@@ -71,65 +71,67 @@
 </svelte:head>
 
 <article class="ai-health stack">
-	<header class="hero">
-		<div class="stack" style:--stack-gap="1.25rem">
-			<h1 class="fv-700-i">The Vibe Health Check</h1>
-			<p class="readable">
-				How prompting habits, creative flow, output pressure, perceived skills, and sleep move
-				together for developers using AI heavily.
-			</p>
-			<div class="flex">
-				<a
-					class="button button-graphic"
-					href={SURVEY_FORM_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Take the survey
-				</a>
+	<div class="stack" style:--stack-gap="2rem">
+		<header class="hero">
+			<div class="stack" style:--stack-gap="1.25rem">
+				<h1 class="fv-700-i">The Vibe Health Check</h1>
+				<p class="readable">
+					How prompting habits, creative flow, output pressure, perceived skills, and sleep move
+					together for developers using AI heavily.
+				</p>
+				<div class="flex">
+					<a
+						class="button button-graphic"
+						href={SURVEY_FORM_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Take the survey
+					</a>
+				</div>
 			</div>
-		</div>
 
-		<div class="video-frame graphic-card">
-			<iframe
-				src="https://www.youtube-nocookie.com/embed/{COMPANION_VIDEO_ID}"
-				title="Is AI Addictive? Syntax video"
-				loading="lazy"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
-		</div>
-	</header>
+			<div class="video-frame graphic-card">
+				<iframe
+					src="https://www.youtube-nocookie.com/embed/{COMPANION_VIDEO_ID}"
+					title="Is AI Addictive? Syntax video"
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allowfullscreen
+				></iframe>
+			</div>
+		</header>
 
-	<dl class="summary-strip" aria-label="Survey summary">
-		<div class="stack-reverse" style:--stack-gap="0.25rem">
-			<dt class="fs-caption">Responses</dt>
-			<dd class="fs-7 fv-700-i">{format_count(AI_HEALTH_DATA.responseCount)}</dd>
-		</div>
-		<div class="stack-reverse" style:--stack-gap="0.25rem">
-			<dt class="fs-caption">Median concurrent agents</dt>
-			<dd class="fs-7 fv-700-i">{AI_HEALTH_DATA.medianAgents}</dd>
-		</div>
-		<div class="stack-reverse" style:--stack-gap="0.25rem">
-			<dt class="fs-caption">Response window</dt>
-			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.responseWindowLabel}</dd>
-		</div>
-		<div class="stack-reverse" style:--stack-gap="0.25rem">
-			<dt class="fs-caption">Dataset</dt>
-			<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.datasetLabel}</dd>
-		</div>
-	</dl>
+		<dl class="summary-strip" aria-label="Survey summary">
+			<div class="stack-reverse" style:--stack-gap="0.25rem">
+				<dt class="fs-caption">Responses</dt>
+				<dd class="fs-7 fv-700-i">{format_count(AI_HEALTH_DATA.responseCount)}</dd>
+			</div>
+			<div class="stack-reverse" style:--stack-gap="0.25rem">
+				<dt class="fs-caption">Median concurrent agents</dt>
+				<dd class="fs-7 fv-700-i">{AI_HEALTH_DATA.medianAgents}</dd>
+			</div>
+			<div class="stack-reverse" style:--stack-gap="0.25rem">
+				<dt class="fs-caption">Response window</dt>
+				<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.responseWindowLabel}</dd>
+			</div>
+			<div class="stack-reverse" style:--stack-gap="0.25rem">
+				<dt class="fs-caption">Dataset</dt>
+				<dd class="fs-4 fv-700">{AI_HEALTH_DATA.metadata.datasetLabel}</dd>
+			</div>
+		</dl>
 
-	<nav class="jump-nav flex" aria-label="Survey sections">
-		<a class="a fv-600" href="#findings">Key findings</a>
-		<a class="a fv-600" href="#pace">Pace &amp; flow</a>
-		<a class="a fv-600" href="#questions">All 6 questions</a>
-		<a class="a fv-600" href="#sleep-agents">Sleep &amp; agents</a>
-		<a class="a fv-600" href="#correlations">Correlations</a>
-		<a class="a fv-600" href="#research">Research context</a>
-		<a class="a fv-600" href="#methodology">Methodology</a>
-	</nav>
+		<nav class="jump-nav flex" aria-label="Survey sections">
+			<a class="a fv-600" href="#findings">Key findings</a>
+			<a class="a fv-600" href="#pace">Pace &amp; flow</a>
+			<a class="a fv-600" href="#questions">All 6 questions</a>
+			<a class="a fv-600" href="#sleep-agents">Sleep &amp; agents</a>
+			<a class="a fv-600" href="#correlations">Correlations</a>
+			<a class="a fv-600" href="#research">Research context</a>
+			<a class="a fv-600" href="#methodology">Methodology</a>
+		</nav>
+	</div>
 
 	<section id="findings" class="section stack">
 		<h2 class="fv-700-i">What stands out</h2>
@@ -144,7 +146,7 @@
 			{/each}
 		</div>
 
-		<div class="grid" style:gap="1rem">
+		<div class="grid contrast-grid">
 			{#each contrast_insights as insight (insight.id)}
 				<article class="card flat graphic-card stack">
 					<strong class="fs-5 fv-700-i badge br-small">{insight.metric}</strong>
@@ -184,7 +186,7 @@
 		<StoppingSleepSplit split={AI_HEALTH_DATA.stoppingSleep} />
 
 		<div class="chart-panel flat graphic-card stack">
-			<header class="stack" style:--stack-gap="0.35rem">
+			<header class="stack" style:--stack-gap="0.5rem">
 				<h3 class="fv-700">Outcomes across agent count</h3>
 				<p class="readable">
 					Enjoyment and sleep change climb together. Skills diminishing does not follow.
@@ -221,7 +223,7 @@
 		<h2 class="fv-700-i">Broader research context</h2>
 
 		<div class="chart-panel flat graphic-card stack">
-			<header class="stack" style:--stack-gap="0.35rem">
+			<header class="stack" style:--stack-gap="0.5rem">
 				<h3 class="fv-700">Early-career developer employment</h3>
 				<p class="readable">
 					Software developer headcount, percent change from each age band's own 2022 peak (external
@@ -251,9 +253,9 @@
 		<div class="evidence-grid">
 			{#each EVIDENCE_CARDS as card (card.source_label)}
 				<article class="card graphic-card stack">
-					<strong class="fs-7 fv-700-i evidence-metric">{card.metric}</strong>
+					<strong class="fs-7 fv-700-i metric">{card.metric}</strong>
 					<p>{card.claim}</p>
-					<small class="fs-caption">{card.source_label} · {card.citation}</small>
+					<small class="fs-caption citation">{card.source_label} · {card.citation}</small>
 				</article>
 			{/each}
 		</div>
@@ -272,8 +274,9 @@
 
 <style>
 	.ai-health {
-		--stack-gap: 3.5rem;
+		--stack-gap: 4rem;
 
+		padding-block-start: 1.5rem;
 		margin-block-end: 4rem;
 	}
 
@@ -304,7 +307,7 @@
 	.summary-strip {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1rem;
+		gap: 1.25rem;
 		border-block: var(--b-light);
 		padding-block: 1.25rem;
 
@@ -343,13 +346,21 @@
 		}
 	}
 
+	.contrast-grid {
+		gap: 1.25rem;
+	}
+
 	.card {
 		--graphic-card-border: var(--b-light);
 		--graphic-card-radius: var(--br-medium);
 		--graphic-card-shadow: var(--s-graphic);
-		--stack-gap: 0.5rem;
+		--stack-gap: 0.75rem;
 
-		padding: var(--pad-medium);
+		padding: var(--pad-large);
+
+		@media (--below-med) {
+			padding: var(--pad-medium);
+		}
 	}
 
 	.flat {
@@ -359,7 +370,6 @@
 	}
 
 	.metric {
-		color: var(--c-chart-1);
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -384,18 +394,20 @@
 	.evidence-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		gap: 1.25rem;
 
 		@media (--below-med) {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.evidence-metric {
-		color: var(--c-chart-2);
+	.citation {
+		margin-block-start: auto;
 	}
 
 	.methodology {
+		--stack-gap: 0.75rem;
+
 		border-top: var(--b-light);
 		padding-top: 1.5rem;
 	}

@@ -13,7 +13,7 @@
 
 <div class="split-grid">
 	<article class="stage graphic-card stack">
-		<header class="split">
+		<header class="stage-head split">
 			<h3 class="h4 fv-700">Overran intended stopping time often or daily</h3>
 			<strong class="fs-7 fv-700-i rate">{format_percent(split.overranShare.proportion)}</strong>
 		</header>
@@ -72,7 +72,7 @@
 			</div>
 		</div>
 
-		<p class="readable">
+		<p class="readable note">
 			Mid-scale stopping answers sit in neither group, so the two rates are not complements.
 			Descriptive cohort difference, not a causal effect.
 		</p>
@@ -83,7 +83,7 @@
 	.split-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		gap: 1.25rem;
 
 		@media (--below-large) {
 			grid-template-columns: 1fr;
@@ -96,8 +96,19 @@
 		--graphic-card-shadow: none;
 		--stack-gap: 1.25rem;
 
-		padding: var(--pad-medium);
-		justify-content: space-between;
+		padding: var(--pad-large);
+
+		@media (--below-med) {
+			padding: var(--pad-medium);
+		}
+	}
+
+	.stage-head {
+		align-items: flex-start;
+	}
+
+	.note {
+		margin-block-start: auto;
 	}
 
 	.unit-grid {
@@ -125,6 +136,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		font-variant-numeric: tabular-nums;
+		margin-block-start: auto;
 
 		> span {
 			align-items: center;

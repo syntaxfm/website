@@ -388,6 +388,46 @@ export function line_point_coords(
 	});
 }
 
+export function spread_label_ys(
+	targets: readonly number[],
+	min_gap: number,
+	min_y: number,
+	max_y: number
+): number[] {
+	if (targets.length === 0) return [];
+	const items = targets
+		.map((y, index) => ({ index, y: Math.min(max_y, Math.max(min_y, y)) }))
+		.sort((a, b) => a.y - b.y);
+
+	for (let pass = 0; pass < 8; pass += 1) {
+		let moved = false;
+		for (let i = 1; i < items.length; i += 1) {
+			const overlap = min_gap - (items[i].y - items[i - 1].y);
+			if (overlap > 0.01) {
+				items[i - 1].y -= overlap / 2;
+				items[i].y += overlap / 2;
+				moved = true;
+			}
+		}
+		if (items[0].y < min_y) {
+			const shift = min_y - items[0].y;
+			for (const item of items) item.y += shift;
+		}
+		const last = items[items.length - 1];
+		if (last.y > max_y) {
+			const shift = last.y - max_y;
+			for (const item of items) item.y -= shift;
+		}
+		if (!moved) break;
+	}
+
+	const result = new Array<number>(targets.length);
+	for (const item of items) {
+		result[item.index] = Number(Math.min(max_y, Math.max(min_y, item.y)).toFixed(1));
+	}
+	return result;
+}
+
 export function ai_health_schema(site_url: string): Record<string, unknown> {
 	const page_url = `${site_url}/ai-health`;
 	return {

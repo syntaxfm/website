@@ -33,21 +33,21 @@
 			<div class="bars" role="img" aria-label="{spec.title} distribution by scale level">
 				{#each buckets as bucket, index (bucket.value)}
 					{@const is_highlighted = spec.highlight_levels.includes(bucket.value)}
-					{@const height_pct = (bucket.proportion / max_proportion) * 100}
-					<div class="col text-center">
-						<span class="num fs-micro fv-700">{format_percent(bucket.proportion)}</span>
+					{@const bar_px = Math.max(4, Math.round((bucket.proportion / max_proportion) * 112))}
+					<div class="col stack text-center">
 						<div class="track">
+							<span class="num fs-micro fv-700">{format_percent(bucket.proportion)}</span>
 							<span
 								class="bar"
 								class:highlighted={is_highlighted}
-								style:height="{height_pct}%"
+								style:height="{bar_px}px"
 								title="{spec.anchors[index]}: {format_count(bucket.count)} ({format_percent(
 									bucket.proportion
 								)})"
 							></span>
 						</div>
 						<span class="anchor fs-micro">{spec.anchors[index]}</span>
-						<span class="num fs-micro">{format_count(bucket.count)}</span>
+						<span class="num count fs-micro">{format_count(bucket.count)}</span>
 					</div>
 				{/each}
 			</div>
@@ -59,7 +59,7 @@
 	.question-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		gap: 1.25rem;
 
 		@media (--below-large) {
 			grid-template-columns: 1fr;
@@ -72,8 +72,11 @@
 		--graphic-card-shadow: none;
 		--stack-gap: 1.25rem;
 
-		padding: var(--pad-medium);
-		justify-content: space-between;
+		padding: var(--pad-large);
+
+		@media (--below-med) {
+			padding: var(--pad-medium);
+		}
 	}
 
 	.card-head {
@@ -95,17 +98,22 @@
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		gap: 0.65rem;
-		align-items: end;
+		align-items: stretch;
+		margin-block-start: auto;
 	}
 
 	.col {
-		display: grid;
-		gap: 0.3rem;
-		justify-items: center;
+		--stack-gap: 0.3rem;
+
+		align-items: center;
 	}
 
 	.num {
 		font-variant-numeric: tabular-nums;
+	}
+
+	.count {
+		margin-block-start: auto;
 	}
 
 	.anchor {
@@ -114,15 +122,17 @@
 
 	.track {
 		width: 100%;
-		height: 120px;
+		height: 138px;
 		display: flex;
-		align-items: flex-end;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 4px;
 		border-bottom: solid 2px var(--c-fg-2);
 	}
 
 	.bar {
 		width: 100%;
-		min-height: 3px;
 		border-radius: var(--br-small) var(--br-small) 0 0;
 		background: var(--c-fg-2);
 

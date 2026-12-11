@@ -84,9 +84,11 @@
 		</div>
 		<span class="axis-x fs-micro">Own pull past stopping point &rarr;</span>
 	</div>
-	<figcaption class="readable">
-		{format_count(classified_count)} of {format_count(total_count)} respondents answered clearly high
-		(4–5) or low (1–2) on both questions; mid-scale answers are excluded.
+	<figcaption>
+		<p class="readable">
+			{format_count(classified_count)} of {format_count(total_count)} respondents answered clearly high
+			(4–5) or low (1–2) on both questions; mid-scale answers are excluded.
+		</p>
 	</figcaption>
 </figure>
 
@@ -127,7 +129,7 @@
 	.grid-2x2 {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem;
+		gap: 1.25rem;
 
 		@media (--below-med) {
 			grid-template-columns: 1fr;
@@ -138,13 +140,16 @@
 		--graphic-card-border: var(--b-light);
 		--graphic-card-radius: var(--br-medium);
 		--graphic-card-shadow: none;
-		--stack-gap: 0.75rem;
+		--stack-gap: 0.85rem;
 
-		padding: var(--pad-medium);
+		padding: var(--pad-large);
+
+		@media (--below-med) {
+			padding: var(--pad-medium);
+		}
 
 		&.peak {
-			--graphic-card-border: solid 2px var(--c-primary);
-			--graphic-card-shadow: var(--s-graphic);
+			--graphic-card-shadow: -4px 4px 0 var(--c-primary);
 		}
 	}
 

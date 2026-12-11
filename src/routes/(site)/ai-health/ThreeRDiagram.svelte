@@ -45,8 +45,8 @@
 			marker-end="url(#syntax-3r-arrow-dim)"
 		/>
 
-		<path class="edge-active" d="M366 150 L458 84" marker-end="url(#syntax-3r-arrow)" />
-		<path class="edge-active" d="M618 84 L708 150" marker-end="url(#syntax-3r-arrow)" />
+		<path class="edge-active" d="M366 148 L452 103" marker-end="url(#syntax-3r-arrow)" />
+		<path class="edge-active" d="M628 100 L714 145" marker-end="url(#syntax-3r-arrow)" />
 
 		<rect class="box" x="18" y="150" width="136" height="52" rx="8" />
 		<text class="node-label" x="86" y="182">AI Output</text>
@@ -63,9 +63,11 @@
 		<text class="annot dim" x="540" y="206">passive</text>
 		<text class="annot active" x="540" y="24">active, critical</text>
 	</svg>
-	<figcaption class="readable">
-		A result becomes a response only after someone takes responsibility for it. Adapted from
-		Manzotti, <em>npj Artificial Intelligence</em>, 2026.
+	<figcaption>
+		<p class="readable">
+			A result becomes a response only after someone takes responsibility for it. Adapted from
+			Manzotti, <em>npj Artificial Intelligence</em>, 2026.
+		</p>
 	</figcaption>
 </figure>
 

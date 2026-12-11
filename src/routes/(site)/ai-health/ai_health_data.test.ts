@@ -6,7 +6,8 @@ import {
 	format_percent,
 	get_strongest_associations,
 	highlight_share,
-	line_point_coords
+	line_point_coords,
+	spread_label_ys
 } from './ai_health_data';
 
 describe('ai_health_data', () => {
@@ -50,5 +51,12 @@ describe('ai_health_data', () => {
 			{ x: 60, y: 60, value: 0.5 },
 			{ x: 110, y: 20, value: 1 }
 		]);
+	});
+
+	it('separates colliding end-label y positions while preserving series order', () => {
+		const ys = spread_label_ys([160, 96, 108], 20, 28, 238);
+		expect(ys[0]).toBe(160);
+		expect(ys[2] - ys[1]).toBeGreaterThanOrEqual(20);
+		expect(ys[1]).toBeLessThan(ys[2]);
 	});
 });

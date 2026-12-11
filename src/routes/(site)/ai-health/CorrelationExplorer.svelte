@@ -47,39 +47,37 @@
 	}
 </script>
 
-<div class="stack" style:--stack-gap="1.5rem">
+<div class="stack" style:--stack-gap="1.25rem">
 	<div class="two-col">
 		<article class="panel graphic-card stack">
 			<h3 class="h4 fv-700">Strongest associations</h3>
-			<ol class="no-list stack" style:--stack-gap="0.65rem">
+			<div class="stack" style:--stack-gap="0.65rem">
 				{#each associations as item (`${item.first}-${item.second}`)}
 					{@const is_active =
 						(selected_x === item.first && selected_y === item.second) ||
 						(selected_x === item.second && selected_y === item.first)}
-					<li>
-						<button
-							type="button"
-							class="assoc-btn bg-shade-or-tint-light br-small"
-							class:active={is_active}
-							onclick={() => select_pair(item.first, item.second)}
-						>
-							<span class="rho fs-caption fv-700 br-small">ρ {item.coefficient.toFixed(2)}</span>
-							<span class="stack" style:--stack-gap="0.25rem">
-								<strong class="fv-700">
-									{SURVEY_QUESTIONS[item.first].label} &times; {SURVEY_QUESTIONS[item.second].label}
-								</strong>
-								<span>{item.text}</span>
-							</span>
-						</button>
-					</li>
+					<button
+						type="button"
+						class="assoc-btn bg-shade-or-tint-light br-small"
+						class:active={is_active}
+						onclick={() => select_pair(item.first, item.second)}
+					>
+						<span class="rho fs-caption fv-700 br-small">ρ {item.coefficient.toFixed(2)}</span>
+						<span class="stack" style:--stack-gap="0.3rem">
+							<strong class="fv-700">
+								{SURVEY_QUESTIONS[item.first].label} &times; {SURVEY_QUESTIONS[item.second].label}
+							</strong>
+							<span>{item.text}</span>
+						</span>
+					</button>
 				{/each}
-			</ol>
+			</div>
 			<p class="readable">Spearman rank correlation. Association does not establish cause.</p>
 		</article>
 
 		<article class="panel graphic-card stack">
 			<h3 class="h4 fv-700">Average response profile (1–5)</h3>
-			<dl class="stack" style:--stack-gap="0.85rem">
+			<dl class="stack" style:--stack-gap="1.1rem">
 				{#each SURVEY_QUESTION_KEYS as key (key)}
 					{@const meta = SURVEY_QUESTIONS[key]}
 					{@const avg = averages[key]}
@@ -170,7 +168,7 @@
 
 			<svg
 				class="bubble-svg"
-				viewBox="0 0 380 340"
+				viewBox="0 0 472 344"
 				role="img"
 				aria-label="Response counts for {SURVEY_QUESTIONS[selected_x].label} by {SURVEY_QUESTIONS[
 					selected_y
@@ -178,12 +176,12 @@
 			>
 				{#each SCALE_DESC as y_val, row_index (y_val)}
 					{@const cy = 28 + row_index * 52}
-					<text class="bubble-axis" x="98" y={cy + 4} text-anchor="end">
+					<text class="bubble-axis" x="178" y={cy + 4} text-anchor="end">
 						{y_val}
 						{SURVEY_QUESTIONS[selected_y].scale[y_val]}
 					</text>
 					{#each SCALE as x_val, col_index (x_val)}
-						{@const cx = 132 + col_index * 54}
+						{@const cx = 212 + col_index * 54}
 						{@const count = active_matrix[x_val - 1]?.[y_val - 1] ?? 0}
 						{@const r = bubble_radius(count)}
 						<rect class="cell-bg" x={cx - 24} y={cy - 24} width="48" height="48" rx="4" />
@@ -203,10 +201,10 @@
 				{/each}
 
 				{#each SCALE as x_val, col_index (x_val)}
-					{@const cx = 132 + col_index * 54}
+					{@const cx = 212 + col_index * 54}
 					<text class="bubble-axis" x={cx} y="294" text-anchor="middle">{x_val}</text>
 				{/each}
-				<text class="bubble-title" x="240" y="322" text-anchor="middle">
+				<text class="bubble-title" x="320" y="324" text-anchor="middle">
 					{SURVEY_QUESTIONS[selected_x].label}
 				</text>
 			</svg>
@@ -220,7 +218,8 @@
 	.two-col {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		gap: 1.25rem;
+		align-items: start;
 
 		@media (--below-large) {
 			grid-template-columns: 1fr;
@@ -231,9 +230,13 @@
 		--graphic-card-border: var(--b-light);
 		--graphic-card-radius: var(--br-medium);
 		--graphic-card-shadow: none;
-		--stack-gap: 1rem;
+		--stack-gap: 1.25rem;
 
-		padding: var(--pad-medium);
+		padding: var(--pad-large);
+
+		@media (--below-med) {
+			padding: var(--pad-medium);
+		}
 	}
 
 	.assoc-btn {
