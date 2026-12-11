@@ -1,0 +1,60 @@
+/* Syntax theme bridge for LayerChart (.lc-*) and shared chart surfaces */
+.lc-root-container,
+.lc-tooltip-root {
+	--color-primary: var(--c-chart-1);
+	--color-secondary: var(--c-chart-2);
+	--color-surface-100: var(--c-bg);
+	--color-surface-200: var(--c-fg-05);
+	--color-surface-300: var(--c-bg);
+	--color-surface-content: var(--c-fg);
+}
+
+.lc-root-container .lc-axis-rule,
+.lc-root-container .lc-axis-tick {
+	stroke: var(--c-fg-2);
+}
+
+.lc-root-container .lc-axis-grid {
+	stroke: var(--c-fg-1);
+}
+
+.lc-root-container .lc-axis-label,
+.lc-root-container .lc-axis-tick-label {
+	font-family: var(--ff-body);
+	font-size: var(--fs-1);
+	fill: var(--c-fg);
+	stroke: none;
+	font-variation-settings: var(--fv-400);
+	font-variant-numeric: tabular-nums;
+}
+
+.lc-tooltip-container:not([data-variant='none']) {
+	background-color: var(--c-bg);
+	color: var(--c-fg);
+	border: var(--b-light);
+	border-radius: var(--br-small);
+	box-shadow: var(--s-graphic);
+	padding: var(--pad-small) var(--pad-medium);
+	font-family: var(--ff-body);
+	font-size: var(--fs-1);
+	line-height: 1.5;
+	backdrop-filter: none;
+}
+
+.lc-tooltip-header {
+	font-variation-settings: var(--fv-700);
+	color: var(--c-fg);
+	margin-bottom: var(--pad-xsmall);
+}
+
+.lc-tooltip-root .label {
+	background: transparent;
+	padding: 0;
+	text-transform: none;
+	color: var(--c-fg);
+}
+
+.lc-tooltip-item-value {
+	font-variation-settings: var(--fv-700);
+	font-variant-numeric: tabular-nums;
+}

@@ -5,9 +5,7 @@ import {
 	format_count,
 	format_percent,
 	get_strongest_associations,
-	highlight_share,
-	line_point_coords,
-	spread_label_ys
+	highlight_share
 } from './ai_health_data';
 
 describe('ai_health_data', () => {
@@ -38,25 +36,5 @@ describe('ai_health_data', () => {
 		expect(share.count).toBe(2535);
 		expect(format_percent(share.proportion)).toBe('71%');
 		expect(format_count(share.count)).toBe('2,535');
-	});
-
-	it('maps series values onto SVG coordinates within the chart box', () => {
-		const points = line_point_coords(
-			[0, 0.5, 1],
-			{ min: 0, max: 1 },
-			{ left: 10, top: 20, width: 100, height: 80 }
-		);
-		expect(points).toEqual([
-			{ x: 10, y: 100, value: 0 },
-			{ x: 60, y: 60, value: 0.5 },
-			{ x: 110, y: 20, value: 1 }
-		]);
-	});
-
-	it('separates colliding end-label y positions while preserving series order', () => {
-		const ys = spread_label_ys([160, 96, 108], 20, 28, 238);
-		expect(ys[0]).toBe(160);
-		expect(ys[2] - ys[1]).toBeGreaterThanOrEqual(20);
-		expect(ys[1]).toBeLessThan(ys[2]);
 	});
 });

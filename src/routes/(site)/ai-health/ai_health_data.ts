@@ -1,3 +1,4 @@
+import type { LineSeries } from '#lib/charts/LineChart.svelte';
 import raw_dashboard_data from './dashboard_data.json';
 
 export const SURVEY_QUESTION_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'agents'] as const;
@@ -110,14 +111,6 @@ export interface AssociationFinding {
 	coefficient: number;
 	sample_size: number;
 	text: string;
-}
-
-export interface LineSeries {
-	id: string;
-	label: string;
-	values: readonly number[];
-	tone: 'primary' | 'secondary' | 'tertiary' | 'muted';
-	dashed?: boolean;
 }
 
 export interface EvidenceCard {
@@ -371,61 +364,6 @@ export function get_strongest_associations(
 	return candidates
 		.sort((a, b) => Math.abs(b.coefficient) - Math.abs(a.coefficient))
 		.slice(0, limit);
-}
-
-export function line_point_coords(
-	values: readonly number[],
-	domain: { min: number; max: number },
-	box: { left: number; top: number; width: number; height: number }
-): { x: number; y: number; value: number }[] {
-	const span = domain.max - domain.min || 1;
-	const steps = Math.max(values.length - 1, 1);
-	return values.map((value, index) => {
-		const x = box.left + (index / steps) * box.width;
-		const normalized = (value - domain.min) / span;
-		const y = box.top + (1 - normalized) * box.height;
-		return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), value };
-	});
-}
-
-export function spread_label_ys(
-	targets: readonly number[],
-	min_gap: number,
-	min_y: number,
-	max_y: number
-): number[] {
-	if (targets.length === 0) return [];
-	const items = targets
-		.map((y, index) => ({ index, y: Math.min(max_y, Math.max(min_y, y)) }))
-		.sort((a, b) => a.y - b.y);
-
-	for (let pass = 0; pass < 8; pass += 1) {
-		let moved = false;
-		for (let i = 1; i < items.length; i += 1) {
-			const overlap = min_gap - (items[i].y - items[i - 1].y);
-			if (overlap > 0.01) {
-				items[i - 1].y -= overlap / 2;
-				items[i].y += overlap / 2;
-				moved = true;
-			}
-		}
-		if (items[0].y < min_y) {
-			const shift = min_y - items[0].y;
-			for (const item of items) item.y += shift;
-		}
-		const last = items[items.length - 1];
-		if (last.y > max_y) {
-			const shift = last.y - max_y;
-			for (const item of items) item.y -= shift;
-		}
-		if (!moved) break;
-	}
-
-	const result = new Array<number>(targets.length);
-	for (const item of items) {
-		result[item.index] = Number(Math.min(max_y, Math.max(min_y, item.y)).toFixed(1));
-	}
-	return result;
 }
 
 export function ai_health_schema(site_url: string): Record<string, unknown> {
