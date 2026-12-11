@@ -34,8 +34,6 @@
 		aria_label: string;
 	} = $props();
 
-	const ssr_width = typeof window === 'undefined' ? 472 : undefined;
-
 	let y_domain_desc = $derived([...y_labels].reverse());
 
 	let cells = $derived.by(() => {
@@ -71,8 +69,6 @@
 
 <div class="chart-stage" style:height="{height}px" role="img" aria-label={aria_label}>
 	<Chart
-		ssr
-		width={ssr_width}
 		data={cells}
 		x="x_label"
 		xDomain={[...x_labels]}
@@ -168,6 +164,7 @@
 
 <style>
 	.chart-stage {
+		position: relative;
 		width: 100%;
 		min-width: 0;
 	}

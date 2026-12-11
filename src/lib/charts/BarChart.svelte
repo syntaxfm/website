@@ -27,8 +27,6 @@
 		aria_label: string;
 	} = $props();
 
-	const ssr_width = typeof window === 'undefined' ? 420 : undefined;
-
 	let max_value = $derived(Math.max(...items.map((item) => item.value), 0.01));
 	let x_domain = $derived(items.map((item) => item.id));
 </script>
@@ -36,8 +34,6 @@
 <div class="stack" style:--stack-gap="0.4rem">
 	<div class="chart-stage" style:height="{height}px" role="img" aria-label={aria_label}>
 		<Chart
-			ssr
-			width={ssr_width}
 			data={[...items]}
 			x="id"
 			xDomain={x_domain}
@@ -107,6 +103,7 @@
 
 <style>
 	.chart-stage {
+		position: relative;
 		width: 100%;
 		min-width: 0;
 	}

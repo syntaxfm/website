@@ -1,4 +1,8 @@
 /* Syntax theme bridge for LayerChart (.lc-*) and shared chart surfaces */
+.lc-root-container {
+	position: relative;
+}
+
 .lc-root-container,
 .lc-tooltip-root {
 	--color-primary: var(--c-chart-1);

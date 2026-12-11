@@ -36,8 +36,6 @@
 		aria_label: string;
 	} = $props();
 
-	const ssr_width = typeof window === 'undefined' ? 680 : undefined;
-
 	let rows = $derived(
 		categories.map((category, index) => {
 			const row: Record<string, string | number> = { category };
@@ -98,8 +96,6 @@
 
 	<div class="chart-stage" style:height="{height}px" role="img" aria-label={aria_label}>
 		<Chart
-			ssr
-			width={ssr_width}
 			data={rows}
 			x="category"
 			xDomain={[...categories]}
@@ -211,6 +207,7 @@
 	}
 
 	.chart-stage {
+		position: relative;
 		width: 100%;
 		min-width: 0;
 	}
