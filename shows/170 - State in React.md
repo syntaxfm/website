@@ -74,7 +74,7 @@ Get a 30 day free trial of Freshbooks at [freshbooks.com/syntax](https://freshbo
 * [hype.codes](https://hype.codes/)
 * [providerCompose.js](https://gist.github.com/stolinski/2d9545e19dd67bda64143cb1aae04ac0)
 * [Relay](https://relay.dev/)
-* [React Podcast](https://reactpodcast.simplecast.fm/)
+* [React Podcast](https://chantastic.fm/)
 
 ## ××× SIIIIICK ××× PIIIICKS ×××
 * Scott: [Command Line Heroes](https://www.redhat.com/en/command-line-heroes)
