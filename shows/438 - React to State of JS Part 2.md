@@ -25,7 +25,7 @@ Get a 30 day free trial of Freshbooks at [freshbooks.com/syntax](https://freshbo
 * **[01:20](#t=01:20)** Scott's new sound panels
 * **[03:32](#t=03:32)** Instacart
 * [2021 State of JS Survey](https://2021.stateofjs.com/en-US/)
-* [Tauri](https://tauri.studio)
+* [Tauri](https://tauri.app)
 * **[07:46](#t=07:46)** Mobile and Desktop libraries
 * **[13:50](#t=13:50)** Testing
 * [Vitest](https://vitest.dev)
