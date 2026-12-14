@@ -11,8 +11,9 @@
 
 	const RELATED_COUNT = 5;
 
-	let related = $derived(await get_related_content(content_id));
-	let popular = $derived(await get_most_popular_content_this_week());
+	let [related, popular] = $derived(
+		await Promise.all([get_related_content(content_id), get_most_popular_content_this_week()])
+	);
 	// Most Popular sits right below, so nothing it shows is repeated here
 	let items = $derived.by(() => {
 		const popular_ids = new Set(
