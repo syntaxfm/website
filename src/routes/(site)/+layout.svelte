@@ -122,6 +122,10 @@
 		background-size: var(--texture-speckle-size);
 	}
 
+	.theme-wrapper:has(:global(.home-hero)) {
+		container-type: inline-size;
+	}
+
 	.skip-to-main-content {
 		position: absolute;
 		top: -1000px;
