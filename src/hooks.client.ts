@@ -2,12 +2,17 @@
 // https://kit.svelte.dev/docs/hooks
 
 import { dev } from '$app/env';
+import { PUBLIC_SENTRY_SPOTLIGHT } from '$app/env/public';
 import { handleErrorWithSentry } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
 
+const SENTRY_DSN =
+	'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264';
+const local_spotlight = dev && PUBLIC_SENTRY_SPOTLIGHT ? PUBLIC_SENTRY_SPOTLIGHT : undefined;
+
 Sentry.init({
-	dsn: 'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264',
-	tunnel: '/api/errors',
+	dsn: local_spotlight ? undefined : SENTRY_DSN,
+	...(local_spotlight ? { spotlight: local_spotlight } : { tunnel: '/api/errors' }),
 	// Envelopes with replay data are sent as binary, which fetch sends without a Content-Type, and
 	// SvelteKit reads a request without one as having no body.
 	transportOptions: { headers: { 'Content-Type': 'application/x-sentry-envelope' } },

@@ -6,6 +6,7 @@ import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { form_data } from 'sk-form-data';
 
 import { dev } from '$app/env';
+import { SENTRY_SPOTLIGHT } from '$app/env/private';
 import { PUBLIC_URL } from '$app/env/public';
 import { PRODUCTION_HOST } from '$const';
 import { canonical_redirect, security_headers } from '$server/canonical_host';
@@ -32,9 +33,14 @@ import { is_mcp_request } from '$server/mcp/mcp_route';
 // * START UP
 // Sentry on Cloudflare Workers: the SDK starts per request inside this handle (Node's Sentry.init,
 // profiling and the Redis integration don't run in a Worker). It must be the first handle.
+const SENTRY_DSN =
+	'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264';
+const local_spotlight = dev && SENTRY_SPOTLIGHT ? SENTRY_SPOTLIGHT : undefined;
+
 const sentry_init = Sentry.initCloudflareSentryHandle({
 	release: `syntax@${APP_VERSION}`,
-	dsn: 'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264',
+	dsn: local_spotlight ? undefined : SENTRY_DSN,
+	spotlight: local_spotlight ?? false,
 	tracesSampleRate: 1,
 	environment: dev ? 'development' : 'production'
 });

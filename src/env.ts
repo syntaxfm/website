@@ -28,5 +28,8 @@ export const variables = defineEnvVars({
 	// Development only: browser-facing origins the request alone doesn't show, such as an HTTPS
 	// proxy's `https://dev.example`. The same setting @syntaxfm/auth-local reads (see vite.config.ts).
 	SYNTAX_AUTH_PUBLIC_ORIGINS: { schema: optional },
-	PUBLIC_TURNSTILE_SITE_KEY: { public: true, schema: optional }
+	PUBLIC_TURNSTILE_SITE_KEY: { public: true, schema: optional },
+	// Development only: optional local Sentry (Spotlight) receiver URLs.
+	SENTRY_SPOTLIGHT: { schema: optional },
+	PUBLIC_SENTRY_SPOTLIGHT: { public: true, schema: optional }
 });
