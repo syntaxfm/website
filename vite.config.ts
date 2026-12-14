@@ -8,6 +8,7 @@ import { defineConfig } from 'vitest/config';
 import { codecovSvelteKitPlugin } from '@codecov/sveltekit-plugin';
 import { syntax_auth } from '@syntaxfm/auth-local';
 import { loadEnv } from 'vite';
+import { spotlight_receiver } from './vite/spotlight_receiver.ts';
 
 export default defineConfig(({ mode, command }) => {
 	const env = loadEnv(mode, process.cwd(), '');
@@ -30,6 +31,8 @@ export default defineConfig(({ mode, command }) => {
 			syntax_auth({
 				public_origins: (env.SYNTAX_AUTH_PUBLIC_ORIGINS ?? '').split(/[\s,]+/).filter(Boolean)
 			}),
+			// Dev only: a local Sentry receiver unless .env.local's SENTRY_SPOTLIGHT names another one
+			spotlight_receiver({ is_enabled: !env.SENTRY_SPOTLIGHT }),
 			// `adapter` set by hand: Sentry can't detect Alchemy's injected Cloudflare adapter
 			sentrySvelteKit({
 				adapter: 'cloudflare',

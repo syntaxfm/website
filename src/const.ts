@@ -9,6 +9,10 @@ export const DAYS_OF_WEEK_TYPES: { [key: number]: 'HASTY' | 'TASTY' | 'SUPPER' |
 
 export const CURRENT_YEAR = new Date().getFullYear();
 
+// Development: where Sentry sends errors, traces and logs when SENTRY_SPOTLIGHT isn't set. The dev
+// server starts a Spotlight receiver here (vite/spotlight_receiver.ts); view it at local.sentry.dev.
+export const SPOTLIGHT_URL = 'http://localhost:8969/stream';
+
 // PUBLIC_URL of the live site. Betas and previews don't get crawled or counted in analytics.
 export const PRODUCTION_HOST = 'syntax.fm';
 

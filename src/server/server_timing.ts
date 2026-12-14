@@ -2,6 +2,7 @@
 // data and remote function request shows where its server time went in DevTools' Timing tab:
 // `auth` (Syntax Auth session check + Profile lookup), `db` (every database query) and `app`
 // (the whole request).
+import * as Sentry from '@sentry/sveltekit';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getRequestEvent } from '$app/server';
 
@@ -46,8 +47,9 @@ function current_event(): RequestEvent | null {
 
 // postgres.js queries run when awaited, so this wraps `then` to time from await to settle (which
 // includes waiting for the connection). The query object itself is returned, so chained calls
-// like `.values()` keep working.
-export function time_query<Q extends PromiseLike<unknown>>(query: Q): Q {
+// like `.values()` keep working. Each query is also a Sentry span with its SQL, for Sentry's
+// Queries view (and Spotlight's in development).
+export function time_query<Q extends PromiseLike<unknown>>(query: Q, sql: string): Q {
 	const event = current_event();
 	if (!event) return query;
 	const original_then = query.then.bind(query);
@@ -58,13 +60,22 @@ export function time_query<Q extends PromiseLike<unknown>>(query: Q): Q {
 			on_rejected?: ((reason: unknown) => unknown) | null
 		) => {
 			const start = performance.now();
+			const span = Sentry.startInactiveSpan({
+				name: sql,
+				op: 'db.sql.query',
+				onlyIfParent: true,
+				attributes: { 'db.system.name': 'postgresql', 'db.query.text': sql }
+			});
 			return original_then(
 				(value) => {
 					add_timing(event, 'db', performance.now() - start);
+					span.end();
 					return on_fulfilled ? on_fulfilled(value) : value;
 				},
 				(reason: unknown) => {
 					add_timing(event, 'db', performance.now() - start);
+					span.setStatus({ code: 2, message: 'internal_error' });
+					span.end();
 					if (on_rejected) return on_rejected(reason);
 					throw reason;
 				}

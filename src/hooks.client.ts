@@ -5,10 +5,12 @@ import { dev } from '$app/env';
 import { PUBLIC_SENTRY_SPOTLIGHT } from '$app/env/public';
 import { handleErrorWithSentry } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
+import { SPOTLIGHT_URL } from '$const';
 
 const SENTRY_DSN =
 	'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264';
-const local_spotlight = dev && PUBLIC_SENTRY_SPOTLIGHT ? PUBLIC_SENTRY_SPOTLIGHT : undefined;
+// Development sends everything to a local Spotlight receiver (see hooks.server.ts)
+const local_spotlight = dev ? PUBLIC_SENTRY_SPOTLIGHT || SPOTLIGHT_URL : undefined;
 
 Sentry.init({
 	dsn: local_spotlight ? undefined : SENTRY_DSN,
@@ -28,6 +30,7 @@ Sentry.init({
 
 	// If you don't want to use Session Replay, just remove the line below:
 	integrations: [
+		...(dev ? [Sentry.consoleLoggingIntegration()] : []),
 		Sentry.browserProfilingIntegration(),
 		Sentry.replayIntegration({
 			maskAllText: false,

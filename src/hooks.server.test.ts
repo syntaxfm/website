@@ -15,7 +15,9 @@ vi.mock('@sentry/sveltekit', () => ({
 		(): Handle =>
 		async ({ event, resolve }) =>
 			resolve(event),
-	handleErrorWithSentry: () => vi.fn()
+	handleErrorWithSentry: () => vi.fn(),
+	consoleLoggingIntegration: () => ({ name: 'ConsoleLogs' }),
+	startInactiveSpan: () => ({ end: vi.fn(), setStatus: vi.fn() })
 }));
 vi.mock('sk-form-data', () => ({
 	form_data: (({ event, resolve }) => resolve(event)) satisfies Handle

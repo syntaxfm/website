@@ -32,7 +32,7 @@ function connect(connection_url: string | undefined) {
 	// Drizzle runs every query through `unsafe`
 	const unsafe = client.unsafe.bind(client);
 	client.unsafe = ((...args: Parameters<typeof unsafe>) =>
-		time_query(unsafe(...args))) as typeof client.unsafe;
+		time_query(unsafe(...args), args[0])) as typeof client.unsafe;
 	return drizzle(client, { schema, logger: false });
 }
 

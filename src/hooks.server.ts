@@ -8,7 +8,7 @@ import { form_data } from 'sk-form-data';
 import { dev } from '$app/env';
 import { SENTRY_SPOTLIGHT } from '$app/env/private';
 import { PUBLIC_URL } from '$app/env/public';
-import { PRODUCTION_HOST } from '$const';
+import { PRODUCTION_HOST, SPOTLIGHT_URL } from '$const';
 import { canonical_redirect, security_headers } from '$server/canonical_host';
 import { server_timing_header } from '$server/server_timing';
 
@@ -35,13 +35,16 @@ import { is_mcp_request } from '$server/mcp/mcp_route';
 // profiling and the Redis integration don't run in a Worker). It must be the first handle.
 const SENTRY_DSN =
 	'https://ea134756b8f244ff99638864ce038567@o4505358925561856.ingest.sentry.io/4505358945419264';
-const local_spotlight = dev && SENTRY_SPOTLIGHT ? SENTRY_SPOTLIGHT : undefined;
+// Development sends everything to a local Spotlight receiver (vite/spotlight_receiver.ts), never
+// to sentry.io. Console output becomes Sentry logs there; production keeps logs off.
+const local_spotlight = dev ? SENTRY_SPOTLIGHT || SPOTLIGHT_URL : undefined;
 
 const sentry_init = Sentry.initCloudflareSentryHandle({
 	release: `syntax@${APP_VERSION}`,
 	dsn: local_spotlight ? undefined : SENTRY_DSN,
 	spotlight: local_spotlight ?? false,
 	tracesSampleRate: 1,
+	integrations: dev ? [Sentry.consoleLoggingIntegration()] : [],
 	environment: dev ? 'development' : 'production'
 });
 
