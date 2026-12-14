@@ -23,6 +23,11 @@ Bass!
 		color-scheme: light dark;
 	}
 
+	/* Full-bleed bands size with cqi: unlike vw, it excludes a classic scrollbar, so they don't overflow. */
+	body {
+		container-type: inline-size;
+	}
+
 	*,
 	*::before,
 	*::after {

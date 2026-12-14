@@ -95,8 +95,8 @@
 
 		position: relative;
 		overflow: clip;
-		width: 100vi;
-		margin-inline: calc(50% - 50vi);
+		width: 100cqi;
+		margin-inline: calc(50% - 50cqi);
 		padding-block: clamp(2.5rem, 6vw, 5rem);
 		padding-inline: var(--pad-medium);
 		background-color: var(--c-primary);
