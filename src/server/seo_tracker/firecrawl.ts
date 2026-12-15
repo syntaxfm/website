@@ -119,6 +119,9 @@ export async function batch_scrape_markdown(
 					formats: ['markdown'],
 					waitFor: wait_ms,
 					location: { country: 'US' },
+					// Firecrawl's main-content filter drops Spotify's section and episode headings
+					// (since 2026-12), which the search parser reads
+					onlyMainContent: false,
 					// Never Firecrawl's cached copy: each snapshot reads the pages as they are now
 					maxAge: 0
 				})

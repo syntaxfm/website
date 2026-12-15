@@ -71,7 +71,7 @@ describe('batch_scrape_markdown', () => {
 		const result = await pending;
 
 		const [, start] = fetch_fn.mock.calls[0];
-		expect(JSON.parse(String(start?.body))).toMatchObject({ urls, maxAge: 0 });
+		expect(JSON.parse(String(start?.body))).toMatchObject({ urls, maxAge: 0, onlyMainContent: false });
 		expect(result).toEqual({
 			pages: new Map([
 				[urls[0], { ok: true, markdown: '# B' }],
