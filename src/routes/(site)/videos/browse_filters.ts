@@ -1,3 +1,5 @@
+import type { ResolvedPathname } from '$app/types';
+
 // /videos filters, read from the URL. Anything unknown falls back to the default view.
 
 // live: the Monday episodes cut from the live stream, also counted as podcast episodes
@@ -48,6 +50,27 @@ export function read_browse_filters(params: ReadableParams): BrowseFilters {
 
 export function is_filtered_view(params: ReadableParams) {
 	return NOINDEX_PARAMS.some((param) => params.has(param));
+}
+
+// Build every link from the parsed filters. Copying the whole query into the HTML gives crawlers
+// another copy of the list for every deploy retry (?fresh=...), tracking code and parameter order.
+export function browse_href(
+	search: string,
+	key: (typeof NOINDEX_PARAMS)[number] | 'page',
+	value: string | number
+): ResolvedPathname {
+	const params = new URLSearchParams(search);
+	params.set(key, String(value));
+	const { type, topic, order, per_page, page } = read_browse_filters(params);
+
+	const query = new URLSearchParams();
+	if (type !== 'all') query.set('type', type);
+	if (topic) query.set('topic', topic);
+	if (order === 'asc') query.set('order', order);
+	if (per_page !== DEFAULT_PER_PAGE) query.set('perPage', String(per_page));
+	// A different filter can have fewer pages, so start it on the first page.
+	if (key === 'page' && page > 1) query.set('page', String(page));
+	return (query.size ? `/videos?${query}` : '/videos') as ResolvedPathname;
 }
 
 type FilterOption = { value: string; label: string };

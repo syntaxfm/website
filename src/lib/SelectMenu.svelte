@@ -4,24 +4,24 @@
 	import Icon from './Icon.svelte';
 	// Polyfill for Popover. Remove once Firefox supports it. https://caniuse.com/?search=popover
 	import { browser } from '$app/env';
-	import { page } from '$app/state';
 	import type { ResolvedPathname } from '$app/types';
 	import { apply, isSupported } from '@oddbird/popover-polyfill/fn';
-	import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	if (!isSupported() && browser) {
 		apply();
 	}
-	interface Props {
+	type Props = {
 		options: { value: string; label: string }[];
 		button_icon?: IconName[number] | null;
 		value_as_label?: boolean;
 		button_text: string;
 		popover_id: string;
 		value?: string;
-		onselect?: (value: string) => void;
 		disabled?: boolean;
-	}
+	} & (
+		| { onselect: (value: string) => void; href_for?: never }
+		| { href_for: (value: string) => ResolvedPathname; onselect?: never }
+	);
 
 	let {
 		options,
@@ -31,24 +31,9 @@
 		popover_id,
 		value = '',
 		onselect,
+		href_for,
 		disabled = false
 	}: Props = $props();
-	let id = $derived(popover_id.replace('filter-', ''));
-	// let searchParams = new URLSearchParams(window.location.search);
-	//
-
-	function generate_search_params(id: string, value: string): ResolvedPathname {
-		const search_params = new SvelteURLSearchParams(page.url.search);
-		// A new filter starts the list over, an old page number could be past its end
-		search_params.delete('page');
-		if (!value) {
-			search_params.delete(id);
-		} else {
-			search_params.set(id, value);
-		}
-		const query = search_params.toString();
-		return (query ? `${page.url.pathname}?${query}` : page.url.pathname) as ResolvedPathname;
-	}
 
 	function close_popover_when_selected(node: HTMLDivElement) {
 		function handle_popover_selection(event: MouseEvent) {
@@ -95,9 +80,8 @@
 						class:selected={option.value === value}
 						onclick={() => onselect(option.value)}>{option.label}</button
 					>
-				{:else}
-					<a class:selected={option.value === value} href={generate_search_params(id, option.value)}
-						>{option.label}</a
+				{:else if href_for}
+					<a class:selected={option.value === value} href={href_for(option.value)}>{option.label}</a
 					>
 				{/if}
 			{/each}

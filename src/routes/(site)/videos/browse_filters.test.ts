@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	browse_href,
 	get_option_label,
 	is_filtered_view,
 	read_browse_filters,
@@ -7,6 +8,33 @@ import {
 } from './browse_filters';
 
 const params = (query: string) => new URLSearchParams(query);
+
+describe('browse_href', () => {
+	const search = '?fresh=abc&page=3&perPage=49&topic=css&utm_source=test&order=asc&type=video';
+
+	it('keeps only the active filters in a fixed order when paging', () => {
+		expect(browse_href(search, 'page', 2)).toBe(
+			'/videos?type=video&topic=css&order=asc&perPage=49&page=2'
+		);
+		expect(browse_href('?topic=css&type=video', 'page', 1)).toBe('/videos?type=video&topic=css');
+	});
+
+	it('starts each changed filter at page one and drops defaults', () => {
+		expect(browse_href(search, 'type', '')).toBe('/videos?topic=css&order=asc&perPage=49');
+		expect(browse_href(search, 'topic', 'js')).toBe(
+			'/videos?type=video&topic=js&order=asc&perPage=49'
+		);
+		expect(browse_href(search, 'order', '')).toBe('/videos?type=video&topic=css&perPage=49');
+		expect(browse_href(search, 'perPage', '29')).toBe('/videos?type=video&topic=css&order=asc');
+	});
+
+	it('collapses duplicate, unknown and invalid values to the rendered view', () => {
+		expect(browse_href('?type=all&type=live&topic=Bad!&perPage=29&fresh=abc', 'page', 1)).toBe(
+			'/videos'
+		);
+		expect(browse_href('?fresh=abc', 'page', 2)).toBe('/videos?page=2');
+	});
+});
 
 describe('read_browse_filters', () => {
 	it('shows everything, newest first, on a plain visit', () => {
