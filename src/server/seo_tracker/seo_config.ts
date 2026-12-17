@@ -53,7 +53,11 @@ export const TRACKED_SEARCH_GROUPS = [
 			'cursor vs claude code', // 8.1k, 2
 			'ai coding agents', // 8.1k, 30
 			'context engineering', // 4.4k, 41
-			'agentic coding' // 2.9k, 12
+			'agentic coding', // 2.9k, 12
+			// Added 2026-12-17 for AI benchmarks video; demand fills on next snapshot
+			'ai benchmarks',
+			'llm benchmarks',
+			'best ai coding model'
 		]
 	},
 	{
