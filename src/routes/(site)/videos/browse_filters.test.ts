@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
 	browse_href,
+	browse_indexing,
 	get_option_label,
-	is_filtered_view,
 	read_browse_filters,
 	TYPE_OPTIONS
 } from './browse_filters';
@@ -68,15 +68,32 @@ describe('read_browse_filters', () => {
 	});
 });
 
-describe('is_filtered_view', () => {
-	it('keeps plain pages in search results, page numbers included', () => {
-		expect(is_filtered_view(params(''))).toBe(false);
-		expect(is_filtered_view(params('page=4'))).toBe(false);
+describe('browse_indexing', () => {
+	it.each([
+		['', '/videos'],
+		['page=4', '/videos?page=4'],
+		['type=podcast', '/videos?type=podcast'],
+		['topic=css&page=2', '/videos?topic=css&page=2'],
+		['page=1&type=all&topic=css&order=desc&perPage=29', '/videos?topic=css'],
+		['utm_source=news&page=2&topic=css&fresh=abc&type=live', '/videos?type=live&topic=css&page=2']
+	])('gives %s a clean canonical when there are results', (search, path) => {
+		expect(browse_indexing(read_browse_filters(params(search)), 110)).toEqual({
+			path,
+			noindex: false
+		});
 	});
 
-	it('leaves filtered views out of search results', () => {
-		expect(is_filtered_view(params('type=podcast'))).toBe(true);
-		expect(is_filtered_view(params('topic=css&page=2'))).toBe(true);
+	it.each(['type=video&order=asc', 'topic=css&perPage=49', 'perPage=10&page=2'])(
+		'keeps the display variant %s out of search',
+		(search) => {
+			expect(browse_indexing(read_browse_filters(params(search)), 110).noindex).toBe(true);
+		}
+	);
+
+	it('keeps empty combinations out of search', () => {
+		expect(browse_indexing(read_browse_filters(params('topic=css&type=live')), 0).noindex).toBe(
+			true
+		);
 	});
 });
 

@@ -4,8 +4,8 @@ import { PRODUCTION_HOST } from '$const';
 // Only the production site is crawlable; betas and previews would show up as duplicate content.
 // Search and AI crawlers are all welcome (the terms allow quoting with credit), so there are no
 // rules by name: one group everyone reads can't go out of date.
-// Keep /videos?page=2 and detail pages crawlable. Filter combinations and temporary deploy
-// retries duplicate those pages, and crawlers can encounter the parameters in any order.
+// Leave /videos open so crawlers can read its canonical and noindex tags. A temporary deploy
+// retry can have a different timestamp on each request, wherever fresh occurs in the query.
 
 export const GET = async function GET({ setHeaders }) {
 	const robots_txt =
@@ -15,10 +15,6 @@ Disallow: /admin
 Disallow: /login
 Disallow: /logout
 Disallow: /api
-Disallow: /videos?*type=
-Disallow: /videos?*topic=
-Disallow: /videos?*order=
-Disallow: /videos?*perPage=
 Disallow: /*?fresh=
 Disallow: /*?*&fresh=
 

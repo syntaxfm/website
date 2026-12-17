@@ -10,17 +10,15 @@ async function read_robots(host: string) {
 	return response.text();
 }
 
-it('discourages crawling filter combinations and retries while keeping pagination open', async () => {
+it('keeps type, topic and pagination crawlable in any order', async () => {
 	const robots = await read_robots('syntax.fm');
 	expect(robots).toContain('Sitemap: https://syntax.fm/sitemap.xml');
 	const rules = robots.split('\n').filter((line) => line.startsWith('Disallow: '));
-	for (const key of ['type', 'topic', 'order', 'perPage']) {
-		expect(rules).toContain(`Disallow: /videos?*${key}=`);
-	}
-	expect(rules).toContain('Disallow: /*?fresh=');
-	expect(rules).toContain('Disallow: /*?*&fresh=');
-	expect(rules).not.toContain('Disallow: /videos');
-	expect(rules).not.toContain('Disallow: /videos?');
+	expect(rules.filter((rule) => rule.startsWith('Disallow: /videos'))).toEqual([]);
+	expect(rules.filter((rule) => rule.includes('?'))).toEqual([
+		'Disallow: /*?fresh=',
+		'Disallow: /*?*&fresh='
+	]);
 });
 
 it('still closes previews to all crawlers', async () => {
