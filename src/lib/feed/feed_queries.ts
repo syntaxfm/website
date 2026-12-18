@@ -33,7 +33,7 @@ export const feed_card_query = {
 			}
 		},
 		tags: { columns: {}, with: { tag: { columns: { name: true, slug: true } } } },
-		video: { columns: { id: true, duration_seconds: true } },
+		video: { columns: { id: true, duration_seconds: true, thumbnail: true } },
 		newsletter_issue: { columns: { id: true, issue_number: true } }
 	}
 } as const;

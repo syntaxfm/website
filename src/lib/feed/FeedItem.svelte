@@ -23,6 +23,7 @@
 	<FeedItemVideo
 		youtube_id={content.video.id}
 		duration_seconds={content.video.duration_seconds}
+		thumbnail={content.video.thumbnail}
 		title={content.title}
 		slug={content.slug}
 		published_at={content.published_at}
