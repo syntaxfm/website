@@ -6,6 +6,7 @@
 	import MarkdownEditor from '#lib/admin/MarkdownEditor.svelte';
 	import SlugEditor from '#lib/admin/SlugEditor.svelte';
 	import StatusSelect from '#lib/admin/StatusSelect.svelte';
+	import ShowNotes from '#lib/shows/ShowNotes.svelte';
 	import { create_show_editor } from '../admin_podcast.remote';
 
 	type Status = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
@@ -117,7 +118,11 @@
 					/>
 				</div>
 
-				<MarkdownEditor bind:value={show_notes} label="Show notes" rows={18} />
+				<MarkdownEditor bind:value={show_notes} label="Show notes" rows={18}>
+					{#snippet preview(content)}
+						<ShowNotes show_notes={content} />
+					{/snippet}
+				</MarkdownEditor>
 			</div>
 
 			<aside class="admin-metadata-rail" aria-label="Show settings">

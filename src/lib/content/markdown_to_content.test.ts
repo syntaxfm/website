@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ContentNode, ContentTree } from './content_tree';
-import { MAX_CONTENT_DEPTH, markdown_to_content } from './markdown_to_content.server';
+import { MAX_CONTENT_DEPTH, markdown_to_content } from './markdown_to_content';
 
 // Every element kind and attribute that survived conversion, as `tag[attr,...]` strings.
 function element_signatures(tree: ContentTree): string[] {

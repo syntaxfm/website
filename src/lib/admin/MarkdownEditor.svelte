@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { tick } from 'svelte';
-	import { processor } from '$utilities/markdown';
+	import { tick, type Snippet } from 'svelte';
+	import MarkdownContent from '#lib/content/MarkdownContent.svelte';
+	import type { ContentTree } from '#lib/content/content_tree.ts';
+	import { markdown_to_content } from '#lib/content/markdown_to_content.ts';
 
 	interface Props {
 		value?: string;
@@ -8,6 +10,8 @@
 		rows?: number;
 		id?: string;
 		onchange?: (next_value: string) => void;
+		// Renders the preview the way the public page will (e.g. ShowNotes for episodes)
+		preview?: Snippet<[ContentTree]>;
 	}
 
 	const uid = $props.id();
@@ -16,7 +20,8 @@
 		label = 'Body',
 		rows = 16,
 		id = `${uid}-input`,
-		onchange
+		onchange,
+		preview
 	}: Props = $props();
 	const edit_tab_id = `${uid}-edit-tab`;
 	const preview_tab_id = `${uid}-preview-tab`;
@@ -26,9 +31,15 @@
 	type EditorTab = 'edit' | 'preview';
 
 	let active_tab = $state<EditorTab>('edit');
-	let preview_html = $state('');
-	let preview_failed = $state(false);
-	let render_token = 0;
+	let preview_content = $derived.by((): ContentTree | null => {
+		if (active_tab !== 'preview') return null;
+		try {
+			return markdown_to_content(value);
+		} catch (error) {
+			console.error('Markdown preview failed to render', error);
+			return null;
+		}
+	});
 	let textarea_element: HTMLTextAreaElement | null = null;
 
 	function capture_textarea(element: HTMLTextAreaElement): () => void {
@@ -41,34 +52,10 @@
 		};
 	}
 
-	async function render_preview(markdown_value: string) {
-		const current_token = ++render_token;
-
-		try {
-			const rendered = await processor.process(markdown_value);
-			if (current_token !== render_token) {
-				return;
-			}
-
-			preview_html = String(rendered);
-			preview_failed = false;
-		} catch {
-			if (current_token !== render_token) {
-				return;
-			}
-
-			preview_html = '';
-			preview_failed = true;
-		}
-	}
-
 	async function insert_markdown(prefix: string, suffix = '', placeholder = 'text') {
 		if (!textarea_element) {
 			value = `${value}${prefix}${placeholder}${suffix}`;
 			onchange?.(value);
-			if (active_tab === 'preview') {
-				void render_preview(value);
-			}
 			return;
 		}
 
@@ -87,10 +74,6 @@
 		await tick();
 		textarea_element.focus();
 		textarea_element.setSelectionRange(next_cursor_position, next_cursor_position);
-
-		if (active_tab === 'preview') {
-			void render_preview(value);
-		}
 	}
 
 	function open_edit_tab(): void {
@@ -99,7 +82,6 @@
 
 	function open_preview_tab(): void {
 		active_tab = 'preview';
-		void render_preview(value);
 	}
 
 	function handle_editor_input(): void {
@@ -223,15 +205,14 @@
 			aria-live="polite"
 			tabindex="0"
 		>
-			{#if preview_failed}
+			{#if !preview_content}
 				<pre>{value}</pre>
+			{:else if preview}
+				{@render preview(preview_content)}
 			{:else}
-				<iframe
-					class="admin-markdown-preview-frame"
-					title="Markdown preview"
-					srcdoc={preview_html}
-					sandbox=""
-				></iframe>
+				<div class="prose">
+					<MarkdownContent content={preview_content} />
+				</div>
 			{/if}
 		</div>
 	{/if}

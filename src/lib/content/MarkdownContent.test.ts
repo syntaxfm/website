@@ -4,7 +4,7 @@ import { render } from 'svelte/server';
 import { processor } from '$utilities/markdown';
 import MarkdownContent from './MarkdownContent.svelte';
 import type { ContentTree } from './content_tree';
-import { markdown_to_content } from './markdown_to_content.server';
+import { markdown_to_content } from './markdown_to_content';
 import privacy from '../../routes/(site)/pages/privacy.md?raw';
 import terms from '../../routes/(site)/pages/terms-of-service.md?raw';
 import standards_show from '../../../shows/1012 - Web Standards with Jake Archibald.md?raw';

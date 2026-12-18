@@ -56,30 +56,31 @@
 		box-sizing: border-box;
 	}
 
-	/* Links leave the admin through an explicit icon (.admin-link-out), not the site's ↗ suffix */
-	.admin a[href^='http']::after {
+	/* The admin text rules below skip a Markdown preview, which shows content as the public page will.
+	   Links leave the admin through an explicit icon (.admin-link-out), not the site's ↗ suffix */
+	.admin a[href^='http']:where(:not(.admin-markdown-preview *))::after {
 		content: none;
 	}
 
-	.admin :is(h1, h2, h3, h4, h5, h6) {
+	.admin :is(h1, h2, h3, h4, h5, h6):where(:not(.admin-markdown-preview *)) {
 		margin: 0;
 		font-variation-settings: var(--fv-700);
 	}
 
 	/* One heading scale for every admin page, whatever class a page put on it */
-	.admin h1 {
+	.admin h1:where(:not(.admin-markdown-preview *)) {
 		font-size: var(--fs-6);
 	}
 
-	.admin h2 {
+	.admin h2:where(:not(.admin-markdown-preview *)) {
 		font-size: var(--fs-4);
 	}
 
-	.admin :is(h3, h4, h5, h6) {
+	.admin :is(h3, h4, h5, h6):where(:not(.admin-markdown-preview *)) {
 		font-size: var(--fs-3);
 	}
 
-	.admin :is(p, dd) {
+	.admin :is(p, dd):where(:not(.admin-markdown-preview *)) {
 		margin: 0;
 	}
 
@@ -543,16 +544,11 @@
 	}
 
 	.admin-markdown-preview {
+		/* The public page's text is the browser's default size, not the admin's --fs-3 */
+		font-size: initial;
 		padding: var(--pad-medium);
 		border: 1px solid var(--admin-border);
 		border-radius: var(--br-small);
-	}
-
-	.admin-markdown-preview-frame {
-		width: 100%;
-		min-height: 16rem;
-		background-color: var(--admin-bg);
-		border: 0;
 	}
 
 	.admin-source-facts,
