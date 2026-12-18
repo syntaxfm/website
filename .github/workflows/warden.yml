@@ -17,10 +17,16 @@ jobs:
     env:
       WARDEN_MODEL: ${{ secrets.WARDEN_MODEL }}
       WARDEN_SENTRY_DSN: ${{ secrets.WARDEN_SENTRY_DSN }}
+      WARDEN_ANTHROPIC_API_KEY: ${{ secrets.WARDEN_ANTHROPIC_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      # Warden can't review without a model key; skip instead of failing every PR until one is set.
+      - if: env.WARDEN_ANTHROPIC_API_KEY == ''
+        run: echo "::notice::WARDEN_ANTHROPIC_API_KEY is not set, so Warden is skipped."
+      - if: env.WARDEN_ANTHROPIC_API_KEY != ''
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: getsentry/warden@v0
+      - if: env.WARDEN_ANTHROPIC_API_KEY != ''
+        uses: getsentry/warden@v0
         with:
-          anthropic-api-key: ${{ secrets.WARDEN_ANTHROPIC_API_KEY }}
+          anthropic-api-key: ${{ env.WARDEN_ANTHROPIC_API_KEY }}
