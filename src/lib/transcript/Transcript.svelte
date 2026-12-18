@@ -359,6 +359,45 @@
 		}
 	}
 
+	.gutter {
+		position: sticky;
+		top: calc(100px + var(--admin-nav-height));
+		left: 0;
+		align-self: start;
+		text-align: right;
+		transform: translateX(-10px);
+
+		@media (--below-med) {
+			display: flex;
+			align-items: baseline;
+			gap: 10px;
+			position: relative;
+			top: 0;
+			width: 100%;
+			text-align: left;
+			transform: none;
+		}
+
+		p {
+			margin: 0;
+		}
+
+		/* Quieter than the speaker's name, so the name leads */
+		.timestamp {
+			color: var(--c-fg-6);
+			font-size: var(--fs-1);
+			font-variation-settings: var(--fv-400);
+			font-variant-numeric: tabular-nums;
+			line-height: inherit;
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--c-primary);
+			}
+		}
+	}
+
 	.topic {
 		--vertical-spacing: 26px; /* must be in px for the SVG */
 		--horizonal-spacing: 26px;
@@ -370,8 +409,10 @@
 		font-size: var(--fs-2);
 		position: sticky;
 		top: var(--admin-nav-height);
+
 		/* The page's speckled paper, so the stuck header doesn't read as a solid band. The page sets
 		   no color under its specks, so it shows the browser's own (Canvas). */
+		/* stylelint-disable-next-line scale-unlimited/declaration-strict-value -- system color, not a token */
 		background-color: Canvas;
 		background-image: var(--texture-speckle);
 		background-size: var(--texture-speckle-size);
@@ -412,45 +453,6 @@
 
 			.gutter {
 				display: none;
-			}
-		}
-	}
-
-	.gutter {
-		position: sticky;
-		top: calc(100px + var(--admin-nav-height));
-		left: 0;
-		align-self: start;
-		text-align: right;
-		transform: translateX(-10px);
-
-		@media (--below-med) {
-			display: flex;
-			align-items: baseline;
-			gap: 10px;
-			position: relative;
-			top: 0;
-			width: 100%;
-			text-align: left;
-			transform: none;
-		}
-
-		p {
-			margin: 0;
-		}
-
-		/* Quieter than the speaker's name, so the name leads */
-		.timestamp {
-			color: var(--c-fg-6);
-			font-size: var(--fs-1);
-			font-variation-settings: var(--fv-400);
-			font-variant-numeric: tabular-nums;
-			line-height: inherit;
-			text-decoration: none;
-
-			&:hover,
-			&:focus-visible {
-				color: var(--c-primary);
 			}
 		}
 	}
