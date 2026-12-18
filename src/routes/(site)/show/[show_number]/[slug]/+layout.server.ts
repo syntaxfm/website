@@ -11,7 +11,7 @@ import {
 	released_show_clause
 } from '$server/content/released';
 import { get_show_detail_query } from '$server/shows/shows_queries';
-import { markdown_to_content } from '#lib/content/markdown_to_content.server.ts';
+import { markdown_to_content } from '#lib/content/markdown_to_content.ts';
 import { parse_show_number } from '#lib/utils/parse_show_number.ts';
 import { episode_summary } from '#lib/seo/description.ts';
 import { episode_dates } from '#lib/seo/structured_data.ts';

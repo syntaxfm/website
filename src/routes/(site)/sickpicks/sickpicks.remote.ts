@@ -1,5 +1,5 @@
 import { in_order_added } from '#lib/utils/in_order_added.ts';
-import { markdown_to_content } from '#lib/content/markdown_to_content.server.ts';
+import { markdown_to_content } from '#lib/content/markdown_to_content.ts';
 import { db } from '$server/db/client';
 import { show } from '$server/db/schema';
 import { desc } from 'drizzle-orm';

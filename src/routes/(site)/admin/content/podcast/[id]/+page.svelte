@@ -9,6 +9,7 @@
 	import MultiSelect from '#lib/admin/MultiSelect.svelte';
 	import SlugEditor from '#lib/admin/SlugEditor.svelte';
 	import StatusSelect from '#lib/admin/StatusSelect.svelte';
+	import ShowNotes from '#lib/shows/ShowNotes.svelte';
 	import TranscriptSection from './TranscriptSection.svelte';
 	import { create_autosave_controller } from '#lib/utils/autosave.svelte.ts';
 	import { error_message } from '#lib/utils/error_message.ts';
@@ -957,7 +958,11 @@
 						label="Show notes"
 						rows={18}
 						onchange={handle_show_notes_change}
-					/>
+					>
+						{#snippet preview(content)}
+							<ShowNotes show_notes={content} />
+						{/snippet}
+					</MarkdownEditor>
 				</div>
 
 				<aside class="admin-metadata-rail" aria-label="Show settings">
