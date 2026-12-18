@@ -62,8 +62,8 @@
 		overflow: clip;
 		background-color: var(--c-primary);
 		background-image: var(--c-bg-grit-light);
-		width: 100vi;
-		margin-inline: calc(50% - 50vi);
+		width: 100cqi;
+		margin-inline: calc(50% - 50cqi);
 		padding: clamp(2rem, 5vw, 4rem) var(--pad-medium) clamp(2rem, 4vw, 3.5rem);
 		color: var(--c-black);
 	}

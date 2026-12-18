@@ -11,8 +11,8 @@
 <style lang="postcss">
 	.newsletter-promo {
 		container: newsletter-promo / inline-size;
-		width: 100vi;
-		margin-inline: calc(50% - 50vi);
+		width: 100cqi;
+		margin-inline: calc(50% - 50cqi);
 		min-height: clamp(220px, 33vw, 460px);
 		display: grid;
 		place-items: center;

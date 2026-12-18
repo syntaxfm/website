@@ -191,7 +191,7 @@
 			[icons-end video-start title-start] var(--logo-tuck)
 			[logo-end] minmax(0, calc(938px - var(--logo-tuck)))
 			[video-end title-end] minmax(0, 1fr);
-		width: 100vi;
+		width: 100cqi;
 		margin-top: calc(var(--header-height) * -1);
 		padding: var(--logo-top) var(--gutter) var(--pad-xlarge);
 		translate: -50% 0;
