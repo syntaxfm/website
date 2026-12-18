@@ -237,24 +237,42 @@
 	}
 
 	.marker {
+		--dot-size: 16px;
+
+		/* Where the dot's center sits: at the top of a passage, in the middle of a topic header */
+		--dot-y: calc(var(--dot-size) / 2);
+		--dot-gap: 3px;
+
 		position: relative;
 		display: grid;
 		grid-template-columns: 1fr;
 		align-items: start;
-		background: linear-gradient(0deg, var(--highlight) 0%, var(--highlight) 50%);
-		background-size: 6px 100%;
-		background-repeat: repeat-y;
-		background-position: center;
 
 		& > * {
 			grid-column: 1;
+		}
+
+		/* The track, with a hole cut around the dot so the page shows between them */
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(0deg, var(--highlight) 0%, var(--highlight) 50%);
+			background-size: 6px 100%;
+			background-repeat: repeat-y;
+			background-position: center;
+			mask: radial-gradient(
+				circle at 50% var(--dot-y),
+				transparent calc(var(--dot-size) / 2 + var(--dot-gap)),
+				black calc(var(--dot-size) / 2 + var(--dot-gap) + 0.5px)
+			);
 		}
 	}
 
 	.current {
 		--highlight: var(--c-primary);
 
-		.marker {
+		.marker::before {
 			/* --progress: 50%; */
 			background-image: linear-gradient(
 				180deg,
@@ -403,6 +421,8 @@
 		margin-bottom: var(--vertical-spacing);
 
 		.marker {
+			--dot-y: 50%;
+
 			place-content: center;
 		}
 
@@ -444,15 +464,14 @@
 	}
 
 	.dot {
-		--size: 16px;
-
 		display: block;
-		width: var(--size);
-		height: var(--size);
+		width: var(--dot-size);
+		height: var(--dot-size);
 		position: relative;
 		border-radius: 50%;
-		border: 1.5px solid var(--c-bg);
-		background: var(--highlight);
+
+		/* Solid: the track's tint laid over the page's own color (Canvas), so nothing shows through */
+		background: linear-gradient(var(--highlight) 0 0), Canvas;
 		justify-self: center;
 
 		.current & {
