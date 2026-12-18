@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { format, isThisYear } from 'date-fns';
 	import { resolve } from '$app/paths';
+	import DurationChip from '#lib/videos/DurationChip.svelte';
 	import no_thumb from '../shows/no_thumb.png';
 	import type { RankedContent } from './ranked';
 
@@ -16,16 +17,19 @@
 
 	<div class="stack ranked-item-info">
 		<p class="fs-body">{item.series}{item.number ? ` – #${item.number}` : ''}</p>
-		<img
-			src={item.thumbnail ?? no_thumb}
-			srcset={item.thumbnail_srcset}
-			sizes="(min-width: 900px) 248px, (min-width: 480px) 432px, calc(100vw - 116px)"
-			loading="lazy"
-			decoding="async"
-			width="1280"
-			height="720"
-			alt={item.title}
-		/>
+		<div class="thumbnail">
+			<img
+				src={item.thumbnail ?? no_thumb}
+				srcset={item.thumbnail_srcset}
+				sizes="(min-width: 900px) 248px, (min-width: 480px) 432px, calc(100vw - 116px)"
+				loading="lazy"
+				decoding="async"
+				width="1280"
+				height="720"
+				alt={item.title}
+			/>
+			<DurationChip seconds={item.duration_seconds} />
+		</div>
 		<h4 class="fs-body fv-700-i">{item.title}</h4>
 		{#if item.people.length > 0}
 			<p class="fs-caption">{item.people.join(', ')}</p>
@@ -51,7 +55,12 @@
 		gap: 5px;
 	}
 
+	.thumbnail {
+		position: relative;
+	}
+
 	img {
+		display: block;
 		border-radius: var(--br-medium);
 		width: 100%;
 		height: auto;

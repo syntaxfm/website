@@ -5,7 +5,7 @@ vi.mock('$app/env/private', () => ({}));
 
 import videos_fixture from './fixtures/videos_list.json';
 import { read_channel_video } from './channel_videos';
-import { is_site_video, pick_video_slug } from './video_sync';
+import { get_episode_duration_updates, is_site_video, pick_video_slug } from './video_sync';
 
 function channel_video(index: number) {
 	const video = read_channel_video(videos_fixture.items[index]);
@@ -43,5 +43,45 @@ describe('pick_video_slug', () => {
 
 	it('uses the video id when the title has nothing to slug', () => {
 		expect(pick_video_slug('🔥🔥🔥', 'AbC123xyz_-', new Set())).toBe('abc123xyz_-');
+	});
+});
+
+describe('get_episode_duration_updates', () => {
+	const episode_video = channel_video(2);
+
+	it('copies the video length onto the episode with that YouTube url', () => {
+		const episodes = [
+			{ id: 'show-1', youtube_url: `https://youtu.be/${episode_video.id}`, duration_seconds: null },
+			{
+				id: 'show-2',
+				youtube_url: 'https://www.youtube.com/watch?v=AbC123xyz_-',
+				duration_seconds: null
+			}
+		];
+		expect(get_episode_duration_updates(episodes, [episode_video])).toEqual([
+			{ id: 'show-1', duration_seconds: episode_video.duration_seconds }
+		]);
+	});
+
+	it('skips episodes whose length is already stored', () => {
+		const episodes = [
+			{
+				id: 'show-1',
+				youtube_url: episode_video.id,
+				duration_seconds: episode_video.duration_seconds
+			}
+		];
+		expect(get_episode_duration_updates(episodes, [episode_video])).toEqual([]);
+	});
+
+	it('leaves live streams alone until YouTube has a length', () => {
+		const episodes = [{ id: 'show-1', youtube_url: episode_video.id, duration_seconds: 3600 }];
+		const live = { ...episode_video, duration_seconds: 0 };
+		expect(get_episode_duration_updates(episodes, [live])).toEqual([]);
+	});
+
+	it('skips episodes without a YouTube url', () => {
+		const episodes = [{ id: 'show-1', youtube_url: null, duration_seconds: null }];
+		expect(get_episode_duration_updates(episodes, [episode_video])).toEqual([]);
 	});
 });

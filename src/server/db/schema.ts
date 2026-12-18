@@ -107,6 +107,8 @@ export const show = pgTable(
 		date: timestamp('date', { withTimezone: true }).notNull(), // deprecated
 		url: text('url'),
 		youtube_url: text('youtube_url'),
+		// The episode video's length, copied from YouTube by the hourly video sync
+		duration_seconds: integer('duration_seconds'),
 		spotify_id: varchar('spotify_id', { length: 255 }),
 		show_notes: text('show_notes').notNull(),
 		show_type: showTypeEnum('show_type').default('SPECIAL').notNull(),

@@ -15,6 +15,7 @@ export const feed_card_query = {
 				slug: true,
 				url: true,
 				youtube_url: true,
+				duration_seconds: true,
 				show_type: true,
 				date: true
 			},
@@ -32,7 +33,7 @@ export const feed_card_query = {
 			}
 		},
 		tags: { columns: {}, with: { tag: { columns: { name: true, slug: true } } } },
-		video: { columns: { id: true } },
+		video: { columns: { id: true, duration_seconds: true } },
 		newsletter_issue: { columns: { id: true, issue_number: true } }
 	}
 } as const;

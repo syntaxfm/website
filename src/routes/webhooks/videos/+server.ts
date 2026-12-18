@@ -50,7 +50,7 @@ export const GET = async function video_sync_cron({ request, url }) {
 	const result = await sync_channel_videos(YOUTUBE_API_KEY, { every_page });
 	const captions = run_captions ? await import_captions() : ['Captions skipped (odd UTC hour)'];
 	const message = [
-		`Video sync (${every_page ? 'whole channel' : 'newest 50'}): ${result.site_videos} videos, ${result.created} new, ${result.archived} archived`,
+		`Video sync (${every_page ? 'whole channel' : 'newest 50'}): ${result.site_videos} videos, ${result.created} new, ${result.archived} archived, ${result.episode_durations} episode lengths`,
 		...captions
 	].join('. ');
 	console.log(message);

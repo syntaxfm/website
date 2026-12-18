@@ -18,8 +18,9 @@
 					url?: string | null;
 					number: number;
 					slug: string;
+					duration_seconds?: number | null;
 			  }
-			| (PlayerVideo & { date: Date | string; show: string });
+			| (PlayerVideo & { date: Date | string; show: string; duration_seconds?: number | null });
 		type: 'grid' | 'list';
 		href?: string;
 		onselect?: () => void;
@@ -61,6 +62,7 @@
 			width={type === 'list' ? '135px' : '100%'}
 			sizes={type === 'list' ? '135px' : GRID_THUMBNAIL_SIZES}
 			is_video_slot={type === 'grid'}
+			duration_seconds={show.duration_seconds}
 		/>
 		<div class={['stack', type === 'grid' && 'stack-reverse']} style:--stack-gap="0.5rem">
 			<h3 class="fs-body fv-700-i">{show.title}</h3>

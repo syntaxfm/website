@@ -22,6 +22,7 @@
 {:else if content.type === 'VIDEO' && content.video}
 	<FeedItemVideo
 		youtube_id={content.video.id}
+		duration_seconds={content.video.duration_seconds}
 		title={content.title}
 		slug={content.slug}
 		published_at={content.published_at}

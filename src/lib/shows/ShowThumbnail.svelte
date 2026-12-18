@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/Icon.svelte';
+	import DurationChip from '#lib/videos/DurationChip.svelte';
 	import { player } from '$state/player';
 	import { get_media_key, is_player_video, type PlayerVideo } from '$state/player_utils';
 	import {
@@ -30,6 +31,8 @@
 		sizes: string;
 		// Only thumbnails on the first screen should load eagerly
 		loading?: 'lazy' | 'eager';
+		// The video's length, shown in the corner when it's known
+		duration_seconds?: number | null;
 	}
 
 	let {
@@ -38,7 +41,8 @@
 		class: class_name,
 		width = '100%',
 		sizes,
-		loading = 'lazy'
+		loading = 'lazy',
+		duration_seconds
 	}: Props = $props();
 
 	let youtube_video_id = $derived(get_id_from_url(show.youtube_url));
@@ -96,6 +100,7 @@
 			</span>
 		</button>
 	{/if}
+	<DurationChip seconds={duration_seconds} />
 </div>
 
 <style>

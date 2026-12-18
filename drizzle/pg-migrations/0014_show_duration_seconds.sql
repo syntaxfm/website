@@ -1,0 +1,1 @@
+ALTER TABLE "shows" ADD COLUMN "duration_seconds" integer;
