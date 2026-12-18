@@ -3,8 +3,34 @@ import {
 	get_autoplay_embed_url_from_id,
 	get_id_from_url,
 	get_seconds_from_iso_duration,
+	get_video_thumbnail,
 	get_watch_url_from_url
 } from './utils';
+
+describe('get_video_thumbnail', () => {
+	it('uses the WebP sizes when the synced thumbnail is maxres', () => {
+		expect(
+			get_video_thumbnail('oUxt3qG3QvE', 'https://i.ytimg.com/vi/oUxt3qG3QvE/maxresdefault.jpg')
+		).toEqual({
+			src: 'https://i.ytimg.com/vi_webp/oUxt3qG3QvE/maxresdefault.webp',
+			srcset:
+				'https://i.ytimg.com/vi_webp/oUxt3qG3QvE/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/oUxt3qG3QvE/sddefault.webp 640w, https://i.ytimg.com/vi_webp/oUxt3qG3QvE/maxresdefault.webp 1280w'
+		});
+	});
+
+	it('keeps a smaller synced thumbnail when the video has no maxres one', () => {
+		expect(
+			get_video_thumbnail('hRMzxv0zGsM', 'https://i.ytimg.com/vi/hRMzxv0zGsM/sddefault.jpg')
+		).toEqual({ src: 'https://i.ytimg.com/vi/hRMzxv0zGsM/sddefault.jpg', srcset: undefined });
+	});
+
+	it.each([null, undefined, ''])('falls back to the maxres JPEG before a sync (%s)', (synced) => {
+		expect(get_video_thumbnail('hRMzxv0zGsM', synced)).toEqual({
+			src: 'https://i.ytimg.com/vi/hRMzxv0zGsM/maxresdefault.jpg',
+			srcset: undefined
+		});
+	});
+});
 
 describe('YouTube URL utilities', () => {
 	it.each([

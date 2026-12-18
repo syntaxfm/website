@@ -20,7 +20,12 @@
 					slug: string;
 					duration_seconds?: number | null;
 			  }
-			| (PlayerVideo & { date: Date | string; show: string; duration_seconds?: number | null });
+			| (PlayerVideo & {
+					date: Date | string;
+					show: string;
+					duration_seconds?: number | null;
+					thumbnail?: string | null;
+			  });
 		type: 'grid' | 'list';
 		href?: string;
 		onselect?: () => void;

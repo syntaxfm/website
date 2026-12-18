@@ -69,7 +69,7 @@ const tag_page_schema = v.object({
 // each query is a ~100 ms round trip to the database.
 export const get_content_by_tag = query(tag_page_schema, async ({ slug, page }) => {
 	const data = await edge_cached(
-		`tag-feed-2-${slug}`,
+		`tag-feed-3-${slug}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 },
 		async () => {
 			const [tag_row, items] = await Promise.all([

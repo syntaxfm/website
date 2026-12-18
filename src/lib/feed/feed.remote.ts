@@ -24,7 +24,7 @@ import {
 // Cached at the edge: new content goes out a few times a week, and the query took 180-420 ms.
 // A stale copy is served for up to a day, so change HOME_FEED_CACHE_KEY whenever feed_card_query
 // changes shape, or cards get yesterday's fields (video cards once rendered `undefined` ids).
-const HOME_FEED_CACHE_KEY = 'home-feed-4';
+const HOME_FEED_CACHE_KEY = 'home-feed-5';
 export const get_feed_content = query(() =>
 	edge_cached(
 		HOME_FEED_CACHE_KEY,

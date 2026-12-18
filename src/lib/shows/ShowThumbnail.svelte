@@ -6,7 +6,8 @@
 	import {
 		get_id_from_url,
 		get_thumbnail_from_id,
-		get_thumbnail_srcset_from_id
+		get_thumbnail_srcset_from_id,
+		get_video_thumbnail
 	} from '#lib/videos/utils.ts';
 	import { youtube_slot } from '#lib/videos/video_actions.ts';
 	import no_thumb from './no_thumb.png';
@@ -22,7 +23,8 @@
 					youtube_url?: string | null;
 					thumbnail?: string | null;
 			  }
-			| PlayerVideo;
+			// thumbnail: the one the YouTube sync stored
+			| (PlayerVideo & { thumbnail?: string | null });
 		// Big enough for the video to play right here. Otherwise it plays docked in the player bar.
 		is_video_slot?: boolean;
 		class?: string;
@@ -46,14 +48,20 @@
 	}: Props = $props();
 
 	let youtube_video_id = $derived(get_id_from_url(show.youtube_url));
-	let thumbnail_src = $derived(
-		(youtube_video_id ? get_thumbnail_from_id(youtube_video_id) : '') ||
-			(is_player_video(show) ? '' : show.thumbnail) ||
-			no_thumb
-	);
-	let thumbnail_srcset = $derived(
-		youtube_video_id ? get_thumbnail_srcset_from_id(youtube_video_id) : undefined
-	);
+	let thumbnail = $derived.by(() => {
+		if (is_player_video(show)) {
+			return youtube_video_id
+				? get_video_thumbnail(youtube_video_id, show.thumbnail)
+				: { src: no_thumb, srcset: undefined };
+		}
+		if (youtube_video_id) {
+			return {
+				src: get_thumbnail_from_id(youtube_video_id),
+				srcset: get_thumbnail_srcset_from_id(youtube_video_id)
+			};
+		}
+		return { src: show.thumbnail || no_thumb, srcset: undefined };
+	});
 	// An episode plays from its audio file or its video, a video that isn't one from YouTube
 	let is_playable = $derived(is_player_video(show) ? Boolean(youtube_video_id) : Boolean(show.url));
 
@@ -77,8 +85,8 @@
 >
 	<img
 		style:width
-		src={thumbnail_src}
-		srcset={thumbnail_srcset}
+		src={thumbnail.src}
+		srcset={thumbnail.srcset}
 		{sizes}
 		{loading}
 		fetchpriority={loading === 'eager' ? 'high' : undefined}

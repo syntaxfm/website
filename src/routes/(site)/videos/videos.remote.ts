@@ -86,12 +86,17 @@ type BrowseEpisode = {
 	date: Date;
 	show: string;
 };
-type BrowseVideo = PlayerVideo & { date: Date; show: string; duration_seconds: number | null };
+type BrowseVideo = PlayerVideo & {
+	date: Date;
+	show: string;
+	duration_seconds: number | null;
+	thumbnail: string;
+};
 export type BrowseItem = BrowseEpisode | BrowseVideo;
 
 export const get_browse_items = query(browse_page_schema, (filters) =>
 	edge_cached(
-		`browse-${filters_cache_key(filters)}-${filters.page}-${filters.per_page}`,
+		`browse-2-${filters_cache_key(filters)}-${filters.page}-${filters.per_page}`,
 		BROWSE_CACHE,
 		async (): Promise<BrowseItem[]> => {
 			const rows = await db.query.content.findMany({
@@ -109,7 +114,7 @@ export const get_browse_items = query(browse_page_schema, (filters) =>
 							date: true
 						}
 					},
-					video: { columns: { id: true, duration_seconds: true } }
+					video: { columns: { id: true, duration_seconds: true, thumbnail: true } }
 				},
 				where: browse_where(filters),
 				orderBy: [filters.order === 'asc' ? asc(content.published_at) : desc(content.published_at)],
@@ -141,6 +146,7 @@ export const get_browse_items = query(browse_page_schema, (filters) =>
 							slug: row.slug,
 							youtube_url: get_watch_url_from_url(row.video.id),
 							duration_seconds: row.video.duration_seconds,
+							thumbnail: row.video.thumbnail,
 							date: row.published_at,
 							show: VIDEO_LABEL
 						}

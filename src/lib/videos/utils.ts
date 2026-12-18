@@ -17,6 +17,21 @@ export function get_thumbnail_srcset_from_id(id: string) {
 	return `${base}/mqdefault.webp 320w, ${base}/sddefault.webp 640w, ${base}/maxresdefault.webp 1280w`;
 }
 
+/**
+ * A video's picture from the thumbnail the YouTube sync stored, its biggest. Some uploads have no
+ * maxres picture, and YouTube answers that file with a grey placeholder, so those use the stored
+ * one. Before a sync, YouTube's maxres JPEG for the id.
+ */
+export function get_video_thumbnail(id: string, synced_thumbnail: string | null | undefined) {
+	if (!synced_thumbnail) {
+		return { src: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, srcset: undefined };
+	}
+	if (synced_thumbnail.includes('/maxresdefault.')) {
+		return { src: get_thumbnail_from_id(id), srcset: get_thumbnail_srcset_from_id(id) };
+	}
+	return { src: synced_thumbnail, srcset: undefined };
+}
+
 function parse_time_to_seconds(time_value: string): number {
 	if (/^\d+$/.test(time_value)) {
 		return Number.parseInt(time_value, 10);
