@@ -1,3 +1,5 @@
+import type { ResolvedPathname } from '$app/types';
+
 // /videos filters, read from the URL. Anything unknown falls back to the default view.
 
 // live: the Monday episodes cut from the live stream, also counted as podcast episodes
@@ -9,13 +11,10 @@ const DEFAULT_PER_PAGE = PER_PAGE_OPTIONS[0];
 const MAX_PER_PAGE = 100;
 
 // Page URL params, read only (SvelteKit hands out a read-only copy)
-type ReadableParams = Pick<URLSearchParams, 'get' | 'has'>;
+type ReadableParams = Pick<URLSearchParams, 'get'>;
 
 // Tag slugs: lower case words joined by dashes
 export const TOPIC_PATTERN = /^[a-z0-9-]{1,80}$/;
-
-// Filtered views are left out of search results; ?page= isn't, each page is its own canonical page
-export const NOINDEX_PARAMS = ['type', 'topic', 'order', 'perPage'] as const;
 
 export type BrowseFilters = {
 	type: BrowseType;
@@ -46,8 +45,37 @@ export function read_browse_filters(params: ReadableParams): BrowseFilters {
 	};
 }
 
-export function is_filtered_view(params: ReadableParams) {
-	return NOINDEX_PARAMS.some((param) => params.has(param));
+// The same URL for a listing's canonical and the links that lead to it.
+function browse_path({ type, topic, order, per_page, page }: BrowseFilters): ResolvedPathname {
+	const query = new URLSearchParams();
+	if (type !== 'all') query.set('type', type);
+	if (topic) query.set('topic', topic);
+	if (order === 'asc') query.set('order', order);
+	if (per_page !== DEFAULT_PER_PAGE) query.set('perPage', String(per_page));
+	if (page > 1) query.set('page', String(page));
+	return (query.size ? `/videos?${query}` : '/videos') as ResolvedPathname;
+}
+
+// Type and topic change which items qualify. Sorting and page size only change their presentation.
+export function browse_indexing(filters: BrowseFilters, total: number) {
+	return {
+		path: browse_path(filters),
+		noindex: total === 0 || filters.order !== 'desc' || filters.per_page !== DEFAULT_PER_PAGE
+	};
+}
+
+// Build every link from the parsed filters. Copying the whole query into the HTML gives crawlers
+// another copy of the list for every deploy retry (?fresh=...), tracking code and parameter order.
+export function browse_href(
+	search: string,
+	key: 'type' | 'topic' | 'order' | 'perPage' | 'page',
+	value: string | number
+): ResolvedPathname {
+	const params = new URLSearchParams(search);
+	params.set(key, String(value));
+	// A different filter can have fewer pages, so start it on the first page.
+	if (key !== 'page') params.delete('page');
+	return browse_path(read_browse_filters(params));
 }
 
 type FilterOption = { value: string; label: string };

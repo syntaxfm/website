@@ -1,32 +1,24 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
-	import { page as pageStore } from '$app/state';
+	import { page as current_page } from '$app/state';
 	import type { ResolvedPathname } from '$app/types';
 	import { PER_PAGE } from '$const';
 	import { quintOut } from 'svelte/easing';
 	import { fade } from 'svelte/transition';
-	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	interface Props {
 		count: number;
 		per_page?: number;
 		page?: number;
+		href_for?: (number: number) => ResolvedPathname;
 	}
 
-	let { count, per_page = PER_PAGE, page = 1 }: Props = $props();
-	let total_pages = $derived(Math.ceil(count / per_page));
-	let generate_search_params = $derived((id: string, value: string | number): ResolvedPathname => {
-		const search_params = new SvelteURLSearchParams(pageStore.url.search);
+	function page_href(number: number): ResolvedPathname {
+		const path = current_page.url.pathname;
+		return (number > 1 ? `${path}?page=${number}` : path) as ResolvedPathname;
+	}
 
-		if (!value) {
-			search_params.delete(id);
-		} else {
-			search_params.set(id, value.toString());
-		}
-		const query = search_params.toString();
-		return (
-			query ? `${pageStore.url.pathname}?${query}` : pageStore.url.pathname
-		) as ResolvedPathname;
-	});
+	let { count, per_page = PER_PAGE, page = 1, href_for = page_href }: Props = $props();
+	let total_pages = $derived(Math.ceil(count / per_page));
 	function getNeighboringNumbers(number: number, maxNumber: number): number[] {
 		const start: number = Math.max(1, number - 3);
 		const end: number = Math.min(maxNumber, number + 3);
@@ -42,12 +34,8 @@
 <nav class="pagination-container" aria-label="Pages">
 	<div class="pagination">
 		{#if page > 1}
-			<a title="First Page" aria-label="First page" href={generate_search_params('page', '')}>←←</a>
-			<a
-				rel="prev"
-				aria-label="Previous page"
-				href={generate_search_params('page', page > 2 ? page - 1 : '')}>←</a
-			>
+			<a title="First Page" aria-label="First page" href={href_for(1)}>←←</a>
+			<a rel="prev" aria-label="Previous page" href={href_for(page - 1)}>←</a>
 		{/if}
 		{#each page_numbers as pageNumber (pageNumber)}
 			<a
@@ -56,15 +44,13 @@
 				class="page-number"
 				class:current={page === pageNumber}
 				aria-current={page === pageNumber ? 'page' : undefined}
-				href={generate_search_params('page', pageNumber > 1 ? pageNumber : '')}
+				href={href_for(pageNumber)}
 				>{pageNumber}
 			</a>
 		{/each}
 		{#if page < total_pages}
-			<a rel="next" aria-label="Next page" href={generate_search_params('page', page + 1)}>→</a>
-			<a title="Last Page" aria-label="Last page" href={generate_search_params('page', total_pages)}
-				>→→</a
-			>
+			<a rel="next" aria-label="Next page" href={href_for(page + 1)}>→</a>
+			<a title="Last Page" aria-label="Last page" href={href_for(total_pages)}>→→</a>
 		{/if}
 	</div>
 </nav>

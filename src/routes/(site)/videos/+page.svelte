@@ -5,6 +5,7 @@
 	import SelectMenu from '#lib/SelectMenu.svelte';
 	import ShowEpisodes from '#lib/shows/ShowEpisodes.svelte';
 	import {
+		browse_href,
 		get_option_label,
 		ORDER_OPTIONS,
 		PER_PAGE_OPTIONS,
@@ -43,24 +44,28 @@
 		<div class="flex">
 			<SelectMenu
 				popover_id="filter-type"
+				href_for={(value) => browse_href(page.url.search, 'type', value)}
 				button_text={get_option_label(TYPE_OPTIONS, type_value)}
 				value={type_value}
 				options={TYPE_OPTIONS}
 			/>
 			<SelectMenu
 				popover_id="filter-topic"
+				href_for={(value) => browse_href(page.url.search, 'topic', value)}
 				button_text={topic_label}
 				value={filters.topic ?? ''}
 				options={topic_options}
 			/>
 			<SelectMenu
 				popover_id="filter-order"
+				href_for={(value) => browse_href(page.url.search, 'order', value)}
 				button_text={get_option_label(ORDER_OPTIONS, order_value)}
 				value={order_value}
 				options={ORDER_OPTIONS}
 			/>
 			<SelectMenu
 				popover_id="filter-perPage"
+				href_for={(value) => browse_href(page.url.search, 'perPage', value)}
 				value_as_label
 				button_text="Per Page"
 				value={String(filters.per_page)}
@@ -87,7 +92,12 @@
 			})}
 		/>
 
-		<Pagination page={filters.page} count={total} per_page={filters.per_page} />
+		<Pagination
+			page={filters.page}
+			count={total}
+			per_page={filters.per_page}
+			href_for={(number) => browse_href(page.url.search, 'page', number)}
+		/>
 	{:else}
 		<p>Nothing matches these filters yet.</p>
 	{/if}
