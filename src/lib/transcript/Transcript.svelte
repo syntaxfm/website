@@ -192,6 +192,9 @@
 						class:linked={passage_id === linked_passage_id}
 					>
 						<div class="gutter">
+							{#if has_speakers}
+								<p class="speaker">{utterance.speakerName || GUEST}</p>
+							{/if}
 							<!-- A real link, so the moment can be copied and shared; it also plays from there -->
 							<a
 								class="timestamp"
@@ -199,11 +202,6 @@
 								onclick={() => player.play_timestamp(show, utterance.start)}
 								>{format_time(utterance.start)}</a
 							>
-							{#if has_speakers}
-								<p class="speaker fv-600">
-									{utterance.speakerName || GUEST}
-								</p>
-							{/if}
 						</div>
 						<div class="marker">
 							<span class="dot"></span>
@@ -313,10 +311,17 @@
 		/* A linked passage (#t-1234) lands below the stuck topic header, not under it */
 		scroll-margin-top: 160px;
 
+		/* The space between passages: inside the row, so the timeline line runs through it */
+		.text {
+			padding-bottom: var(--pad-large);
+		}
+
 		/* The passage a link points at, highlighted with or without JavaScript. .linked is an
 		   outdated link's nearest passage, found with JavaScript. */
 		&:target .text,
 		&.linked .text {
+			/* Clipped, so the space below the passage isn't highlighted */
+			background-clip: content-box;
 			background-color: var(--c-yellow-2);
 			border-radius: var(--br-small);
 		}
@@ -414,10 +419,11 @@
 			margin: 0;
 		}
 
+		/* Quieter than the speaker's name, so the name leads */
 		.timestamp {
-			color: inherit;
-			font-size: var(--fs-2);
-			font-variation-settings: var(--fv-700);
+			color: var(--c-fg-6);
+			font-size: var(--fs-1);
+			font-variation-settings: var(--fv-400);
 			font-variant-numeric: tabular-nums;
 			line-height: inherit;
 			text-decoration: none;
@@ -454,6 +460,7 @@
 
 	.speaker {
 		font-size: var(--fs-2);
+		font-variation-settings: var(--fv-700);
 		color: var(--c-black-1-accent, currentcolor);
 	}
 </style>
