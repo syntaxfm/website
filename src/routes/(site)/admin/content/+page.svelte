@@ -303,6 +303,7 @@
 		{/snippet}
 
 		{#snippet table_head()}
+			<th>Number</th>
 			<th>Title</th>
 			<th>Status</th>
 			<th>Type</th>
@@ -314,6 +315,9 @@
 				{@const edit_path = to_content_edit_path(content_row)}
 				<tr>
 					{@render select_cell(content_row.id, content_row.title)}
+					<td class="admin-cell-muted">
+						{content_row.show?.number == null ? '' : `#${content_row.show.number}`}
+					</td>
 					<AdminTitleCell
 						title={content_row.title}
 						edit_href={edit_path ? resolve(edit_path) : null}
@@ -328,7 +332,7 @@
 
 		{#snippet empty()}
 			<tr>
-				<td colspan="5">No matching content found.</td>
+				<td colspan="6">No matching content found.</td>
 			</tr>
 		{/snippet}
 	</AdminList>

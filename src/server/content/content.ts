@@ -1,8 +1,15 @@
-import { and, desc, eq, gte, ilike, inArray, lte, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, ilike, inArray, lte, or, sql } from 'drizzle-orm';
 
 import { assert_admin_actor, is_admin, type Actor } from '$server/auth/authorization';
 import { db } from '$server/db/client';
-import { content, content_tags, type content_status, type content_types } from '$server/db/schema';
+import {
+	content,
+	content_tags,
+	show,
+	type content_status,
+	type content_types
+} from '$server/db/schema';
+import { parse_episode_number } from '$utilities/parse_episode_number';
 import { parse_optional_iso_date } from '$utilities/parse_optional_iso_date';
 import { released_content_clause } from './released';
 import { assert_episodes_can_publish } from '$server/shows/episode_publishing';
@@ -54,7 +61,19 @@ export async function list_content(actor: Actor, input: ListContentInput) {
 	}
 
 	if (search_text.length > 0) {
-		where_clauses.push(ilike(content.title, `%${search_text}%`));
+		const title_match = ilike(content.title, `%${search_text}%`);
+		const episode_number = parse_episode_number(search_text);
+		where_clauses.push(
+			episode_number === null
+				? title_match
+				: or(
+						title_match,
+						inArray(
+							content.id,
+							db.select({ id: show.content_id }).from(show).where(eq(show.number, episode_number))
+						)
+					)
+		);
 	}
 
 	if (status !== 'ALL') {
