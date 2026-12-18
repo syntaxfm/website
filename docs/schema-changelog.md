@@ -35,6 +35,31 @@ relying on it.
 
 ---
 
+## 2026-12-18 - Episode video length
+
+**Type**: Additive
+**Status**: ⏸️ Not yet applied to production
+**Affects**: shows
+
+### Changes
+- `0014_show_duration_seconds`: nullable `shows.duration_seconds`, the episode video's length in seconds
+
+### Migration Script Changes
+- None
+
+### Application Code Changes
+- The hourly YouTube video sync (`src/server/video/video_sync.ts`) copies each episode video's length
+  onto its Show, matched by `youtube_url`; existing episodes fill in on the first run after deploy
+- Episode and video thumbnails (feed cards, Most Popular, related, /videos) show a duration chip
+
+### Rollback Plan
+- `ALTER TABLE shows DROP COLUMN duration_seconds`, then deploy the previous code
+
+### Deployment Notes
+- Apply 0014 before the deploy: the new code reads and writes the column
+
+---
+
 ## 2026-11-24 - Draft episodes without a number or audio
 
 **Type**: Constraint (relaxed)

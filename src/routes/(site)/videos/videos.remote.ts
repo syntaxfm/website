@@ -82,10 +82,11 @@ type BrowseEpisode = {
 	number: number;
 	url: string;
 	youtube_url: string | null;
+	duration_seconds: number | null;
 	date: Date;
 	show: string;
 };
-type BrowseVideo = PlayerVideo & { date: Date; show: string };
+type BrowseVideo = PlayerVideo & { date: Date; show: string; duration_seconds: number | null };
 export type BrowseItem = BrowseEpisode | BrowseVideo;
 
 export const get_browse_items = query(browse_page_schema, (filters) =>
@@ -103,11 +104,12 @@ export const get_browse_items = query(browse_page_schema, (filters) =>
 							slug: true,
 							url: true,
 							youtube_url: true,
+							duration_seconds: true,
 							show_type: true,
 							date: true
 						}
 					},
-					video: { columns: { id: true } }
+					video: { columns: { id: true, duration_seconds: true } }
 				},
 				where: browse_where(filters),
 				orderBy: [filters.order === 'asc' ? asc(content.published_at) : desc(content.published_at)],
@@ -125,6 +127,7 @@ export const get_browse_items = query(browse_page_schema, (filters) =>
 							number: show.number,
 							url: show.url,
 							youtube_url: show.youtube_url,
+							duration_seconds: show.duration_seconds,
 							date: show.date,
 							show: get_show_label(show)
 						}
@@ -137,6 +140,7 @@ export const get_browse_items = query(browse_page_schema, (filters) =>
 							title: row.title,
 							slug: row.slug,
 							youtube_url: get_watch_url_from_url(row.video.id),
+							duration_seconds: row.video.duration_seconds,
 							date: row.published_at,
 							show: VIDEO_LABEL
 						}

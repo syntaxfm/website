@@ -24,7 +24,7 @@ import {
 // Cached at the edge: new content goes out a few times a week, and the query took 180-420 ms.
 // A stale copy is served for up to a day, so change HOME_FEED_CACHE_KEY whenever feed_card_query
 // changes shape, or cards get yesterday's fields (video cards once rendered `undefined` ids).
-const HOME_FEED_CACHE_KEY = 'home-feed-3';
+const HOME_FEED_CACHE_KEY = 'home-feed-4';
 export const get_feed_content = query(() =>
 	edge_cached(
 		HOME_FEED_CACHE_KEY,
@@ -90,7 +90,14 @@ async function load_recent_episodes(): Promise<(RankedContent & { youtube_id: st
 		limit: RECENT_EPISODES_TO_RANK,
 		with: {
 			show: {
-				columns: { number: true, slug: true, date: true, youtube_url: true, show_type: true },
+				columns: {
+					number: true,
+					slug: true,
+					date: true,
+					youtube_url: true,
+					duration_seconds: true,
+					show_type: true
+				},
 				with: {
 					guests: {
 						orderBy: in_order_added,
@@ -128,6 +135,7 @@ async function load_recent_episodes(): Promise<(RankedContent & { youtube_id: st
 			number: show.number,
 			thumbnail: youtube_id ? get_thumbnail_from_id(youtube_id) : null,
 			thumbnail_srcset: youtube_id ? get_thumbnail_srcset_from_id(youtube_id) : null,
+			duration_seconds: show.duration_seconds,
 			date: (row.published_at ?? show.date).toISOString(),
 			people: [...guests, ...hosts],
 			youtube_id

@@ -61,6 +61,7 @@ async function load_related_content(content_id: string): Promise<RankedContent[]
 				series: get_show_label(show),
 				number: show.number,
 				...thumbnail_fields(get_id_from_url(show.youtube_url)),
+				duration_seconds: show.duration_seconds,
 				date: (row.published_at ?? show.date).toISOString(),
 				people
 			});
@@ -73,6 +74,7 @@ async function load_related_content(content_id: string): Promise<RankedContent[]
 				series: VIDEO_LABEL,
 				number: null,
 				...thumbnail_fields(video.id),
+				duration_seconds: video.duration_seconds,
 				date: row.published_at.toISOString(),
 				people: []
 			});

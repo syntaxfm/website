@@ -9,6 +9,7 @@ export type RankedContent = {
 	thumbnail: string | null;
 	// Smaller sizes of the same thumbnail, when it is a YouTube video
 	thumbnail_srcset: string | null;
+	duration_seconds: number | null;
 	// ISO date: the list is edge cached as JSON
 	date: string;
 	people: string[];

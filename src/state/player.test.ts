@@ -49,6 +49,7 @@ const show: Show & { number: number; url: string } = {
 	date: new Date('2026-01-01T00:00:00Z'),
 	url: 'https://example.com/900.mp3',
 	youtube_url: null,
+	duration_seconds: null,
 	spotify_id: null,
 	show_notes: '',
 	show_type: 'TASTY',

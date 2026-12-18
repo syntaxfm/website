@@ -10,7 +10,7 @@
 
 	type Feed_show = Exclude<ComponentProps<typeof ShowThumbnail>['show'], PlayerVideo> &
 		FaceShow &
-		LabeledShow;
+		LabeledShow & { duration_seconds?: number | null };
 	type Feed_content = {
 		published_at: string | Date | null;
 		tags: Array<{ tag: { name: string; slug: string | null } }>;
@@ -29,6 +29,7 @@
 			class="br-medium"
 			sizes="(min-width: 1200px) 748px, (min-width: 900px) calc(100vw - 452px), calc(100vw - 88px)"
 			is_video_slot
+			duration_seconds={show.duration_seconds}
 		/>
 	</div>
 

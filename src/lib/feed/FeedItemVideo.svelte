@@ -13,13 +13,14 @@
 	// Laid out like FeedItemPodcast, and plays the same way: here, then docked in the player bar
 	type Props = {
 		youtube_id: string;
+		duration_seconds: number | null;
 		title: string;
 		slug: string;
 		published_at: string | Date | null;
 		tags: Array<{ tag: { name: string; slug: string | null } }>;
 	};
 
-	const { youtube_id, title, slug, published_at, tags }: Props = $props();
+	const { youtube_id, duration_seconds, title, slug, published_at, tags }: Props = $props();
 	const player_video: PlayerVideo = $derived({
 		kind: 'VIDEO',
 		title,
@@ -35,6 +36,7 @@
 			class="br-medium"
 			sizes="(min-width: 1200px) 748px, (min-width: 900px) calc(100vw - 452px), calc(100vw - 88px)"
 			is_video_slot
+			{duration_seconds}
 		/>
 	</div>
 
