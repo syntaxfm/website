@@ -6,7 +6,7 @@
 // Usage:
 //   node scripts/clean-youtube-captions.ts --status
 //   node scripts/clean-youtube-captions.ts --limit=3 --dry-run --prod-token
-//   node scripts/clean-youtube-captions.ts --limit=3 --prod-token
+//   node scripts/clean-youtube-captions.ts --limit=140 --concurrency=4 --prod-token
 //   node scripts/clean-youtube-captions.ts --video=1FqiNnOsrgM --prod-token
 //   node scripts/clean-youtube-captions.ts --repair --limit=15 --prod-token
 //   node scripts/clean-youtube-captions.ts --repair --video=QKdKcFjjZhE --prod-token
@@ -686,6 +686,11 @@ async function main(): Promise<void> {
 	const use_prod_token = args.includes('--prod-token');
 	const limit_arg = args.find((a) => a.startsWith('--limit='));
 	const limit = limit_arg ? Math.max(1, Number(limit_arg.split('=')[1])) : 3;
+	const concurrency_arg = args.find((a) => a.startsWith('--concurrency='));
+	const parsed_concurrency = concurrency_arg ? Number(concurrency_arg.split('=')[1]) : 3;
+	const video_concurrency = Number.isFinite(parsed_concurrency)
+		? Math.min(6, Math.max(1, Math.floor(parsed_concurrency)))
+		: 3;
 	const video_arg = args.find((a) => a.startsWith('--video='))?.split('=')[1];
 
 	const env = load_env();
@@ -742,21 +747,34 @@ async function main(): Promise<void> {
 		return;
 	}
 
-	for (const entry of targets) {
-		try {
-			const update = await clean_one_video(entry.id, yt_token, env.OPENROUTER_API_KEY, dry_run);
-			if (!dry_run) {
-				Object.assign(entry, update);
-				write_queue(queue);
+	let next_index = 0;
+	let quota_hit = false;
+	const worker_count = Math.min(video_concurrency, targets.length);
+	await Promise.all(
+		Array.from({ length: worker_count }, async () => {
+			while (!quota_hit) {
+				const idx = next_index++;
+				if (idx >= targets.length) break;
+				const entry = targets[idx];
+				try {
+					const update = await clean_one_video(entry.id, yt_token, env.OPENROUTER_API_KEY, dry_run);
+					if (!dry_run) {
+						Object.assign(entry, update);
+						write_queue(queue);
+					}
+				} catch (err) {
+					if (err instanceof QuotaExceededError) {
+						if (!quota_hit) {
+							quota_hit = true;
+							console.error(`\n${err.message}`);
+						}
+						break;
+					}
+					console.error(`Failed on ${entry.id}:`, err);
+				}
 			}
-		} catch (err) {
-			if (err instanceof QuotaExceededError) {
-				console.error(`\n${err.message}`);
-				break;
-			}
-			console.error(`Failed on ${entry.id}:`, err);
-		}
-	}
+		})
+	);
 
 	console.log('');
 	print_status(queue);
