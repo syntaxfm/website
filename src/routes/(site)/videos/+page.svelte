@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import Toggle from '#lib/forms/Toggle.svelte';
 	import Pagination from '#lib/layout/Pagination.svelte';
@@ -35,6 +36,12 @@
 	);
 	let type_value = $derived(filters.type === 'all' ? '' : filters.type);
 	let order_value = $derived(filters.order === 'asc' ? 'asc' : '');
+
+	// Topic, sort and per-page menus navigate as buttons so crawlers don't follow hundreds of
+	// noindex filter combinations or topic views that duplicate /tags/[slug].
+	function select_filter(key: 'topic' | 'order' | 'perPage', value: string) {
+		void goto(browse_href(page.url.search, key, value));
+	}
 </script>
 
 <section class="stack">
@@ -51,21 +58,21 @@
 			/>
 			<SelectMenu
 				popover_id="filter-topic"
-				href_for={(value) => browse_href(page.url.search, 'topic', value)}
+				onselect={(value) => select_filter('topic', value)}
 				button_text={topic_label}
 				value={filters.topic ?? ''}
 				options={topic_options}
 			/>
 			<SelectMenu
 				popover_id="filter-order"
-				href_for={(value) => browse_href(page.url.search, 'order', value)}
+				onselect={(value) => select_filter('order', value)}
 				button_text={get_option_label(ORDER_OPTIONS, order_value)}
 				value={order_value}
 				options={ORDER_OPTIONS}
 			/>
 			<SelectMenu
 				popover_id="filter-perPage"
-				href_for={(value) => browse_href(page.url.search, 'perPage', value)}
+				onselect={(value) => select_filter('perPage', value)}
 				value_as_label
 				button_text="Per Page"
 				value={String(filters.per_page)}

@@ -56,11 +56,18 @@ function browse_path({ type, topic, order, per_page, page }: BrowseFilters): Res
 	return (query.size ? `/videos?${query}` : '/videos') as ResolvedPathname;
 }
 
-// Type and topic change which items qualify. Sorting and page size only change their presentation.
+// /videos and its type views (podcast, live, video) are their own indexable archives.
+// Topic hubs live at /tags/[slug] (with Key Moments, JSON-LD and sitemap entries), so
+// topic-filtered /videos views stay out of search instead of competing with /tags.
+// Empty results, alternate sort and custom page sizes also stay out of search.
 export function browse_indexing(filters: BrowseFilters, total: number) {
 	return {
 		path: browse_path(filters),
-		noindex: total === 0 || filters.order !== 'desc' || filters.per_page !== DEFAULT_PER_PAGE
+		noindex:
+			total === 0 ||
+			filters.topic !== null ||
+			filters.order !== 'desc' ||
+			filters.per_page !== DEFAULT_PER_PAGE
 	};
 }
 

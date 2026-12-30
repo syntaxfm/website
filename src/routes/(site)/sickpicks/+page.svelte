@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import get_show_path from '$utilities/slug';
 	import Filter from '#lib/forms/Filter.svelte';
 	import ShowNotes from '#lib/shows/ShowNotes.svelte';
 	import { on_visible } from '$actions/on_visible';
@@ -43,7 +44,7 @@
 		<article class="stack">
 			<header>
 				<h2 class="h4">
-					<a href={resolve(`${show.number}`)}>
+					<a href={resolve(get_show_path(show))}>
 						<span class="primary">#{show.number}</span>
 						{show.title}
 					</a>

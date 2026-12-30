@@ -73,9 +73,9 @@ describe('browse_indexing', () => {
 		['', '/videos'],
 		['page=4', '/videos?page=4'],
 		['type=podcast', '/videos?type=podcast'],
-		['topic=css&page=2', '/videos?topic=css&page=2'],
-		['page=1&type=all&topic=css&order=desc&perPage=29', '/videos?topic=css'],
-		['utm_source=news&page=2&topic=css&fresh=abc&type=live', '/videos?type=live&topic=css&page=2']
+		['type=live&page=2', '/videos?type=live&page=2'],
+		['page=1&type=all&order=desc&perPage=29', '/videos'],
+		['utm_source=news&page=2&fresh=abc&type=video', '/videos?type=video&page=2']
 	])('gives %s a clean canonical when there are results', (search, path) => {
 		expect(browse_indexing(read_browse_filters(params(search)), 110)).toEqual({
 			path,
@@ -83,17 +83,19 @@ describe('browse_indexing', () => {
 		});
 	});
 
-	it.each(['type=video&order=asc', 'topic=css&perPage=49', 'perPage=10&page=2'])(
-		'keeps the display variant %s out of search',
-		(search) => {
-			expect(browse_indexing(read_browse_filters(params(search)), 110).noindex).toBe(true);
-		}
-	);
+	it.each([
+		'topic=css',
+		'topic=css&page=2',
+		'type=video&topic=css',
+		'type=video&order=asc',
+		'topic=css&perPage=49',
+		'perPage=10&page=2'
+	])('keeps topic and display variant %s out of search', (search) => {
+		expect(browse_indexing(read_browse_filters(params(search)), 110).noindex).toBe(true);
+	});
 
 	it('keeps empty combinations out of search', () => {
-		expect(browse_indexing(read_browse_filters(params('topic=css&type=live')), 0).noindex).toBe(
-			true
-		);
+		expect(browse_indexing(read_browse_filters(params('type=live')), 0).noindex).toBe(true);
 	});
 });
 
