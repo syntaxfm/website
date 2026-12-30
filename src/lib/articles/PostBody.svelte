@@ -27,7 +27,7 @@
 
 <div class="layout-sidebar">
 	<section>
-		{#if has_transcript}
+		{#if has_transcript || is_transcript}
 			<Tabs>
 				<a data-sveltekit-reset="false" class:active={!is_transcript} href={resolve(path)}
 					>{main_label}</a

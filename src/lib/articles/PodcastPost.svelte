@@ -41,7 +41,12 @@
 	<HostsAndGuests hosts={show.hosts} guests={show.guests} />
 </div>
 
-<PostBody path={get_show_path(show)} main_label="Show Notes" content_id={show.content_id}>
+<PostBody
+	path={get_show_path(show)}
+	main_label="Show Notes"
+	has_transcript={Boolean(show.transcript)}
+	content_id={show.content_id}
+>
 	{@render children()}
 </PostBody>
 

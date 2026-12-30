@@ -8,6 +8,11 @@ export const load = async function ({ parent }) {
 	const { meta, show } = await parent();
 	const show_number = show.number;
 
+	// The layout already checked whether a transcript row exists; skip the utterance query when none does
+	if (!show.transcript) {
+		return { transcript: null, meta: { ...meta, noindex: true } };
+	}
+
 	const transcript = await edge_cached(
 		`transcript-lines-2-${show_number}`,
 		{ fresh_seconds: 60 * 5, stale_seconds: 60 * 60 * 24 * 30 },
